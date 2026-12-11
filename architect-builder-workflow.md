@@ -15,11 +15,11 @@ This document captures the working arrangement for this project so the rules are
    - Run `opencode` commands from this repo directory (`c:\Users\Rasmus\Desktop\code\homeProjects\hyp`).
    - Always close stdin (pipe `Write-Output ""`, a file, or a here-string into `opencode run --session <session-id>`).
    - Run `opencode` commands with `BypassSandbox: true` and generous `NotificationTimeoutSeconds` (`60`–`180`).
-4. **Tight generate → review → fix loop:**
-   - Send one small task with clear requirements and how to verify it.
+4. **Tight generate → review → fix → commit & push loop:**
+   - Send one medium task with clear requirements and how to verify it.
    - Inspect the resulting diff/files and run tests/checks.
    - If anything is wrong, send a concise, numbered, actionable fix list back to the same session.
-   - Only move to the next task once the current step is clean and verified.
+   - Once verified clean, commit the changes and push to `origin/main` before moving to the next task.
 
 ## Project Context (v1 Scope)
 
