@@ -244,6 +244,10 @@ def create_app(
     async def api_demo() -> FarmingReport:
         return _demo_report()
 
+    @application.get("/health")
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
     return application
 
 

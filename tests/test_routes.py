@@ -71,6 +71,9 @@ def test_demo_route_renders_farming_recommendations_and_tracks():
         "Tater Armor",
         "Haymaker Armor",
         "Helianthus Armor",
+        # Total-Fortune armor copy + locked-card reference FF/hr pill.
+        "+100 Farming Fortune",
+        "FF/hr",
     ]:
         assert expected in response.text, expected
     for track_title in TRACK_TITLES_IN_HTML:
@@ -172,6 +175,15 @@ def test_api_demo_json_endpoint():
     assert data["profile"]["username"] == "DemoFarmer"
     assert len(data["recommendations"]) == 4
     assert len(data["tracks"]) == 5
+
+
+def test_health_endpoint_returns_ok():
+    client = _client_without_api_key()
+
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
 
 
 def test_static_stylesheet_is_served():

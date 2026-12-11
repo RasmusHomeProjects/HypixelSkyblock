@@ -147,6 +147,11 @@ def _evaluate_linear_piece_set(
         ),
         1,
     )
+    efficiency = (
+        round(delta_fortune / remaining_hours, 1)
+        if remaining_hours > 0 and delta_fortune > 0
+        else None
+    )
     lock_reason = _check_prerequisites(profile, item.prerequisites)
     if lock_reason is not None:
         return EvaluatedNode(
@@ -156,14 +161,10 @@ def _evaluate_linear_piece_set(
             total_pieces=piece_count,
             delta_fortune=delta_fortune,
             remaining_hours=remaining_hours,
+            efficiency_ff_per_hr=efficiency,
             lock_reason=lock_reason,
         )
     status = "PARTIAL" if actual_owned_count > 0 else "NEXT_UP"
-    efficiency = (
-        round(delta_fortune / remaining_hours, 1)
-        if remaining_hours > 0 and delta_fortune > 0
-        else None
-    )
     return EvaluatedNode(
         item=item,
         status=status,
@@ -203,6 +204,11 @@ def _evaluate_standalone_piece_set(
 
     remaining_hours = round(item.est_effort_hours * (missing_count / piece_count), 2)
     delta_fortune = round(piece_fortune * missing_count, 1)
+    efficiency = (
+        round(delta_fortune / remaining_hours, 1)
+        if remaining_hours > 0 and delta_fortune > 0
+        else None
+    )
     lock_reason = _check_prerequisites(profile, item.prerequisites)
     if lock_reason is not None:
         return EvaluatedNode(
@@ -212,14 +218,10 @@ def _evaluate_standalone_piece_set(
             total_pieces=piece_count,
             delta_fortune=delta_fortune,
             remaining_hours=remaining_hours,
+            efficiency_ff_per_hr=efficiency,
             lock_reason=lock_reason,
         )
     status = "PARTIAL" if satisfied_count > 0 else "NEXT_UP"
-    efficiency = (
-        round(delta_fortune / remaining_hours, 1)
-        if remaining_hours > 0 and delta_fortune > 0
-        else None
-    )
     return EvaluatedNode(
         item=item,
         status=status,
@@ -269,6 +271,11 @@ def _evaluate_other(
 
     delta_fortune = round(max(0.0, item.stats_fortune - baseline), 1)
     remaining_hours = round(item.est_effort_hours, 2)
+    efficiency = (
+        round(delta_fortune / remaining_hours, 1)
+        if remaining_hours > 0 and delta_fortune > 0
+        else None
+    )
     lock_reason = _check_prerequisites(profile, item.prerequisites)
     if lock_reason is not None:
         return EvaluatedNode(
@@ -276,13 +283,9 @@ def _evaluate_other(
             status="LOCKED",
             delta_fortune=delta_fortune,
             remaining_hours=remaining_hours,
+            efficiency_ff_per_hr=efficiency,
             lock_reason=lock_reason,
         )
-    efficiency = (
-        round(delta_fortune / remaining_hours, 1)
-        if remaining_hours > 0 and delta_fortune > 0
-        else None
-    )
     return EvaluatedNode(
         item=item,
         status="NEXT_UP",

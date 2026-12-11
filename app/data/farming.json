@@ -15,7 +15,7 @@
     ],
     "allow_ranchers_boots": false,
     "stats_fortune": 20,
-    "stats_summary": ["+20 Farming Fortune (+5 per piece)"],
+    "stats_summary": ["+20 Farming Fortune"],
     "est_effort_hours": 0.25,
     "is_essential": false,
     "prerequisites": {"min_farming_level": 0},
@@ -37,7 +37,7 @@
     ],
     "allow_ranchers_boots": false,
     "stats_fortune": 40,
-    "stats_summary": ["+40 Farming Fortune (+10 per piece)"],
+    "stats_summary": ["+40 Farming Fortune"],
     "est_effort_hours": 0.5,
     "is_essential": false,
     "prerequisites": {"min_farming_level": 10},
@@ -59,7 +59,7 @@
     ],
     "allow_ranchers_boots": false,
     "stats_fortune": 60,
-    "stats_summary": ["+60 Farming Fortune (+15 per piece)"],
+    "stats_summary": ["+60 Farming Fortune"],
     "est_effort_hours": 1.0,
     "is_essential": false,
     "prerequisites": {"min_farming_level": 15},
@@ -80,9 +80,9 @@
       {"slot": "boots", "item_ids": ["MELON_BOOTS", "TATER_BOOTS"]}
     ],
     "allow_ranchers_boots": true,
-    "stats_fortune": 70,
+    "stats_fortune": 100,
     "stats_summary": [
-      "+70 base Farming Fortune (+30 full set bonus = +100 FF)",
+      "+100 Farming Fortune",
       "Cropie drop chance on Wheat, Potatoes, and Carrots"
     ],
     "est_effort_hours": 2.5,
@@ -105,9 +105,9 @@
       {"slot": "boots", "item_ids": ["CROPIE_BOOTS"]}
     ],
     "allow_ranchers_boots": true,
-    "stats_fortune": 90,
+    "stats_fortune": 140,
     "stats_summary": [
-      "+90 base Farming Fortune (+50 full set bonus)",
+      "+140 Farming Fortune",
       "Squash drop chance on Melons, Pumpkins, and Cocoa Beans"
     ],
     "est_effort_hours": 6.0,
@@ -130,9 +130,9 @@
       {"slot": "boots", "item_ids": ["SQUASH_BOOTS"]}
     ],
     "allow_ranchers_boots": true,
-    "stats_fortune": 110,
+    "stats_fortune": 185,
     "stats_summary": [
-      "+110 base Farming Fortune (+75 full set bonus)",
+      "+185 Farming Fortune",
       "Fermento drop chance on Sugar Cane, Mushrooms, Cactus, and Nether Wart"
     ],
     "est_effort_hours": 10.0,
@@ -155,9 +155,9 @@
       {"slot": "boots", "item_ids": ["FERMENTO_BOOTS"]}
     ],
     "allow_ranchers_boots": true,
-    "stats_fortune": 130,
+    "stats_fortune": 205,
     "stats_summary": [
-      "+130 base Farming Fortune (+75 full set bonus)",
+      "+205 Farming Fortune",
       "Drop chance for Cropie, Squash, Fermento, and Helianthus"
     ],
     "est_effort_hours": 18.0,
@@ -180,9 +180,9 @@
       {"slot": "boots", "item_ids": ["HELIANTHUS_BOOTS"]}
     ],
     "allow_ranchers_boots": true,
-    "stats_fortune": 150,
+    "stats_fortune": 225,
     "stats_summary": [
-      "+150 base Farming Fortune (+75 full set bonus)",
+      "+225 Farming Fortune",
       "Combined drop bonuses for all lower crop tiers and Helianthus"
     ],
     "est_effort_hours": 30.0,

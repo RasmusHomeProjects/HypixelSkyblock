@@ -84,6 +84,10 @@ def test_sprout_armor_marks_farmhand_and_haymaker_owned():
     tater = _node(report, "tater_armor")
     assert tater.status == "LOCKED"
     assert "Farming 25" in tater.lock_reason
+    # Locked cards still compute a reference FF/hr pill.
+    assert tater.delta_fortune == 40.0
+    assert tater.remaining_hours == 2.5
+    assert tater.efficiency_ff_per_hr == 16.0
 
     assert report.estimated_gear_fortune == 60.0
 
@@ -114,8 +118,8 @@ def test_in_place_armor_upgrade_2_tater_2_cropie():
     assert cropie.status == "PARTIAL"
     assert cropie.owned_pieces == 2
     assert cropie.remaining_hours == 3.0
-    assert cropie.delta_fortune == 10.0
-    assert cropie.efficiency_ff_per_hr == 3.3
+    assert cropie.delta_fortune == 20.0
+    assert cropie.efficiency_ff_per_hr == 6.7
 
 
 def test_ranchers_boots_and_mixed_non_adjacent_armor():
@@ -136,7 +140,8 @@ def test_ranchers_boots_and_mixed_non_adjacent_armor():
     assert tater.status == "PARTIAL"
     assert tater.owned_pieces == 1
     assert tater.remaining_hours == 1.25
-    assert tater.delta_fortune == 15.0
+    assert tater.delta_fortune == 30.0
+    assert tater.efficiency_ff_per_hr == 24.0
 
     cropie = _node(report, "cropie_armor")
     assert cropie.status == "NEXT_UP"
