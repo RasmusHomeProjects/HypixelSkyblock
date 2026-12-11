@@ -1,0 +1,198 @@
+"""FastAPI web application for the SkyBlock Ironman Progression Guide."""
+
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.templating import Jinja2Templates
+
+from app.config import get_settings
+from app.engine.catalog import load_farming_catalog
+from app.engine.farming import evaluate_farming
+from app.models import FarmingReport
+from app.providers.base import (
+    ApiKeyMissingError,
+    HypixelApiError,
+    PlayerNotFoundError,
+    ProfileProvider,
+)
+from app.providers.demo import DemoProfileProvider
+from app.providers.hypixel import HypixelAPIProvider
+
+SKILLS: list[tuple[str, str]] = [
+    ("farming", "Farming"),
+    ("mining", "Mining"),
+    ("fishing", "Fishing"),
+    ("combat", "Combat"),
+    ("foraging", "Foraging"),
+    ("enchanting", "Enchanting"),
+    ("alchemy", "Alchemy"),
+]
+
+_SKILL_TITLES: dict[str, str] = dict(SKILLS)
+_PROVIDER_ERRORS = (PlayerNotFoundError, ApiKeyMissingError, HypixelApiError)
+_BASE_DIR = Path(__file__).resolve().parent
+
+
+def create_app(
+    provider: ProfileProvider | None = None,
+    api_key_configured: bool | None = None,
+) -> FastAPI:
+    """Build the app; ``provider`` may be injected for testing."""
+    application = FastAPI(title="SkyBlock Ironman Guide")
+
+    if provider is None:
+        settings = get_settings()
+        provider = HypixelAPIProvider(
+            api_key=settings.hypixel_api_key,
+            cache_ttl_seconds=settings.cache_ttl_seconds,
+        )
+        if api_key_configured is None:
+            api_key_configured = bool(settings.hypixel_api_key)
+    elif api_key_configured is None:
+        api_key_configured = True
+
+    catalog = load_farming_catalog()
+    demo_provider = DemoProfileProvider()
+
+    application.mount(
+        "/static", StaticFiles(directory=str(_BASE_DIR / "static")), name="static"
+    )
+    templates = Jinja2Templates(directory=str(_BASE_DIR / "templates"))
+
+    def _demo_report() -> FarmingReport:
+        return evaluate_farming(demo_provider.get_profile("DemoFarmer"), catalog)
+
+    def _lookup_report(
+        username: str, profile_id: str | None, force_refresh: bool
+    ) -> tuple[FarmingReport | None, str | None]:
+        """Fetch and evaluate a profile, converting provider errors to messages."""
+        try:
+            profile = provider.get_profile(
+                username, profile_id=profile_id or None, force_refresh=force_refresh
+            )
+        except _PROVIDER_ERRORS as exc:
+            return None, str(exc)
+        return evaluate_farming(profile, catalog), None
+
+    def _page_context(
+        *,
+        report: FarmingReport | None,
+        is_demo: bool = False,
+        error_message: str | None = None,
+        active_tab: str = "farming",
+        current_username: str | None = None,
+    ) -> dict:
+        return {
+            "skills": SKILLS,
+            "active_tab": active_tab,
+            "is_demo": is_demo,
+            "report": report,
+            "error_message": error_message,
+            "show_api_key_notice": not api_key_configured,
+            "current_username": current_username,
+        }
+
+    @application.get("/", response_class=HTMLResponse)
+    async def home(
+        request: Request,
+        demo: int = 0,
+        username: str | None = None,
+        profile_id: str | None = None,
+        refresh: int = 0,
+        tab: str = "farming",
+    ) -> HTMLResponse:
+        if demo == 1:
+            return templates.TemplateResponse(
+                request,
+                "index.html",
+                _page_context(report=_demo_report(), is_demo=True, active_tab=tab),
+            )
+        if username:
+            report, error_message = _lookup_report(username, profile_id, bool(refresh))
+            return templates.TemplateResponse(
+                request,
+                "index.html",
+                _page_context(
+                    report=report,
+                    error_message=error_message,
+                    active_tab=tab,
+                    current_username=username,
+                ),
+            )
+        return templates.TemplateResponse(
+            request, "index.html", _page_context(report=None, active_tab=tab)
+        )
+
+    @application.get("/demo", response_class=HTMLResponse)
+    async def demo_route(request: Request) -> HTMLResponse:
+        return templates.TemplateResponse(
+            request, "index.html", _page_context(report=_demo_report(), is_demo=True)
+        )
+
+    @application.get("/lookup", response_class=HTMLResponse)
+    async def lookup(
+        request: Request,
+        username: str = "",
+        profile_id: str | None = None,
+        refresh: int = 0,
+        tab: str = "farming",
+    ) -> HTMLResponse:
+        report, error_message = _lookup_report(username, profile_id, bool(refresh))
+        return templates.TemplateResponse(
+            request,
+            "index.html",
+            _page_context(
+                report=report,
+                error_message=error_message,
+                active_tab=tab,
+                current_username=username or None,
+            ),
+        )
+
+    @application.get("/tabs/{skill}", response_class=HTMLResponse)
+    async def skill_tab(
+        request: Request,
+        skill: str,
+        demo: int = 0,
+        username: str | None = None,
+        profile_id: str | None = None,
+    ) -> HTMLResponse:
+        skill_id = skill.lower()
+        if skill_id not in _SKILL_TITLES:
+            raise HTTPException(status_code=404, detail="Unknown skill")
+        if skill_id == "farming":
+            report: FarmingReport | None = None
+            error_message: str | None = None
+            is_demo = demo == 1
+            if is_demo:
+                report = _demo_report()
+            elif username:
+                report, error_message = _lookup_report(
+                    username, profile_id, force_refresh=False
+                )
+            return templates.TemplateResponse(
+                request,
+                "partials/farming_tab.html",
+                _page_context(
+                    report=report,
+                    is_demo=is_demo,
+                    error_message=error_message,
+                    current_username=username,
+                ),
+            )
+        return templates.TemplateResponse(
+            request,
+            "partials/placeholder_tab.html",
+            {"skill_title": _SKILL_TITLES[skill_id]},
+        )
+
+    @application.get("/api/demo")
+    async def api_demo() -> FarmingReport:
+        return _demo_report()
+
+    return application
+
+
+app = create_app()

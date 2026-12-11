@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyBlock Ironman Guide</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">SkyBlock Ironman Guide</a>
+
+    <form class="lookup-form" action="/lookup" method="get">
+      <input class="username-input" type="text" name="username" aria-label="Minecraft username"
+             placeholder="Minecraft username" value="{{ current_username or '' }}">
+      <button class="btn" type="submit">Lookup</button>
+    </form>
+
+    {% if report %}
+    <form class="profile-form" action="/lookup" method="get">
+      <input type="hidden" name="username" value="{{ report.profile.username }}">
+      <select class="profile-select" name="profile_id" aria-label="Profile" onchange="this.form.submit()">
+        {% for profile in report.profile.available_profiles %}
+        <option value="{{ profile.profile_id }}" {% if profile.profile_id == report.profile.profile_id %}selected{% endif %}>{{ profile.cute_name }}{% if profile.game_mode == 'ironman' %} [Ironman]{% endif %}</option>
+        {% endfor %}
+      </select>
+      {% if not is_demo %}
+      <button class="btn btn-ghost" type="submit" name="refresh" value="1">Refresh</button>
+      {% endif %}
+    </form>
+    {% endif %}
+
+    <a class="btn btn-gold" href="/demo">Demo Profile</a>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

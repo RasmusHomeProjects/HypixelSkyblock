@@ -1,0 +1,142 @@
+{% if error_message %}
+<div class="banner banner-error" role="alert">{{ error_message }}</div>
+{% endif %}
+
+{% if show_api_key_notice and not is_demo %}
+<div class="banner banner-info">
+  <p>No <code>HYPIXEL_API_KEY</code> is configured. Add your key to <code>.env</code>
+     as <code>HYPIXEL_API_KEY=your-api-key-here</code> and restart the server to look up real profiles.</p>
+  <a class="btn btn-gold" href="/demo">Load Demo Profile</a>
+</div>
+{% endif %}
+
+{% if report and not report.profile.inventory_api_enabled %}
+<div class="banner banner-warn">
+  <p>Inventory API is disabled for this profile. Enable <strong>API: Inventory</strong>
+     in your Hypixel in-game settings so items can be read.</p>
+</div>
+{% endif %}
+
+{% if report and report.profile.game_mode != "ironman" %}
+<div class="banner banner-info">
+  <p>Standard profile — Ironman recommendations are shown below as a reference.</p>
+</div>
+{% endif %}
+
+{% if report %}
+<section class="summary-strip card">
+  <div class="summary-item">
+    <span class="summary-label">Player</span>
+    <span class="summary-value">{{ report.profile.username }}</span>
+  </div>
+  <div class="summary-item">
+    <span class="summary-label">Profile</span>
+    <span class="summary-value">{{ report.profile.cute_name }}
+      {% if report.profile.game_mode == 'ironman' %}
+      <span class="pill pill-ironman">Ironman</span>
+      {% else %}
+      <span class="pill">Standard</span>
+      {% endif %}
+    </span>
+  </div>
+  <div class="summary-item">
+    <span class="summary-label">Farming Level</span>
+    <span class="summary-value mono">Farming {{ report.profile.farming_level }}</span>
+  </div>
+  <div class="summary-item">
+    <span class="summary-label">Garden Level</span>
+    <span class="summary-value mono">{% if report.profile.garden_unlocked %}Garden {{ report.profile.garden_level }}{% else %}Garden Locked{% endif %}</span>
+  </div>
+  <div class="summary-item">
+    <span class="summary-label">Est. Gear Fortune</span>
+    <span class="summary-value mono fortune">&#9752; +{{ report.estimated_gear_fortune }}</span>
+  </div>
+</section>
+
+{% if report.recommendations %}
+<section class="section">
+  <h2 class="section-title">Top Next Steps</h2>
+  <div class="rec-grid">
+    {% for rec in report.recommendations %}
+    <article class="card rec-card rarity-{{ rec.rarity }}">
+      <div class="rec-badges">
+        {% if rec.is_essential %}
+        <span class="badge badge-essential">&#9733; ESSENTIAL</span>
+        {% elif rec.efficiency_ff_per_hr %}
+        <span class="badge badge-fortune mono">&#9752; {{ rec.efficiency_ff_per_hr }} FF/hr</span>
+        {% endif %}
+        <span class="pill mono">~{{ rec.remaining_hours }}h</span>
+        {% if rec.progress_label %}
+        <span class="pill mono">{{ rec.progress_label }}</span>
+        {% endif %}
+      </div>
+      <h3 class="rec-title rarity-{{ rec.rarity }}">{{ rec.name }}</h3>
+      <ul class="stat-list">
+        {% for line in rec.stats_summary %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+      <p class="how-to">{{ rec.ironman_how_to }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <h2 class="section-title">Progression Tracks</h2>
+  {% for track in report.tracks %}
+  <div class="track">
+    <h3 class="track-title">{{ track.title }}</h3>
+    <div class="node-grid">
+      {% for node in track.nodes %}
+      <article class="card node-card rarity-{{ node.item.rarity }}">
+        <div class="node-head">
+          <h4 class="node-name rarity-{{ node.item.rarity }}">{{ node.item.name }}</h4>
+          {% if node.status == 'OWNED' %}
+          <span class="status-badge status-owned">Owned</span>
+          {% elif node.status == 'PARTIAL' %}
+          <span class="status-badge status-partial">Partial {{ node.owned_pieces }}/{{ node.total_pieces }}</span>
+          {% elif node.status == 'NEXT_UP' %}
+          <span class="status-badge status-next">Next Up</span>
+          {% elif node.status == 'LOCKED' %}
+          <span class="status-badge status-locked">Locked</span>
+          {% else %}
+          <span class="status-badge status-superseded">Superseded</span>
+          {% endif %}
+        </div>
+        {% if node.status == 'LOCKED' and node.lock_reason %}
+        <p class="lock-reason">{{ node.lock_reason }}</p>
+        {% endif %}
+        <ul class="stat-list">
+          {% for line in node.item.stats_summary %}
+          <li>{{ line }}</li>
+          {% endfor %}
+        </ul>
+        {% if node.status != 'OWNED' and node.status != 'SUPERSEDED' %}
+        <div class="node-pills">
+          <span class="pill mono">~{{ node.remaining_hours }}h</span>
+          {% if node.efficiency_ff_per_hr %}
+          <span class="pill mono">{{ node.efficiency_ff_per_hr }} FF/hr</span>
+          {% endif %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+{% else %}
+<section class="card welcome-card">
+  <h2>Welcome, Ironman!</h2>
+  <p>Track your Ironman farming progression: what to get next, what it takes, and how to earn it.</p>
+  <ol class="welcome-steps">
+    <li>Click <strong>Demo Profile</strong> to explore a ready-made early-game Ironman.</li>
+    <li>Or type your Minecraft username above and hit <strong>Lookup</strong>.</li>
+    <li>Switch profiles from the selector, or hit <strong>Refresh</strong> to re-query Hypixel.</li>
+  </ol>
+  <a class="btn btn-gold" href="/demo">Load Demo Profile</a>
+</section>
+{% endif %}
