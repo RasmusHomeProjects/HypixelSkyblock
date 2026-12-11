@@ -3,7 +3,7 @@
 from fastapi.testclient import TestClient
 
 from app.main import SKILLS, create_app
-from app.models import ProfileSummary
+from app.models import OwnedItem, OwnedPet, ProfileSummary
 from app.providers.base import HypixelApiError, PlayerNotFoundError
 from app.providers.demo import DemoProfileProvider
 from app.providers.hypixel import HypixelAPIProvider
@@ -185,3 +185,75 @@ def test_root_demo_query_param_matches_demo_route():
 
     assert response.status_code == 200
     assert "DemoFarmer" in response.text
+
+
+def test_demo_renders_demo_mode_banner_and_my_stats_panel():
+    client = _client_without_api_key()
+
+    response = client.get("/demo")
+
+    assert response.status_code == 200
+    for expected in [
+        "Demo Mode",
+        "My Stats",
+        "Equipped Armor",
+        "FARM_ARMOR_HELMET",
+        "ADVANCED_GARDENING_HOE",
+        "harvesting",
+        "1,222,425 XP",
+        "Inventory API",
+    ]:
+        assert expected in response.text, expected
+
+
+def test_lookup_renders_pets_and_containers_in_my_stats_without_demo_banner():
+    profile = DemoProfileProvider().get_profile("RealPlayer")
+    profile.username = "RealPlayer"
+    profile.pets = [
+        OwnedPet(pet_type="RABBIT", tier="UNCOMMON", exp=1.0),
+        OwnedPet(pet_type="ELEPHANT", tier="LEGENDARY", exp=2.5),
+    ]
+    profile.items = [
+        *profile.items,
+        OwnedItem(
+            item_id="MELON_HELMET",
+            display_name="Melon Helmet",
+            source="wardrobe_contents",
+        ),
+        OwnedItem(
+            item_id="LOTUS_BELT",
+            display_name="Lotus Belt",
+            source="backpack_0",
+        ),
+    ]
+    client = TestClient(
+        create_app(provider=_FakeProvider(profile=profile), api_key_configured=True)
+    )
+
+    response = client.get("/lookup?username=RealPlayer")
+
+    assert response.status_code == 200
+    assert "Demo Mode" not in response.text
+    # The always-rendered farming panel lists every catalog node name
+    # (including "Mooshroom Cow Pet"), so the pet-name checks are scoped to
+    # the stats panel only.
+    stats_panel = response.text[
+        response.text.index('id="panel-stats"') : response.text.index(
+            'id="panel-placeholder"'
+        )
+    ]
+    assert "Mooshroom" not in stats_panel
+    assert "Rabbit" in stats_panel
+    assert "Elephant" in stats_panel
+    for expected in ["MELON_HELMET", "LOTUS_BELT", "Wardrobe", "Backpacks"]:
+        assert expected in response.text, expected
+
+
+def test_stats_tab_endpoint():
+    client = _client_without_api_key()
+
+    response = client.get("/tabs/stats?demo=1")
+
+    assert response.status_code == 200
+    assert "FARM_ARMOR_HELMET" in response.text
+    assert "Equipped Armor" in response.text

@@ -13,7 +13,7 @@
     <form class="lookup-form" action="/lookup" method="get">
       <input class="username-input" type="text" name="username" aria-label="Minecraft username"
              placeholder="Minecraft username" value="{{ current_username or '' }}">
-      <button class="btn" type="submit">Lookup</button>
+      <button class="btn btn-gold" type="submit">Lookup</button>
     </form>
 
     {% if report %}
@@ -30,7 +30,7 @@
     </form>
     {% endif %}
 
-    <a class="btn btn-gold" href="/demo">Demo Profile</a>
+    <a class="btn btn-ghost" href="/demo">Demo Profile</a>
   </header>
 
   <main class="page">

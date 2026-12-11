@@ -10,7 +10,7 @@ from starlette.templating import Jinja2Templates
 from app.config import get_settings
 from app.engine.catalog import load_farming_catalog
 from app.engine.farming import evaluate_farming
-from app.models import FarmingReport
+from app.models import FarmingReport, OwnedItem
 from app.providers.base import (
     ApiKeyMissingError,
     HypixelApiError,
@@ -33,6 +33,49 @@ SKILLS: list[tuple[str, str]] = [
 _SKILL_TITLES: dict[str, str] = dict(SKILLS)
 _PROVIDER_ERRORS = (PlayerNotFoundError, ApiKeyMissingError, HypixelApiError)
 _BASE_DIR = Path(__file__).resolve().parent
+
+_CONTAINER_SECTIONS: list[tuple[str, str]] = [
+    ("inv_armor", "Equipped Armor"),
+    ("equipment_contents", "Equipment"),
+    ("inv_contents", "Inventory"),
+    ("wardrobe_contents", "Wardrobe"),
+    ("ender_chest_contents", "Ender Chest"),
+    ("personal_vault_contents", "Personal Vault"),
+]
+
+
+def _group_items_by_container(items: list[OwnedItem]) -> list[dict]:
+    """Group owned items into SkyCrypt-style container sections.
+
+    The six standard containers plus Backpacks are always present (even when
+    empty, so an empty container is distinguishable from an unscanned one);
+    "Other" is only included when it holds items.
+    """
+    sections: dict[str, dict] = {
+        section_id: {"id": section_id, "title": title, "items": []}
+        for section_id, title in _CONTAINER_SECTIONS
+    }
+    backpacks = {"id": "backpack", "title": "Backpacks", "items": []}
+    other = {"id": "other", "title": "Other", "items": []}
+
+    for item in items:
+        source = item.source or ""
+        if source in sections:
+            sections[source]["items"].append(item)
+        elif source.startswith("backpack_"):
+            backpacks["items"].append(item)
+        else:
+            other["items"].append(item)
+
+    result = [*sections.values(), backpacks]
+    if other["items"]:
+        result.append(other)
+    return result
+
+
+def _format_pet_name(pet_type: str) -> str:
+    """Format a pet type key for display ('MOOSHROOM_COW' -> 'Mooshroom Cow')."""
+    return " ".join(word.capitalize() for word in pet_type.replace("_", " ").split())
 
 
 def create_app(
@@ -92,6 +135,10 @@ def create_app(
             "error_message": error_message,
             "show_api_key_notice": not api_key_configured,
             "current_username": current_username,
+            "item_containers": (
+                _group_items_by_container(report.profile.items) if report else []
+            ),
+            "format_pet_name": _format_pet_name,
         }
 
     @application.get("/", response_class=HTMLResponse)
@@ -160,9 +207,7 @@ def create_app(
         profile_id: str | None = None,
     ) -> HTMLResponse:
         skill_id = skill.lower()
-        if skill_id not in _SKILL_TITLES:
-            raise HTTPException(status_code=404, detail="Unknown skill")
-        if skill_id == "farming":
+        if skill_id in ("farming", "stats"):
             report: FarmingReport | None = None
             error_message: str | None = None
             is_demo = demo == 1
@@ -172,9 +217,14 @@ def create_app(
                 report, error_message = _lookup_report(
                     username, profile_id, force_refresh=False
                 )
+            template = (
+                "partials/farming_tab.html"
+                if skill_id == "farming"
+                else "partials/stats_tab.html"
+            )
             return templates.TemplateResponse(
                 request,
-                "partials/farming_tab.html",
+                template,
                 _page_context(
                     report=report,
                     is_demo=is_demo,
@@ -182,6 +232,8 @@ def create_app(
                     current_username=username,
                 ),
             )
+        if skill_id not in _SKILL_TITLES:
+            raise HTTPException(status_code=404, detail="Unknown skill")
         return templates.TemplateResponse(
             request,
             "partials/placeholder_tab.html",

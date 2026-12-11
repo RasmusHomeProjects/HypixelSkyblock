@@ -1,0 +1,132 @@
+{% if is_demo %}
+<div class="banner banner-info">
+  <p>Demo Mode &#8212; Viewing sample profile DemoFarmer. Enter your Minecraft username above and click Lookup to load your own profile.</p>
+</div>
+{% endif %}
+
+{% if error_message %}
+<div class="banner banner-error" role="alert">{{ error_message }}</div>
+{% endif %}
+
+{% if report %}
+<section class="stats-overview-grid">
+  <div class="card stat-card">
+    <span class="summary-label">Player</span>
+    <span class="summary-value">{{ report.profile.username }}</span>
+    <span class="item-id mono">{{ report.profile.uuid }}</span>
+  </div>
+  <div class="card stat-card">
+    <span class="summary-label">Profile</span>
+    <span class="summary-value">{{ report.profile.cute_name }}
+      {% if report.profile.game_mode == 'ironman' %}
+      <span class="pill pill-ironman">Ironman</span>
+      {% else %}
+      <span class="pill">Standard</span>
+      {% endif %}
+    </span>
+  </div>
+  <div class="card stat-card">
+    <span class="summary-label">SkyBlock Level</span>
+    <span class="summary-value mono">Level {{ report.profile.skyblock_level }}</span>
+  </div>
+  <div class="card stat-card">
+    <span class="summary-label">Farming</span>
+    <span class="summary-value mono">Farming {{ report.profile.farming_level }}</span>
+    <span class="item-id mono">{{ "{:,.0f}".format(report.profile.farming_xp) }} XP</span>
+  </div>
+  <div class="card stat-card">
+    <span class="summary-label">Garden</span>
+    {% if report.profile.garden_unlocked %}
+    <span class="summary-value mono">Garden {{ report.profile.garden_level }}</span>
+    <span class="item-id mono">{{ "{:,.0f}".format(report.profile.garden_xp) }} XP</span>
+    <span class="item-id mono">{{ report.profile.unlocked_plots }} plots &middot; Composter: {% if report.profile.composter_started %}Started{% else %}Not Started{% endif %}</span>
+    {% else %}
+    <span class="summary-value mono">Not Unlocked</span>
+    {% endif %}
+  </div>
+  <div class="card stat-card">
+    <span class="summary-label">Inventory API</span>
+    {% if report.profile.inventory_api_enabled %}
+    <span class="pill pill-ok">Enabled</span>
+    {% else %}
+    <span class="pill pill-warn">Disabled</span>
+    {% endif %}
+    <span class="item-id mono">{{ report.profile.items | length }} items</span>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Pets ({{ report.profile.pets | length }})</h2>
+  {% if report.profile.pets %}
+  <div class="pet-grid">
+    {% for pet in report.profile.pets %}
+    <div class="card pet-card rarity-{{ pet.tier | lower }}">
+      <span class="summary-value">{{ format_pet_name(pet.pet_type) }}</span>
+      <span class="pill">{{ pet.tier | title }}</span>
+      <span class="item-id mono">{{ "{:,.0f}".format(pet.exp) }} XP</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-note">No pets detected on this profile.</p>
+  {% endif %}
+</section>
+
+<section class="section">
+  <div class="item-toolbar">
+    <h2 class="section-title">Scanned Items ({{ report.profile.items | length }})</h2>
+    <input type="search" id="item-filter" class="username-input" placeholder="Filter by item name, ID, or enchant...">
+  </div>
+  {% for container in item_containers %}
+  <div class="container-section">
+    <h3 class="track-title">{{ container.title }} <span class="container-count">({{ container["items"] | length }})</span></h3>
+    {% if container["items"] %}
+    <div class="item-grid">
+      {% for item in container["items"] %}
+      <div class="item-card" data-search="{{ (item.display_name ~ ' ' ~ item.item_id ~ ' ' ~ (item.reforge or '') ~ ' ' ~ (item.enchantments.keys() | join(' '))) | lower }}">
+        <strong>{{ item.display_name }}</strong>
+        <span class="item-id mono">{{ item.item_id }}</span>
+        {% if item.reforge %}
+        <span class="pill">{{ item.reforge }}</span>
+        {% endif %}
+        {% if item.source.startswith('backpack_') %}
+        <span class="pill">{{ item.source }}</span>
+        {% endif %}
+        {% if item.enchantments %}
+        <span class="item-enchants mono">{% for name, level in item.enchantments.items() %}{{ name }} {{ level }}{% if not loop.last %}, {% endif %}{% endfor %}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% elif report.profile.inventory_api_enabled %}
+    <p class="empty-note">Empty (0 items)</p>
+    {% else %}
+    <p class="empty-note">Unavailable &#8212; Inventory API disabled</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+<script>
+  (function () {
+    var filter = document.getElementById("item-filter");
+    if (!filter) {
+      return;
+    }
+    filter.addEventListener("input", function () {
+      var query = filter.value.trim().toLowerCase();
+      document.querySelectorAll(".item-card").forEach(function (card) {
+        var haystack = card.dataset.search || "";
+        card.classList.toggle("hidden", query !== "" && haystack.indexOf(query) === -1);
+      });
+    });
+  })();
+</script>
+
+{% else %}
+<section class="card welcome-card">
+  <h2>My Stats</h2>
+  <p>Look up a Minecraft username or load the demo profile to inspect levels, Garden progress, pets, and every scanned item.</p>
+  <a class="btn btn-gold" href="/demo">Load Demo Profile</a>
+</section>
+{% endif %}

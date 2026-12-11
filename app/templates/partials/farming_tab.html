@@ -1,3 +1,9 @@
+{% if is_demo %}
+<div class="banner banner-info">
+  <p>Demo Mode &#8212; Viewing sample profile DemoFarmer. Enter your Minecraft username above and click Lookup to load your own profile.</p>
+</div>
+{% endif %}
+
 {% if error_message %}
 <div class="banner banner-error" role="alert">{{ error_message }}</div>
 {% endif %}

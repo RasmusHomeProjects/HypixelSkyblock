@@ -2,16 +2,25 @@
 
 {% block content %}
 <nav class="tab-bar" aria-label="Skill tabs">
+  <a href="/tabs/farming" data-skill="farming"
+     class="skill-tab {% if active_tab == 'farming' %}active{% endif %}">Farming</a>
+  <a href="/tabs/stats" data-skill="stats"
+     class="skill-tab {% if active_tab == 'stats' %}active{% endif %}">My Stats</a>
   {% for skill_id, skill_title in skills %}
-  <a href="/tabs/{{ skill_id }}" data-skill="{{ skill_id }}"
-     class="skill-tab {% if skill_id == active_tab %}active{% endif %}{% if skill_id != 'farming' %} tab-muted{% endif %}">
-    {{ skill_title }}{% if skill_id != 'farming' %}<span class="tab-badge">soon</span>{% endif %}
+  {% if skill_id != 'farming' %}
+  <a href="/tabs/{{ skill_id }}" data-skill="{{ skill_id }}" class="skill-tab tab-muted">
+    {{ skill_title }}<span class="tab-badge">soon</span>
   </a>
+  {% endif %}
   {% endfor %}
 </nav>
 
-<section id="panel-farming" class="panel">
+<section id="panel-farming" class="panel {% if active_tab != 'farming' %}hidden{% endif %}">
   {% include "partials/farming_tab.html" %}
+</section>
+
+<section id="panel-stats" class="panel {% if active_tab != 'stats' %}hidden{% endif %}">
+  {% include "partials/stats_tab.html" %}
 </section>
 
 <section id="panel-placeholder" class="panel hidden" aria-live="polite"></section>
@@ -21,12 +30,21 @@
 <script>
   (function () {
     var tabs = document.querySelectorAll(".skill-tab");
-    var farmingPanel = document.getElementById("panel-farming");
-    var placeholderPanel = document.getElementById("panel-placeholder");
+    var panels = {
+      farming: document.getElementById("panel-farming"),
+      stats: document.getElementById("panel-stats"),
+      placeholder: document.getElementById("panel-placeholder")
+    };
 
     function setActive(skill) {
       tabs.forEach(function (tab) {
         tab.classList.toggle("active", tab.dataset.skill === skill);
+      });
+    }
+
+    function showPanel(name) {
+      Object.keys(panels).forEach(function (key) {
+        panels[key].classList.toggle("hidden", key !== name);
       });
     }
 
@@ -35,20 +53,18 @@
         var skill = tab.dataset.skill;
         event.preventDefault();
         setActive(skill);
-        if (skill === "farming") {
-          // The rendered farming panel stays in the DOM: switching back
-          // never re-queries Hypixel.
-          farmingPanel.classList.remove("hidden");
-          placeholderPanel.classList.add("hidden");
+        if (skill === "farming" || skill === "stats") {
+          // Both panels are pre-rendered in the DOM: switching is instant,
+          // with no network call and no re-querying Hypixel.
+          showPanel(skill);
           return;
         }
-        farmingPanel.classList.add("hidden");
-        placeholderPanel.classList.remove("hidden");
+        showPanel("placeholder");
         fetch("/tabs/" + skill)
           .then(function (response) { return response.text(); })
-          .then(function (html) { placeholderPanel.innerHTML = html; })
+          .then(function (html) { panels.placeholder.innerHTML = html; })
           .catch(function () {
-            placeholderPanel.innerHTML =
+            panels.placeholder.innerHTML =
               '<div class="card placeholder-card"><p>Could not load this tab.</p></div>';
           });
       });

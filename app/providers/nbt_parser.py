@@ -35,7 +35,8 @@ def parse_nbt_inventory(b64_data: str, source: str = "") -> list[OwnedItem]:
     and empty input all yield an empty list instead of raising.
     """
     try:
-        raw = gzip.decompress(base64.b64decode(b64_data, validate=True))
+        cleaned = "".join(b64_data.split())
+        raw = gzip.decompress(base64.b64decode(cleaned, validate=True))
         nbt_file = nbtlib.File.parse(io.BytesIO(raw))
     except Exception:
         return []

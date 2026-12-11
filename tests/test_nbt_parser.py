@@ -160,3 +160,19 @@ def test_extract_member_items_mixed_inventory_and_toplevel_containers():
 
 def test_extract_member_items_inventory_api_disabled():
     assert extract_member_items({"inventory": {}}) == ([], False)
+
+
+def test_parse_nbt_inventory_accepts_line_wrapped_base64():
+    blob = _encode_nbt_items(
+        [
+            _item_compound("FARM_ARMOR_HELMET", display_name="Farm Armor Helmet"),
+            _item_compound("LOTUS_BELT", enchantments={"harvesting": 2}),
+        ]
+    )
+    wrapped = "\n".join(blob[i : i + 64] for i in range(0, len(blob), 64))
+    assert "\n" in wrapped  # sanity: the blob is long enough to be wrapped
+
+    wrapped_items = parse_nbt_inventory(wrapped, source="inv_contents")
+
+    assert wrapped_items == parse_nbt_inventory(blob, source="inv_contents")
+    assert [item.item_id for item in wrapped_items] == ["FARM_ARMOR_HELMET", "LOTUS_BELT"]
