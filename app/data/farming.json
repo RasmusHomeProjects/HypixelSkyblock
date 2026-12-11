@@ -1,32 +1,76 @@
 [
   {
-    "id": "farm_armor",
-    "name": "Farm Armor (4/4)",
+    "id": "farmhand_armor",
+    "name": "Farmhand Armor (4/4)",
     "track": "armor",
     "slot_group": "farming_armor",
     "tier_order": 1,
-    "rarity": "rare",
+    "rarity": "common",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["FARM_ARMOR_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["FARM_ARMOR_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["FARM_ARMOR_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["FARM_ARMOR_BOOTS"]}
+      {"slot": "helmet", "item_ids": ["FARM_SUIT_HELMET", "FARMHAND_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["FARM_SUIT_CHESTPLATE", "FARMHAND_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["FARM_SUIT_LEGGINGS", "FARMHAND_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["FARM_SUIT_BOOTS", "FARMHAND_BOOTS"]}
     ],
     "allow_ranchers_boots": false,
-    "stats_fortune": 40,
-    "stats_summary": ["+40 Farming Fortune (full set)"],
-    "est_effort_hours": 0.5,
+    "stats_fortune": 20,
+    "stats_summary": ["+20 Farming Fortune (+5 per piece)"],
+    "est_effort_hours": 0.25,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 10},
-    "ironman_how_to": "Craft from 24 Enchanted Hay Bales farmed in the Hub wheat fields (Wheat IX collection)."
+    "prerequisites": {"min_farming_level": 0},
+    "ironman_how_to": "Craft from Wheat farmed in the Hub wheat fields (early Wheat collection starter set)."
   },
   {
-    "id": "melon_armor",
-    "name": "Melon / Tater Armor (4/4)",
+    "id": "haymaker_armor",
+    "name": "Haymaker Armor (4/4)",
     "track": "armor",
     "slot_group": "farming_armor",
     "tier_order": 2,
+    "rarity": "common",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "helmet", "item_ids": ["FARM_ARMOR_HELMET", "HAYMAKER_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["FARM_ARMOR_CHESTPLATE", "HAYMAKER_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["FARM_ARMOR_LEGGINGS", "HAYMAKER_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["FARM_ARMOR_BOOTS", "HAYMAKER_BOOTS"]}
+    ],
+    "allow_ranchers_boots": false,
+    "stats_fortune": 40,
+    "stats_summary": ["+40 Farming Fortune (+10 per piece)"],
+    "est_effort_hours": 0.5,
+    "is_essential": false,
+    "prerequisites": {"min_farming_level": 10},
+    "ironman_how_to": "Unlock Wheat Collection VI and upgrade Farmhand Armor using Enchanted Hay Bales."
+  },
+  {
+    "id": "sprout_armor",
+    "name": "Sprout Armor (4/4)",
+    "track": "armor",
+    "slot_group": "farming_armor",
+    "tier_order": 3,
+    "rarity": "uncommon",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "helmet", "item_ids": ["PUMPKIN_HELMET", "SPROUT_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["PUMPKIN_CHESTPLATE", "SPROUT_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["PUMPKIN_LEGGINGS", "SPROUT_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["PUMPKIN_BOOTS", "SPROUT_BOOTS"]}
+    ],
+    "allow_ranchers_boots": false,
+    "stats_fortune": 60,
+    "stats_summary": ["+60 Farming Fortune (+15 per piece)"],
+    "est_effort_hours": 1.0,
+    "is_essential": false,
+    "prerequisites": {"min_farming_level": 15},
+    "ironman_how_to": "Unlock Carrot Collection VIII and upgrade Haymaker Armor into Sprout Armor."
+  },
+  {
+    "id": "tater_armor",
+    "name": "Tater Armor (4/4)",
+    "track": "armor",
+    "slot_group": "farming_armor",
+    "tier_order": 4,
     "rarity": "uncommon",
     "kind": "piece_set",
     "pieces": [
@@ -36,22 +80,22 @@
       {"slot": "boots", "item_ids": ["MELON_BOOTS", "TATER_BOOTS"]}
     ],
     "allow_ranchers_boots": true,
-    "stats_fortune": 60,
+    "stats_fortune": 70,
     "stats_summary": [
-      "+60 Farming Fortune (full set)",
+      "+70 base Farming Fortune (+30 full set bonus = +100 FF)",
       "Cropie drop chance on Wheat, Potatoes, and Carrots"
     ],
     "est_effort_hours": 2.5,
     "is_essential": false,
     "prerequisites": {"min_farming_level": 25, "garden_unlocked": true},
-    "ironman_how_to": "Farm melons in the Garden to craft all pieces from Enchanted Melon Blocks."
+    "ironman_how_to": "Unlock Potato Collection IX in the Garden and upgrade Sprout Armor into Tater Armor."
   },
   {
     "id": "cropie_armor",
     "name": "Cropie Armor (4/4)",
     "track": "armor",
     "slot_group": "farming_armor",
-    "tier_order": 3,
+    "tier_order": 5,
     "rarity": "rare",
     "kind": "piece_set",
     "pieces": [
@@ -63,20 +107,20 @@
     "allow_ranchers_boots": true,
     "stats_fortune": 90,
     "stats_summary": [
-      "+90 Farming Fortune (full set)",
+      "+90 base Farming Fortune (+50 full set bonus)",
       "Squash drop chance on Melons, Pumpkins, and Cocoa Beans"
     ],
     "est_effort_hours": 6.0,
     "is_essential": false,
     "prerequisites": {"min_farming_level": 30, "garden_unlocked": true},
-    "ironman_how_to": "Farm Wheat, Potatoes, or Carrots while wearing Melon Armor to drop Cropies and upgrade each piece."
+    "ironman_how_to": "Farm Wheat, Potatoes, or Carrots while wearing Tater Armor to drop Cropies and upgrade each piece."
   },
   {
     "id": "squash_armor",
     "name": "Squash Armor (4/4)",
     "track": "armor",
     "slot_group": "farming_armor",
-    "tier_order": 4,
+    "tier_order": 6,
     "rarity": "epic",
     "kind": "piece_set",
     "pieces": [
@@ -88,7 +132,7 @@
     "allow_ranchers_boots": true,
     "stats_fortune": 110,
     "stats_summary": [
-      "+110 Farming Fortune (full set)",
+      "+110 base Farming Fortune (+75 full set bonus)",
       "Fermento drop chance on Sugar Cane, Mushrooms, Cactus, and Nether Wart"
     ],
     "est_effort_hours": 10.0,
@@ -101,7 +145,7 @@
     "name": "Fermento Armor (4/4)",
     "track": "armor",
     "slot_group": "farming_armor",
-    "tier_order": 5,
+    "tier_order": 7,
     "rarity": "legendary",
     "kind": "piece_set",
     "pieces": [
@@ -113,13 +157,38 @@
     "allow_ranchers_boots": true,
     "stats_fortune": 130,
     "stats_summary": [
-      "+130 Farming Fortune (full set)",
+      "+130 base Farming Fortune (+75 full set bonus)",
       "Drop chance for Cropie, Squash, Fermento, and Helianthus"
     ],
     "est_effort_hours": 18.0,
     "is_essential": false,
     "prerequisites": {"min_farming_level": 40, "garden_unlocked": true},
     "ironman_how_to": "Farm Sugar Cane, Mushrooms, Cactus, or Nether Wart in Squash Armor to collect Condensed Fermento and upgrade each piece."
+  },
+  {
+    "id": "helianthus_armor",
+    "name": "Helianthus Armor (4/4)",
+    "track": "armor",
+    "slot_group": "farming_armor",
+    "tier_order": 8,
+    "rarity": "legendary",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "helmet", "item_ids": ["HELIANTHUS_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["HELIANTHUS_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["HELIANTHUS_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["HELIANTHUS_BOOTS"]}
+    ],
+    "allow_ranchers_boots": true,
+    "stats_fortune": 150,
+    "stats_summary": [
+      "+150 base Farming Fortune (+75 full set bonus)",
+      "Combined drop bonuses for all lower crop tiers and Helianthus"
+    ],
+    "est_effort_hours": 30.0,
+    "is_essential": false,
+    "prerequisites": {"min_farming_level": 50, "garden_unlocked": true},
+    "ironman_how_to": "Farm mature Garden and Greenhouse crops in Fermento Armor to collect Condensed Helianthus and upgrade each piece."
   },
   {
     "id": "lotus_equipment",

@@ -1,4 +1,4 @@
-"""Tests for Task 4: curated farming catalog and schema loader."""
+"""Tests for the curated farming catalog and schema loader (0.26.1+ chain)."""
 
 import json
 
@@ -7,11 +7,14 @@ import pytest
 from app.engine.catalog import DEFAULT_CATALOG_PATH, load_farming_catalog
 
 EXPECTED_IDS = {
-    "farm_armor",
-    "melon_armor",
+    "farmhand_armor",
+    "haymaker_armor",
+    "sprout_armor",
+    "tater_armor",
     "cropie_armor",
     "squash_armor",
     "fermento_armor",
+    "helianthus_armor",
     "lotus_equipment",
     "pest_vest",
     "advanced_gardening_tool",
@@ -23,6 +26,17 @@ EXPECTED_IDS = {
     "mooshroom_cow_pet",
     "unlock_garden",
     "garden_plots_composter",
+}
+
+ARMOR_IDS = {
+    "farmhand_armor",
+    "haymaker_armor",
+    "sprout_armor",
+    "tater_armor",
+    "cropie_armor",
+    "squash_armor",
+    "fermento_armor",
+    "helianthus_armor",
 }
 
 
@@ -46,9 +60,9 @@ def test_load_farming_catalog_validates_all_tracks_and_entries():
 
     items = load_farming_catalog()
 
-    assert len(items) == 16
+    assert len(items) == 19
     ids = [item.id for item in items]
-    assert len(set(ids)) == 16
+    assert len(set(ids)) == 19
     assert set(ids) == EXPECTED_IDS
     assert {item.track for item in items} == {
         "armor",
@@ -57,19 +71,25 @@ def test_load_farming_catalog_validates_all_tracks_and_entries():
         "pets",
         "milestones",
     }
+    assert {item.id for item in items if item.track == "armor"} == ARMOR_IDS
     assert all(item.est_effort_hours > 0 for item in items)
     assert all(item.stats_summary for item in items)
     assert all(item.ironman_how_to.strip() for item in items)
 
 
-def test_melon_armor_supports_tater_alias_and_ranchers_boots():
+def test_sprout_and_tater_armor_accept_legacy_aliases():
     items = {item.id: item for item in load_farming_catalog()}
-    melon = items["melon_armor"]
 
-    assert melon.allow_ranchers_boots is True
-    helmet = next(piece for piece in melon.pieces if piece.slot == "helmet")
-    assert "MELON_HELMET" in helmet.item_ids
-    assert "TATER_HELMET" in helmet.item_ids
+    sprout = items["sprout_armor"]
+    sprout_helmet = next(piece for piece in sprout.pieces if piece.slot == "helmet")
+    assert "PUMPKIN_HELMET" in sprout_helmet.item_ids
+    assert "SPROUT_HELMET" in sprout_helmet.item_ids
+
+    tater = items["tater_armor"]
+    assert tater.allow_ranchers_boots is True
+    tater_helmet = next(piece for piece in tater.pieces if piece.slot == "helmet")
+    assert "MELON_HELMET" in tater_helmet.item_ids
+    assert "TATER_HELMET" in tater_helmet.item_ids
 
 
 def test_lotus_equipment_accepts_pest_vest_substitute_and_pest_vest_replaces_cloak():

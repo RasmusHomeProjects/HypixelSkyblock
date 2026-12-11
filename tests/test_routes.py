@@ -64,8 +64,13 @@ def test_demo_route_renders_farming_recommendations_and_tracks():
         "Rabbit Pet",
         "Replenish I",
         "Rancher",
+        # Still rendered in Progression Tracks (no longer a top-4 card).
         "First Dedicated Crop Tool",
-        "Melon / Tater Armor",
+        # 0.26.1+ armor chain names.
+        "Sprout Armor",
+        "Tater Armor",
+        "Haymaker Armor",
+        "Helianthus Armor",
     ]:
         assert expected in response.text, expected
     for track_title in TRACK_TITLES_IN_HTML:

@@ -1,4 +1,4 @@
-"""Tests for Task 5: farming efficiency & progression engine."""
+"""Tests for the farming efficiency & progression engine (0.26.1+ armor chain)."""
 
 from app.engine.catalog import load_farming_catalog
 from app.engine.farming import evaluate_farming
@@ -38,26 +38,61 @@ def test_demo_farmer_early_game_recommendations():
     report = evaluate_farming(profile, catalog)
 
     statuses = {node.item.id: node.status for track in report.tracks for node in track.nodes}
-    assert statuses["farm_armor"] == "OWNED"
+    assert statuses["farmhand_armor"] == "OWNED"
+    assert statuses["haymaker_armor"] == "OWNED"
     assert statuses["advanced_gardening_tool"] == "OWNED"
     assert statuses["unlock_garden"] == "OWNED"
     assert statuses["garden_plots_composter"] == "OWNED"
 
-    melon = _node(report, "melon_armor")
-    assert melon.status == "LOCKED"
-    assert "Farming 25" in melon.lock_reason
+    tater = _node(report, "tater_armor")
+    assert tater.status == "LOCKED"
+    assert "Farming 25" in tater.lock_reason
 
     assert report.estimated_gear_fortune == 50.0
 
+    # Sprout Armor (+20 FF / 1.0h = 20.0 FF/hr) beats first_crop_tool's
+    # 15.0 FF/hr for the last fortune slot after the three essentials.
     assert [rec.id for rec in report.recommendations] == [
         "rabbit_pet",
         "replenish_enchant",
         "ranchers_boots",
-        "first_crop_tool",
+        "sprout_armor",
     ]
 
 
-def test_in_place_armor_upgrade_2_melon_2_cropie():
+def test_sprout_armor_marks_farmhand_and_haymaker_owned():
+    profile = _profile(
+        farming_level=18,
+        # Garden unlocked so Farming 25 is the binding tater gate (the engine
+        # reports the garden prerequisite before the level prerequisite).
+        garden_unlocked=True,
+        items=[
+            {"item_id": "PUMPKIN_HELMET", "display_name": "Pumpkin Helmet"},
+            {"item_id": "PUMPKIN_CHESTPLATE", "display_name": "Pumpkin Chestplate"},
+            {"item_id": "PUMPKIN_LEGGINGS", "display_name": "Pumpkin Leggings"},
+            {"item_id": "PUMPKIN_BOOTS", "display_name": "Pumpkin Boots"},
+        ],
+    )
+
+    report = evaluate_farming(profile, load_farming_catalog())
+
+    statuses = {node.item.id: node.status for track in report.tracks for node in track.nodes}
+    assert statuses["farmhand_armor"] == "OWNED"
+    assert statuses["haymaker_armor"] == "OWNED"
+    assert statuses["sprout_armor"] == "OWNED"
+
+    tater = _node(report, "tater_armor")
+    assert tater.status == "LOCKED"
+    assert "Farming 25" in tater.lock_reason
+
+    assert report.estimated_gear_fortune == 60.0
+
+    rec_ids = [rec.id for rec in report.recommendations]
+    assert "farmhand_armor" not in rec_ids
+    assert "haymaker_armor" not in rec_ids
+
+
+def test_in_place_armor_upgrade_2_tater_2_cropie():
     profile = _profile(
         farming_level=32,
         garden_unlocked=True,
@@ -72,15 +107,15 @@ def test_in_place_armor_upgrade_2_melon_2_cropie():
 
     report = evaluate_farming(profile, load_farming_catalog())
 
-    melon = _node(report, "melon_armor")
-    assert melon.status == "OWNED"
+    tater = _node(report, "tater_armor")
+    assert tater.status == "OWNED"
 
     cropie = _node(report, "cropie_armor")
     assert cropie.status == "PARTIAL"
     assert cropie.owned_pieces == 2
     assert cropie.remaining_hours == 3.0
-    assert cropie.delta_fortune == 15.0
-    assert cropie.efficiency_ff_per_hr == 5.0
+    assert cropie.delta_fortune == 10.0
+    assert cropie.efficiency_ff_per_hr == 3.3
 
 
 def test_ranchers_boots_and_mixed_non_adjacent_armor():
@@ -97,11 +132,11 @@ def test_ranchers_boots_and_mixed_non_adjacent_armor():
     )
     report = evaluate_farming(mixed, load_farming_catalog())
 
-    melon = _node(report, "melon_armor")
-    assert melon.status == "PARTIAL"
-    assert melon.owned_pieces == 1
-    assert melon.remaining_hours == 1.25
-    assert melon.delta_fortune == 10.0
+    tater = _node(report, "tater_armor")
+    assert tater.status == "PARTIAL"
+    assert tater.owned_pieces == 1
+    assert tater.remaining_hours == 1.25
+    assert tater.delta_fortune == 15.0
 
     cropie = _node(report, "cropie_armor")
     assert cropie.status == "NEXT_UP"
@@ -120,7 +155,7 @@ def test_ranchers_boots_and_mixed_non_adjacent_armor():
         ],
     )
     report2 = evaluate_farming(ranchers_owned, load_farming_catalog())
-    assert _node(report2, "melon_armor").status == "OWNED"
+    assert _node(report2, "tater_armor").status == "OWNED"
 
 
 def test_lotus_partial_and_pest_vest_delta():
@@ -192,9 +227,9 @@ def test_elephant_supersedes_mooshroom_cow_not_rabbit():
 
 
 def test_all_eligible_owned_emits_level_farming_fallback():
-    # Everything obtainable at Farming 22 / Garden 6 is owned: full Farm armor,
-    # full Lotus set, Pest Vest, Replenish tool, Rancher's Boots, a crop tool,
-    # Rabbit + Legendary Elephant pets (Elephant supersedes Mooshroom Cow).
+    # Everything obtainable at Farming 22 / Garden 6 is owned: Farm (Haymaker)
+    # armor, full Sprout set, full Lotus set, Pest Vest, Replenish tool,
+    # Rancher's Boots, a crop tool, Rabbit + Legendary Elephant pets.
     # Only level-gated armor remains -> level-farming fallback card.
     profile = _profile(
         farming_level=22,
@@ -207,6 +242,10 @@ def test_all_eligible_owned_emits_level_farming_fallback():
             {"item_id": "FARM_ARMOR_CHESTPLATE", "display_name": "Farm Chestplate"},
             {"item_id": "FARM_ARMOR_LEGGINGS", "display_name": "Farm Leggings"},
             {"item_id": "FARM_ARMOR_BOOTS", "display_name": "Farm Boots"},
+            {"item_id": "PUMPKIN_HELMET", "display_name": "Pumpkin Helmet"},
+            {"item_id": "PUMPKIN_CHESTPLATE", "display_name": "Pumpkin Chestplate"},
+            {"item_id": "PUMPKIN_LEGGINGS", "display_name": "Pumpkin Leggings"},
+            {"item_id": "PUMPKIN_BOOTS", "display_name": "Pumpkin Boots"},
             {"item_id": "LOTUS_NECKLACE", "display_name": "Lotus Necklace"},
             {"item_id": "LOTUS_CLOAK", "display_name": "Lotus Cloak"},
             {"item_id": "LOTUS_BELT", "display_name": "Lotus Belt"},
@@ -233,4 +272,4 @@ def test_all_eligible_owned_emits_level_farming_fallback():
     assert card.id == "level_farming_25"
     assert "Level Farming to 25" in card.name
     assert "+4 Farming Fortune per level" in card.stats_summary
-    assert "Melon / Tater Armor (4/4)" in card.stats_summary[1]
+    assert "Tater Armor (4/4)" in card.stats_summary[1]
