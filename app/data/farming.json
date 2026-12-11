@@ -1,0 +1,342 @@
+[
+  {
+    "id": "farm_armor",
+    "name": "Farm Armor (4/4)",
+    "track": "armor",
+    "slot_group": "farming_armor",
+    "tier_order": 1,
+    "rarity": "rare",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "helmet", "item_ids": ["FARM_ARMOR_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["FARM_ARMOR_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["FARM_ARMOR_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["FARM_ARMOR_BOOTS"]}
+    ],
+    "allow_ranchers_boots": false,
+    "stats_fortune": 40,
+    "stats_summary": ["+40 Farming Fortune (full set)"],
+    "est_effort_hours": 0.5,
+    "is_essential": false,
+    "prerequisites": {"min_farming_level": 10},
+    "ironman_how_to": "Craft from 24 Enchanted Hay Bales farmed in the Hub wheat fields (Wheat IX collection)."
+  },
+  {
+    "id": "melon_armor",
+    "name": "Melon / Tater Armor (4/4)",
+    "track": "armor",
+    "slot_group": "farming_armor",
+    "tier_order": 2,
+    "rarity": "uncommon",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "helmet", "item_ids": ["MELON_HELMET", "TATER_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["MELON_CHESTPLATE", "TATER_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["MELON_LEGGINGS", "TATER_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["MELON_BOOTS", "TATER_BOOTS"]}
+    ],
+    "allow_ranchers_boots": true,
+    "stats_fortune": 60,
+    "stats_summary": [
+      "+60 Farming Fortune (full set)",
+      "Cropie drop chance on Wheat, Potatoes, and Carrots"
+    ],
+    "est_effort_hours": 2.5,
+    "is_essential": false,
+    "prerequisites": {"min_farming_level": 25, "garden_unlocked": true},
+    "ironman_how_to": "Farm melons in the Garden to craft all pieces from Enchanted Melon Blocks."
+  },
+  {
+    "id": "cropie_armor",
+    "name": "Cropie Armor (4/4)",
+    "track": "armor",
+    "slot_group": "farming_armor",
+    "tier_order": 3,
+    "rarity": "rare",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "helmet", "item_ids": ["CROPIE_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["CROPIE_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["CROPIE_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["CROPIE_BOOTS"]}
+    ],
+    "allow_ranchers_boots": true,
+    "stats_fortune": 90,
+    "stats_summary": [
+      "+90 Farming Fortune (full set)",
+      "Squash drop chance on Melons, Pumpkins, and Cocoa Beans"
+    ],
+    "est_effort_hours": 6.0,
+    "is_essential": false,
+    "prerequisites": {"min_farming_level": 30, "garden_unlocked": true},
+    "ironman_how_to": "Farm Wheat, Potatoes, or Carrots while wearing Melon Armor to drop Cropies and upgrade each piece."
+  },
+  {
+    "id": "squash_armor",
+    "name": "Squash Armor (4/4)",
+    "track": "armor",
+    "slot_group": "farming_armor",
+    "tier_order": 4,
+    "rarity": "epic",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "helmet", "item_ids": ["SQUASH_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["SQUASH_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["SQUASH_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["SQUASH_BOOTS"]}
+    ],
+    "allow_ranchers_boots": true,
+    "stats_fortune": 110,
+    "stats_summary": [
+      "+110 Farming Fortune (full set)",
+      "Fermento drop chance on Sugar Cane, Mushrooms, Cactus, and Nether Wart"
+    ],
+    "est_effort_hours": 10.0,
+    "is_essential": false,
+    "prerequisites": {"min_farming_level": 35, "garden_unlocked": true},
+    "ironman_how_to": "Farm Melons, Pumpkins, or Cocoa Beans in Cropie Armor to collect Squash and upgrade each piece."
+  },
+  {
+    "id": "fermento_armor",
+    "name": "Fermento Armor (4/4)",
+    "track": "armor",
+    "slot_group": "farming_armor",
+    "tier_order": 5,
+    "rarity": "legendary",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "helmet", "item_ids": ["FERMENTO_HELMET"]},
+      {"slot": "chestplate", "item_ids": ["FERMENTO_CHESTPLATE"]},
+      {"slot": "leggings", "item_ids": ["FERMENTO_LEGGINGS"]},
+      {"slot": "boots", "item_ids": ["FERMENTO_BOOTS"]}
+    ],
+    "allow_ranchers_boots": true,
+    "stats_fortune": 130,
+    "stats_summary": [
+      "+130 Farming Fortune (full set)",
+      "Drop chance for Cropie, Squash, Fermento, and Helianthus"
+    ],
+    "est_effort_hours": 18.0,
+    "is_essential": false,
+    "prerequisites": {"min_farming_level": 40, "garden_unlocked": true},
+    "ironman_how_to": "Farm Sugar Cane, Mushrooms, Cactus, or Nether Wart in Squash Armor to collect Condensed Fermento and upgrade each piece."
+  },
+  {
+    "id": "lotus_equipment",
+    "name": "Lotus Equipment (4/4)",
+    "track": "equipment",
+    "slot_group": null,
+    "tier_order": 1,
+    "rarity": "uncommon",
+    "kind": "piece_set",
+    "pieces": [
+      {"slot": "necklace", "item_ids": ["LOTUS_NECKLACE"]},
+      {"slot": "cloak", "item_ids": ["LOTUS_CLOAK"], "substitute_item_ids": ["PEST_VEST"]},
+      {"slot": "belt", "item_ids": ["LOTUS_BELT"]},
+      {"slot": "bracelet", "item_ids": ["LOTUS_BRACELET"]}
+    ],
+    "stats_fortune": 20,
+    "stats_summary": [
+      "+20 Farming Fortune base (+5 per piece)",
+      "Scales further with Garden visitors served"
+    ],
+    "est_effort_hours": 1.5,
+    "is_essential": false,
+    "prerequisites": {"garden_unlocked": true},
+    "ironman_how_to": "Serve Garden Visitors for Copper and buy all four Lotus pieces from SkyMart at the Garden desk."
+  },
+  {
+    "id": "pest_vest",
+    "name": "Pest Vest",
+    "track": "equipment",
+    "slot_group": "farming_cloak",
+    "tier_order": 2,
+    "rarity": "epic",
+    "kind": "single_item",
+    "item_ids": ["PEST_VEST"],
+    "replaces_item_id": "LOTUS_CLOAK",
+    "replaces_fortune": 5.0,
+    "stats_fortune": 25,
+    "stats_summary": [
+      "+25 Farming Fortune (Cloak slot)",
+      "+10 Bonus Pest Chance & faster Pest cooldown"
+    ],
+    "est_effort_hours": 4.0,
+    "is_essential": false,
+    "prerequisites": {"min_garden_level": 5, "garden_unlocked": true},
+    "ironman_how_to": "Hunt Garden Pests to earn Pesthunter drops and purchase or craft the Pest Vest cloak upgrade."
+  },
+  {
+    "id": "advanced_gardening_tool",
+    "name": "Advanced Gardening Hoe or Axe",
+    "track": "tools",
+    "rarity": "uncommon",
+    "kind": "single_item",
+    "item_ids": ["ADVANCED_GARDENING_HOE", "ADVANCED_GARDENING_AXE"],
+    "stats_fortune": 10,
+    "stats_summary": ["+10 Farming Fortune", "Fast early-game Garden harvesting"],
+    "est_effort_hours": 0.5,
+    "is_essential": false,
+    "prerequisites": {"garden_unlocked": true},
+    "ironman_how_to": "Complete your first few Garden Visitor offers for Copper and buy an Advanced Gardening Hoe or Axe from SkyMart."
+  },
+  {
+    "id": "replenish_enchant",
+    "name": "Replenish I Enchant",
+    "track": "tools",
+    "rarity": "rare",
+    "kind": "enchant_on_tool",
+    "enchant_name": "replenish",
+    "min_enchant_level": 1,
+    "stats_fortune": 0,
+    "stats_summary": ["Automatically replants crops on harvest"],
+    "est_effort_hours": 1.0,
+    "is_essential": true,
+    "prerequisites": {"garden_unlocked": true},
+    "ironman_how_to": "Reach Cocoa Beans VII collection in the Garden and craft a Replenish I book with 16 Enchanted Cookies and Paper."
+  },
+  {
+    "id": "ranchers_boots",
+    "name": "Rancher's Boots",
+    "track": "tools",
+    "rarity": "epic",
+    "kind": "single_item",
+    "item_ids": ["RANCHERS_BOOTS"],
+    "stats_fortune": 0,
+    "stats_summary": [
+      "Custom Speed Cap for optimal farm row speeds",
+      "+1 Farming Fortune per Farming Level"
+    ],
+    "est_effort_hours": 1.5,
+    "is_essential": true,
+    "prerequisites": {"min_farming_level": 20},
+    "ironman_how_to": "Reach Pumpkin XI collection and upgrade Farmer Boots with 16 Polished Pumpkins."
+  },
+  {
+    "id": "first_crop_tool",
+    "name": "First Dedicated Crop Tool",
+    "track": "tools",
+    "rarity": "rare",
+    "kind": "single_item",
+    "item_ids": [
+      "FUNGI_CUTTER",
+      "MELON_DICER",
+      "MELON_DICER_2",
+      "MELON_DICER_3",
+      "PUMPKIN_DICER",
+      "PUMPKIN_DICER_2",
+      "PUMPKIN_DICER_3",
+      "COCO_CHOPPER",
+      "CACTUS_KNIFE",
+      "THEORETICAL_HOE_WHEAT_1",
+      "THEORETICAL_HOE_WHEAT_2",
+      "THEORETICAL_HOE_WHEAT_3",
+      "THEORETICAL_HOE_CARROT_1",
+      "THEORETICAL_HOE_CARROT_2",
+      "THEORETICAL_HOE_CARROT_3",
+      "THEORETICAL_HOE_POTATO_1",
+      "THEORETICAL_HOE_POTATO_2",
+      "THEORETICAL_HOE_POTATO_3",
+      "THEORETICAL_HOE_CANE_1",
+      "THEORETICAL_HOE_CANE_2",
+      "THEORETICAL_HOE_CANE_3",
+      "THEORETICAL_HOE_WARTS_1",
+      "THEORETICAL_HOE_WARTS_2",
+      "THEORETICAL_HOE_WARTS_3"
+    ],
+    "stats_fortune": 30,
+    "stats_summary": [
+      "+30 Farming Fortune (crop-specific)",
+      "Unlocks crop tool upgrades and high-tier contest medals"
+    ],
+    "est_effort_hours": 2.0,
+    "is_essential": false,
+    "prerequisites": {"min_garden_level": 3, "garden_unlocked": true},
+    "ironman_how_to": "Enter Jacob's Farming Contests to earn a Gold/Silver/Bronze medal and Jacob's Tickets, then buy a crop-specific tool (such as Fungi Cutter, Melon/Pumpkin Dicer, or a Mathematical Hoe Blueprint) from Anita."
+  },
+  {
+    "id": "rabbit_pet",
+    "name": "Rabbit Pet (Uncommon+)",
+    "track": "pets",
+    "rarity": "uncommon",
+    "kind": "pet",
+    "pet_type": "RABBIT",
+    "min_pet_tier": "UNCOMMON",
+    "stats_fortune": 0,
+    "stats_summary": [
+      "+20% to +30% Farming XP boost",
+      "Faster progress toward Farming 25/30/35/40 armor gates"
+    ],
+    "est_effort_hours": 0.75,
+    "is_essential": true,
+    "prerequisites": {"min_farming_level": 5},
+    "ironman_how_to": "Unlock Raw Rabbit II collection in the Mushroom Desert and craft a Rabbit Pet using an Enchanted Egg (upgrade rarity at Kat if needed)."
+  },
+  {
+    "id": "elephant_pet",
+    "name": "Elephant Pet (Legendary)",
+    "track": "pets",
+    "slot_group": "fortune_pet",
+    "tier_order": 2,
+    "rarity": "legendary",
+    "kind": "pet",
+    "pet_type": "ELEPHANT",
+    "min_pet_tier": "LEGENDARY",
+    "stats_fortune": 150,
+    "stats_summary": ["+150 Farming Fortune at max level"],
+    "est_effort_hours": 10.0,
+    "is_essential": false,
+    "prerequisites": {"garden_unlocked": true},
+    "ironman_how_to": "Buy an Elephant Pet from Oringo during the Traveling Zoo event with coins and Enchanted Dark Oak, then upgrade to Legendary at Kat if needed."
+  },
+  {
+    "id": "mooshroom_cow_pet",
+    "name": "Mooshroom Cow Pet (Legendary)",
+    "track": "pets",
+    "slot_group": "fortune_pet",
+    "tier_order": 1,
+    "rarity": "legendary",
+    "kind": "pet",
+    "pet_type": "MOOSHROOM_COW",
+    "min_pet_tier": "LEGENDARY",
+    "stats_fortune": 110,
+    "stats_summary": [
+      "+110 Farming Fortune base + Strength-to-Fortune scaling",
+      "Extra Mushroom drops on every crop break"
+    ],
+    "est_effort_hours": 8.0,
+    "is_essential": false,
+    "prerequisites": {"garden_unlocked": true},
+    "ironman_how_to": "Unlock Mycelium collection on the Crimson Isle and craft a Mooshroom Cow Pet with Enchanted Mycelium and an Enchanted Egg."
+  },
+  {
+    "id": "unlock_garden",
+    "name": "Unlock the Garden",
+    "track": "milestones",
+    "rarity": "uncommon",
+    "kind": "milestone",
+    "require_garden_unlocked": true,
+    "stats_fortune": 0,
+    "stats_summary": ["Unlocks private Garden island, Visitors, Copper, and custom crop plots"],
+    "est_effort_hours": 0.25,
+    "is_essential": true,
+    "prerequisites": {"min_skyblock_level": 5},
+    "ironman_how_to": "Reach SkyBlock Level 5 and speak to Sam on your Private Island to unlock the Garden."
+  },
+  {
+    "id": "garden_plots_composter",
+    "name": "Unlock 3+ Garden Plots & Start Composter",
+    "track": "milestones",
+    "rarity": "uncommon",
+    "kind": "milestone",
+    "min_unlocked_plots": 3,
+    "require_composter_started": true,
+    "stats_fortune": 0,
+    "stats_summary": ["Unlocks room for multi-crop farms and passive Compost production"],
+    "est_effort_hours": 1.0,
+    "is_essential": true,
+    "prerequisites": {"min_garden_level": 1, "garden_unlocked": true},
+    "ironman_how_to": "Serve early Garden Visitors to buy Compost/unlock 3 plots and load crops + fuel into the Composter behind the Barn."
+  }
+]
+
