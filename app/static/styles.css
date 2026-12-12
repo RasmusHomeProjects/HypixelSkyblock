@@ -24,10 +24,16 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 680px 340px at 14% 0%, rgba(82, 196, 26, 0.065), transparent 72%),
+    radial-gradient(ellipse 640px 320px at 88% 4%, rgba(245, 176, 65, 0.06), transparent 70%),
+    linear-gradient(180deg, #0d121d 0%, var(--bg) 420px);
+  background-attachment: fixed;
   color: var(--text);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   line-height: 1.5;
+  min-height: 100vh;
 }
 
 .mono {
@@ -44,8 +50,10 @@ body {
   align-items: center;
   gap: 12px;
   padding: 12px 20px;
-  background: var(--elevated);
+  background: rgba(23, 30, 45, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(245, 176, 65, 0.14);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -135,9 +143,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(39, 49, 71, 0.85);
   padding-bottom: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .skill-tab {
@@ -149,17 +157,19 @@ body {
   padding: 8px 14px;
   border-radius: 8px 8px 0 0;
   border: 1px solid transparent;
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .skill-tab:hover {
   color: var(--text);
-  background: var(--surface);
+  background: rgba(27, 34, 50, 0.75);
 }
 
 .skill-tab.active {
   color: var(--gold);
-  background: var(--surface);
-  border-color: var(--border);
+  background: linear-gradient(180deg, rgba(245, 176, 65, 0.12) 0%, var(--surface) 100%);
+  border-color: rgba(245, 176, 65, 0.32);
+  box-shadow: inset 0 2px 0 var(--gold), 0 4px 16px rgba(245, 176, 65, 0.08);
 }
 
 .tab-muted {
@@ -186,10 +196,11 @@ body {
 /* ------------------------------------------------------------------ */
 
 .card {
-  background: var(--surface);
+  background: linear-gradient(180deg, #171e2f 0%, #121723 100%);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
 
 .banner {
@@ -236,12 +247,29 @@ body {
 /* ------------------------------------------------------------------ */
 
 .summary-strip {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px 24px;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #192235 0%, #131926 56%, #131d25 100%);
+  border-color: rgba(58, 72, 102, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.summary-strip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 52%, rgba(82, 196, 26, 0.08) 100%);
 }
 
 .summary-item {
@@ -309,7 +337,9 @@ body {
 }
 
 .rec-card {
-  border-left: 4px solid var(--accent, var(--border));
+  border-left: 1px solid var(--border);
+  background: linear-gradient(180deg, #192134 0%, #131926 100%);
+  border-top-color: rgba(245, 176, 65, 0.24);
 }
 
 .rec-badges {
@@ -387,7 +417,7 @@ body {
 }
 
 .node-card {
-  border-left: 4px solid var(--accent, var(--border));
+  border-left: 1px solid var(--border);
   padding: 12px 14px;
 }
 
@@ -699,10 +729,45 @@ body {
 .section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.section-emblem {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  color: var(--gold);
+  background: rgba(245, 176, 65, 0.12);
+  border: 1px solid rgba(245, 176, 65, 0.35);
+  box-shadow: 0 0 12px rgba(245, 176, 65, 0.14);
+  flex-shrink: 0;
+}
+
+.section-emblem-emerald {
+  color: var(--emerald);
+  background: rgba(82, 196, 26, 0.12);
+  border-color: rgba(82, 196, 26, 0.38);
+  box-shadow: 0 0 12px rgba(82, 196, 26, 0.14);
+}
+
+.section-rule {
+  flex: 1;
+  min-width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(245, 176, 65, 0.45) 0%, rgba(39, 49, 71, 0.45) 60%, transparent 100%);
 }
 
 .section-head .section-title {
@@ -710,8 +775,69 @@ body {
 }
 
 .section-hint {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
+  background: rgba(27, 34, 50, 0.55);
+  border: 1px solid rgba(39, 49, 71, 0.75);
+  border-radius: 999px;
+  padding: 3px 11px;
+}
+
+/* Ornamental SkyBlock divider between Top Next Steps and Progression Tracks */
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 24px;
+}
+
+.section-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(39, 49, 71, 0.7) 25%,
+    rgba(245, 176, 65, 0.48) 100%
+  );
+}
+
+.section-divider-line-right {
+  background: linear-gradient(
+    90deg,
+    rgba(82, 196, 26, 0.48) 0%,
+    rgba(39, 49, 71, 0.7) 75%,
+    transparent 100%
+  );
+}
+
+.section-divider-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #192133 0%, #121723 100%);
+  border: 1px solid rgba(245, 176, 65, 0.32);
+  box-shadow: 0 0 18px rgba(82, 196, 26, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.divider-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  border-radius: 1px;
+  opacity: 0.85;
+  box-shadow: 0 0 8px rgba(245, 176, 65, 0.65);
+}
+
+.divider-glyph {
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--emerald);
+  text-shadow: 0 0 10px rgba(82, 196, 26, 0.6);
 }
 
 .interactive-card {
@@ -727,16 +853,22 @@ body {
 .interactive-card:hover,
 .interactive-card:focus-visible {
   transform: translateY(-2px);
-  background: #182030;
+  background: linear-gradient(180deg, #1c263b 0%, #151c2c 100%);
   border-color: var(--accent, var(--gold));
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+  box-shadow:
+    inset 3px 0 0 var(--accent, var(--gold)),
+    0 10px 26px rgba(0, 0, 0, 0.42),
+    0 0 18px color-mix(in srgb, var(--accent, var(--gold)) 14%, transparent);
   outline: none;
 }
 
 .interactive-card.card-selected {
-  background: #1a2335;
+  background: linear-gradient(180deg, #1d283f 0%, #161f30 100%);
   border-color: var(--accent, var(--gold));
-  box-shadow: 0 0 0 1px var(--accent, var(--gold)), 0 8px 22px rgba(0, 0, 0, 0.38);
+  box-shadow:
+    inset 3px 0 0 var(--accent, var(--gold)),
+    0 10px 26px rgba(0, 0, 0, 0.42),
+    0 0 18px color-mix(in srgb, var(--accent, var(--gold)) 18%, transparent);
   opacity: 1;
 }
 
@@ -806,7 +938,7 @@ body {
   color: var(--emerald);
 }
 
-/* Tracks header, progress meters & filters */
+/* Tracks header, category accents, ornamental separators & filters */
 
 .tracks-header {
   display: flex;
@@ -814,14 +946,14 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
 
 .tracks-title-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .tracks-title-group .section-title {
@@ -839,13 +971,14 @@ body {
   width: 110px;
   height: 7px;
   border-radius: 999px;
-  background: var(--elevated);
+  background: #0d121c;
   border: 1px solid var(--border);
   overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
 }
 
 .progress-bar-sm {
-  width: 74px;
+  width: 78px;
   height: 6px;
 }
 
@@ -861,20 +994,149 @@ body {
   color: var(--text-muted);
 }
 
+/* Signature accent palette per Farming category */
+
+.track {
+  --track-accent: var(--gold);
+  margin-bottom: 30px;
+}
+
+.track[data-track-section="armor"] {
+  --track-accent: #52c41a;
+}
+
+.track[data-track-section="equipment"] {
+  --track-accent: #d966ff;
+}
+
+.track[data-track-section="tools"] {
+  --track-accent: #f5b041;
+}
+
+.track[data-track-section="pets"] {
+  --track-accent: #ff944d;
+}
+
+.track[data-track-section="milestones"] {
+  --track-accent: #38bdf8;
+}
+
 .track-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 6px;
-  margin-bottom: 10px;
+  gap: 14px;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 14px;
+}
+
+.track-title-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--track-accent) 16%, #141925) 0%,
+    rgba(20, 25, 37, 0.92) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--track-accent) 38%, var(--border));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 12px color-mix(in srgb, var(--track-accent) 10%, transparent);
+  flex-shrink: 0;
+}
+
+.track-icon-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--track-accent) 26%, #1b2232) 0%,
+    #0e131e 80%
+  );
+  border: 1px solid color-mix(in srgb, var(--track-accent) 52%, var(--border));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+  flex-shrink: 0;
 }
 
 .track-header .track-title {
   border-bottom: none;
   padding-bottom: 0;
-  margin-bottom: 0;
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: color-mix(in srgb, var(--track-accent) 35%, #eef3fb);
+}
+
+.track-divider {
+  flex: 1;
+  min-width: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.track-divider-node {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: var(--track-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--track-accent) 75%, transparent);
+}
+
+.track-divider-line {
+  flex: 1;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--track-accent) 62%, transparent) 0%,
+    color-mix(in srgb, var(--track-accent) 22%, var(--border)) 48%,
+    rgba(39, 49, 71, 0.25) 100%
+  );
+}
+
+.track .track-progress {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(18, 23, 35, 0.85);
+  border: 1px solid color-mix(in srgb, var(--track-accent) 24%, var(--border));
+  flex-shrink: 0;
+}
+
+.track .track-progress .progress-fill {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--track-accent) 70%, #ffffff) 0%,
+    var(--track-accent) 100%
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--track-accent) 45%, transparent);
+}
+
+.track.track-complete .track-progress {
+  border-color: rgba(82, 196, 26, 0.45);
+}
+
+.track.track-complete .track-progress .progress-label {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .track-divider {
+    display: none;
+  }
 }
 
 .filter-bar {

@@ -79,9 +79,13 @@
 </section>
 
 {% if report.recommendations %}
-<section class="section">
+<section class="section section-featured">
   <div class="section-head">
-    <h2 class="section-title">Top Next Steps</h2>
+    <div class="section-title-wrap">
+      <span class="section-emblem" aria-hidden="true">&#10022;</span>
+      <h2 class="section-title">Top Next Steps</h2>
+    </div>
+    <span class="section-rule" aria-hidden="true"></span>
     <span class="section-hint">Click any card for step-by-step Ironman guide &amp; recipe</span>
   </div>
   <div class="rec-grid">
@@ -130,9 +134,20 @@
 </section>
 {% endif %}
 
-<section class="section">
+<div class="section-divider" aria-hidden="true">
+  <span class="section-divider-line"></span>
+  <span class="section-divider-crest">
+    <span class="divider-diamond"></span>
+    <span class="divider-glyph">&#9752;</span>
+    <span class="divider-diamond"></span>
+  </span>
+  <span class="section-divider-line section-divider-line-right"></span>
+</div>
+
+<section class="section section-tracks">
   <div class="tracks-header">
     <div class="tracks-title-group">
+      <span class="section-emblem section-emblem-emerald" aria-hidden="true">&#9752;</span>
       <h2 class="section-title">Progression Tracks</h2>
       {% if overall_total %}
       {% set overall_pct = ((overall_owned / overall_total) * 100) | round | int %}
@@ -152,12 +167,18 @@
 
   {% for track in report.tracks %}
   {% set track_pct = ((track.owned_count / track.total_count) * 100) | round | int if track.total_count else 0 %}
-  <div class="track" data-track-section="{{ track.track_id }}">
+  <div class="track{% if track.total_count and track.owned_count == track.total_count %} track-complete{% endif %}" data-track-section="{{ track.track_id }}">
     <div class="track-header">
-      <h3 class="track-title track-title-with-icon">
-        <img class="track-icon" src="/static/icons/recipes/{{ track_icons.get(track.track_id, 'wheat.png') }}" alt="" width="20" height="20" onerror="this.style.display='none'">
-        {{ track.title }}
-      </h3>
+      <div class="track-title-chip">
+        <span class="track-icon-badge">
+          <img class="track-icon" src="/static/icons/recipes/{{ track_icons.get(track.track_id, 'wheat.png') }}" alt="" width="20" height="20" onerror="this.parentElement.style.display='none'">
+        </span>
+        <h3 class="track-title">{{ track.title }}</h3>
+      </div>
+      <div class="track-divider" aria-hidden="true">
+        <span class="track-divider-node"></span>
+        <span class="track-divider-line"></span>
+      </div>
       <div class="track-progress">
         <div class="progress-bar progress-bar-sm"><div class="progress-fill" style="width: {{ track_pct }}%"></div></div>
         <span class="progress-label mono">{{ track.owned_count }}/{{ track.total_count }}</span>
