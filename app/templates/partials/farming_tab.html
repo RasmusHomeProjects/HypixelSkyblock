@@ -199,9 +199,8 @@
   <p id="track-filter-empty" class="empty-note hidden">No Farming items match this filter.</p>
 </section>
 
-<!-- Slide-over Ironman Guide Drawer -->
-<div id="guide-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
-<aside id="guide-drawer" class="guide-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+<!-- Non-blocking Slide-over Ironman Guide Panel -->
+<aside id="guide-drawer" class="guide-drawer" role="complementary" aria-labelledby="drawer-title" aria-hidden="true">
   <div id="drawer-accent" class="drawer-accent"></div>
   <div class="drawer-header">
     <div class="drawer-header-main">
@@ -209,7 +208,7 @@
       <h2 id="drawer-title" class="drawer-title"></h2>
       <p id="drawer-lock" class="lock-reason hidden"></p>
     </div>
-    <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Close guide">&#10005;</button>
+    <button type="button" id="drawer-close" class="drawer-close-btn" title="Close guide (Esc)" aria-label="Close guide">&#10005;</button>
   </div>
   <div id="drawer-body" class="drawer-body"></div>
 </aside>
@@ -228,13 +227,18 @@
 
     var profileKey = "{{ report.profile.profile_id }}";
     var drawer = document.getElementById("guide-drawer");
-    var backdrop = document.getElementById("guide-backdrop");
     var drawerTitle = document.getElementById("drawer-title");
     var drawerBadges = document.getElementById("drawer-badges");
     var drawerLock = document.getElementById("drawer-lock");
     var drawerBody = document.getElementById("drawer-body");
     var drawerClose = document.getElementById("drawer-close");
     var activeItemId = null;
+
+    function highlightSelectedCards(itemId) {
+      document.querySelectorAll("[data-guide-id]").forEach(function (card) {
+        card.classList.toggle("card-selected", Boolean(itemId) && card.dataset.guideId === itemId);
+      });
+    }
 
     function storageKey(itemId) {
       return "sb-guide:" + profileKey + ":" + itemId;
@@ -447,36 +451,41 @@
         drawerBody.appendChild(recSec);
       }
 
-      backdrop.classList.remove("hidden");
-      backdrop.setAttribute("aria-hidden", "false");
       drawer.setAttribute("aria-hidden", "false");
+      drawerBody.scrollTop = 0;
       document.body.classList.add("drawer-open");
-      drawerClose.focus();
+      highlightSelectedCards(itemId);
     }
 
     function closeDrawer() {
       drawer.classList.remove("open");
       drawer.setAttribute("aria-hidden", "true");
-      backdrop.classList.add("hidden");
-      backdrop.setAttribute("aria-hidden", "true");
       document.body.classList.remove("drawer-open");
+      highlightSelectedCards(null);
       activeItemId = null;
     }
 
     document.querySelectorAll("[data-guide-id]").forEach(function (card) {
       card.addEventListener("click", function () {
+        if (activeItemId === card.dataset.guideId) {
+          closeDrawer();
+          return;
+        }
         renderDrawer(card.dataset.guideId);
       });
       card.addEventListener("keydown", function (event) {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
+          if (activeItemId === card.dataset.guideId) {
+            closeDrawer();
+            return;
+          }
           renderDrawer(card.dataset.guideId);
         }
       });
     });
 
     drawerClose.addEventListener("click", closeDrawer);
-    backdrop.addEventListener("click", closeDrawer);
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && activeItemId !== null) {
         closeDrawer();

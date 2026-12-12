@@ -733,6 +733,13 @@ body {
   outline: none;
 }
 
+.interactive-card.card-selected {
+  background: #1a2335;
+  border-color: var(--accent, var(--gold));
+  box-shadow: 0 0 0 1px var(--accent, var(--gold)), 0 8px 22px rgba(0, 0, 0, 0.38);
+  opacity: 1;
+}
+
 .interactive-card.node-complete {
   opacity: 0.84;
 }
@@ -900,31 +907,31 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Slide-over Ironman Guide Drawer                                     */
+/* Non-blocking Slide-over Ironman Guide Panel                         */
 /* ------------------------------------------------------------------ */
 
-body.drawer-open {
-  overflow: hidden;
+.page {
+  transition: padding-right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 8, 14, 0.66);
-  backdrop-filter: blur(4px);
-  z-index: 90;
+@media (min-width: 1120px) {
+  body.drawer-open .page {
+    max-width: 100%;
+    padding-right: 480px;
+  }
 }
 
 .guide-drawer {
   position: fixed;
-  top: 0;
+  top: 58px;
   right: 0;
   bottom: 0;
-  width: min(490px, 94vw);
+  width: min(460px, 92vw);
   background: #101521;
   border-left: 1px solid var(--border);
-  box-shadow: -16px 0 44px rgba(0, 0, 0, 0.55);
-  z-index: 100;
+  border-top: 1px solid var(--border);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
+  z-index: 40;
   display: flex;
   flex-direction: column;
   transform: translateX(102%);
@@ -967,23 +974,25 @@ body.drawer-open {
 
 .drawer-close-btn {
   background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+  border: 1px solid #3a4866;
+  color: var(--text);
   width: 32px;
   height: 32px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 700;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.14s ease, color 0.14s ease;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
 }
 
 .drawer-close-btn:hover {
   border-color: var(--gold);
-  color: var(--text);
+  background: rgba(245, 176, 65, 0.14);
+  color: var(--gold);
 }
 
 .drawer-body {
