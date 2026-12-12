@@ -75,7 +75,7 @@ def test_demo_route_renders_farming_recommendations_and_tracks():
         "+100 Farming Fortune",
         "FF/hr",
         # Per-crop summed fortune chips (Task 10) -> pixel-art icons (Task 11).
-        "Est. Crop Fortune",
+        "Est. Current Crop Fortune",
         "/static/icons/crops/wheat.svg",
         'alt="Wheat"',
         "161",
