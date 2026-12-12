@@ -754,3 +754,28 @@ def test_recipe_icon_pngs_are_served():
         response = client.get(f"/static/icons/recipes/{name}")
         assert response.status_code == 200, name
         assert response.content[:8] == b"\x89PNG\r\n\x1a\n", name
+
+
+def test_vanilla_blocks_and_golem_pets_resolve_icons():
+    from app.main import _owned_item_icon_for, _pet_icon_for
+
+    assert _pet_icon_for("GOLEM") == "iron_block.png"
+    assert _pet_icon_for("COPPER_GOLEM") == "copper_block.png"
+    for item_id, expected in [
+        ("DIRT", "dirt.png"),
+        ("ENCHANTED_DIRT", "dirt.png"),
+        ("STONE", "stone.png"),
+        ("SAND", "sand.png"),
+        ("GRAVEL", "gravel.png"),
+        ("SOUL_SAND", "soul_sand.png"),
+        ("ENDER_STONE", "end_stone.png"),
+        ("RED_MUSHROOM", "red_mushroom.png"),
+        ("CACTUS", "cactus.png"),
+        ("SEEDS", "wheat_seeds.png"),
+        ("COMPASS", "compass.png"),
+        ("FURNACE", "furnace.png"),
+    ]:
+        assert (
+            _owned_item_icon_for(OwnedItem(item_id=item_id, display_name=item_id))
+            == expected
+        ), item_id
