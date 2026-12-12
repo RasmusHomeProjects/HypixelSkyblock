@@ -78,6 +78,57 @@ def _format_pet_name(pet_type: str) -> str:
     return " ".join(word.capitalize() for word in pet_type.replace("_", " ").split())
 
 
+ITEM_ICONS: dict[str, str] = {
+    "farmhand_armor": "farmhand_armor.png",
+    "haymaker_armor": "haymaker_armor.png",
+    "sprout_armor": "sprout_armor.png",
+    "tater_armor": "tater_armor.png",
+    "cropie_armor": "cropie_armor.png",
+    "squash_armor": "squash_armor.png",
+    "fermento_armor": "fermento_armor.png",
+    "helianthus_armor": "helianthus_armor.png",
+    "lotus_equipment": "lotus_equipment.png",
+    "pest_vest": "pest_vest.png",
+    "advanced_gardening_tool": "gardening_hoe.png",
+    "replenish_enchant": "enchanted_book.png",
+    "ranchers_boots": "ranchers_boots.png",
+    "first_crop_tool": "crop_tool.png",
+    "rabbit_pet": "rabbit_pet.png",
+    "elephant_pet": "elephant_pet.png",
+    "mooshroom_cow_pet": "mooshroom_pet.png",
+    "unlock_garden": "garden_icon.png",
+    "garden_plots_composter": "composter.png",
+}
+
+TRACK_ICONS: dict[str, str] = {
+    "armor": "sprout_armor.png",
+    "equipment": "lotus_equipment.png",
+    "tools": "crop_tool.png",
+    "pets": "rabbit_pet.png",
+    "milestones": "composter.png",
+}
+
+SKILL_ICONS: dict[str, str] = {
+    "farming": "golden_hoe.png",
+    "stats": "nether_star.png",
+    "mining": "diamond_pickaxe.png",
+    "fishing": "fishing_rod.png",
+    "combat": "diamond_sword.png",
+    "foraging": "diamond_axe.png",
+    "enchanting": "enchanted_book.png",
+    "alchemy": "brewing_stand.png",
+}
+
+
+def _item_icon_for(item_id: str) -> str:
+    """Resolve a recipe/item icon filename for any catalog or synthetic item id."""
+    if item_id in ITEM_ICONS:
+        return ITEM_ICONS[item_id]
+    if item_id.startswith("level_farming_"):
+        return "golden_hoe.png"
+    return "wheat.png"
+
+
 def _build_guides_payload(report: FarmingReport) -> dict[str, dict]:
     """JSON-serializable guide lookup keyed by item/recommendation id.
 
@@ -92,6 +143,7 @@ def _build_guides_payload(report: FarmingReport) -> dict[str, dict]:
                 "id": node.item.id,
                 "name": node.item.name,
                 "rarity": node.item.rarity,
+                "icon": _item_icon_for(node.item.id),
                 "status": node.status,
                 "is_essential": node.item.is_essential,
                 "delta_fortune": node.delta_fortune,
@@ -109,6 +161,7 @@ def _build_guides_payload(report: FarmingReport) -> dict[str, dict]:
             "id": rec.id,
             "name": rec.name,
             "rarity": rec.rarity,
+            "icon": _item_icon_for(rec.id),
             "status": "NEXT_UP",
             "is_essential": rec.is_essential,
             "delta_fortune": rec.delta_fortune,
@@ -183,6 +236,9 @@ def create_app(
                 _group_items_by_container(report.profile.items) if report else []
             ),
             "format_pet_name": _format_pet_name,
+            "item_icon_for": _item_icon_for,
+            "track_icons": TRACK_ICONS,
+            "skill_icons": SKILL_ICONS,
             "guides_payload": _build_guides_payload(report) if report else {},
             "overall_owned": sum(t.owned_count for t in report.tracks) if report else 0,
             "overall_total": sum(t.total_count for t in report.tracks) if report else 0,

@@ -3,13 +3,17 @@
 {% block content %}
 <nav class="tab-bar" aria-label="Skill tabs">
   <a href="/tabs/farming" data-skill="farming"
-     class="skill-tab {% if active_tab == 'farming' %}active{% endif %}">Farming</a>
+     class="skill-tab {% if active_tab == 'farming' %}active{% endif %}">
+    <img class="tab-icon" src="/static/icons/recipes/{{ skill_icons['farming'] }}" alt="" width="18" height="18" onerror="this.style.display='none'">Farming
+  </a>
   <a href="/tabs/stats" data-skill="stats"
-     class="skill-tab {% if active_tab == 'stats' %}active{% endif %}">My Stats</a>
+     class="skill-tab {% if active_tab == 'stats' %}active{% endif %}">
+    <img class="tab-icon" src="/static/icons/recipes/{{ skill_icons['stats'] }}" alt="" width="18" height="18" onerror="this.style.display='none'">My Stats
+  </a>
   {% for skill_id, skill_title in skills %}
   {% if skill_id != 'farming' %}
   <a href="/tabs/{{ skill_id }}" data-skill="{{ skill_id }}" class="skill-tab tab-muted">
-    {{ skill_title }}<span class="tab-badge">soon</span>
+    <img class="tab-icon" src="/static/icons/recipes/{{ skill_icons.get(skill_id, 'wheat.png') }}" alt="" width="18" height="18" onerror="this.style.display='none'">{{ skill_title }}<span class="tab-badge">soon</span>
   </a>
   {% endif %}
   {% endfor %}

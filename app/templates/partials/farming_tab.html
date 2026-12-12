@@ -91,18 +91,30 @@
              tabindex="0"
              data-guide-id="{{ rec.id }}"
              aria-label="Open Ironman guide for {{ rec.name }}">
-      <div class="rec-badges">
-        {% if rec.is_essential %}
-        <span class="badge badge-essential">&#9733; ESSENTIAL</span>
-        {% elif rec.efficiency_ff_per_hr %}
-        <span class="badge badge-fortune mono">&#9752; {{ rec.efficiency_ff_per_hr }} FF/hr</span>
-        {% endif %}
-        <span class="pill mono">~{{ rec.remaining_hours }}h</span>
-        {% if rec.progress_label %}
-        <span class="pill mono">{{ rec.progress_label }}</span>
-        {% endif %}
+      <div class="rec-top">
+        <div class="item-icon-frame item-icon-frame-lg rarity-{{ rec.rarity }}">
+          <img class="item-sprite{% if rec.id == 'replenish_enchant' or rec.id == 'first_crop_tool' %} craft-enchanted{% endif %}"
+               src="/static/icons/recipes/{{ item_icon_for(rec.id) }}"
+               alt=""
+               width="32"
+               height="32"
+               onerror="this.parentElement.classList.add('icon-missing')">
+        </div>
+        <div class="rec-top-meta">
+          <div class="rec-badges">
+            {% if rec.is_essential %}
+            <span class="badge badge-essential">&#9733; ESSENTIAL</span>
+            {% elif rec.efficiency_ff_per_hr %}
+            <span class="badge badge-fortune mono">&#9752; {{ rec.efficiency_ff_per_hr }} FF/hr</span>
+            {% endif %}
+            <span class="pill mono">~{{ rec.remaining_hours }}h</span>
+            {% if rec.progress_label %}
+            <span class="pill mono">{{ rec.progress_label }}</span>
+            {% endif %}
+          </div>
+          <h3 class="rec-title rarity-{{ rec.rarity }}">{{ rec.name }}</h3>
+        </div>
       </div>
-      <h3 class="rec-title rarity-{{ rec.rarity }}">{{ rec.name }}</h3>
       <ul class="stat-list">
         {% for line in rec.stats_summary %}
         <li>{{ line }}</li>
@@ -142,7 +154,10 @@
   {% set track_pct = ((track.owned_count / track.total_count) * 100) | round | int if track.total_count else 0 %}
   <div class="track" data-track-section="{{ track.track_id }}">
     <div class="track-header">
-      <h3 class="track-title">{{ track.title }}</h3>
+      <h3 class="track-title track-title-with-icon">
+        <img class="track-icon" src="/static/icons/recipes/{{ track_icons.get(track.track_id, 'wheat.png') }}" alt="" width="20" height="20" onerror="this.style.display='none'">
+        {{ track.title }}
+      </h3>
       <div class="track-progress">
         <div class="progress-bar progress-bar-sm"><div class="progress-fill" style="width: {{ track_pct }}%"></div></div>
         <span class="progress-label mono">{{ track.owned_count }}/{{ track.total_count }}</span>
@@ -158,7 +173,17 @@
                data-filter-bucket="{{ filter_bucket }}"
                aria-label="Open Ironman guide for {{ node.item.name }}">
         <div class="node-head">
-          <h4 class="node-name rarity-{{ node.item.rarity }}">{{ node.item.name }}</h4>
+          <div class="node-title-group">
+            <div class="item-icon-frame item-icon-frame-sm rarity-{{ node.item.rarity }}">
+              <img class="item-sprite{% if node.item.id == 'replenish_enchant' or node.item.id == 'first_crop_tool' %} craft-enchanted{% endif %}"
+                   src="/static/icons/recipes/{{ item_icon_for(node.item.id) }}"
+                   alt=""
+                   width="24"
+                   height="24"
+                   onerror="this.parentElement.classList.add('icon-missing')">
+            </div>
+            <h4 class="node-name rarity-{{ node.item.rarity }}">{{ node.item.name }}</h4>
+          </div>
           {% if node.status == 'OWNED' %}
           <span class="status-badge status-owned">Owned</span>
           {% elif node.status == 'PARTIAL' %}
@@ -203,10 +228,15 @@
 <aside id="guide-drawer" class="guide-drawer" role="complementary" aria-labelledby="drawer-title" aria-hidden="true">
   <div id="drawer-accent" class="drawer-accent"></div>
   <div class="drawer-header">
-    <div class="drawer-header-main">
-      <div id="drawer-badges" class="rec-badges"></div>
-      <h2 id="drawer-title" class="drawer-title"></h2>
-      <p id="drawer-lock" class="lock-reason hidden"></p>
+    <div class="drawer-header-left">
+      <div id="drawer-icon-frame" class="item-icon-frame item-icon-frame-lg">
+        <img id="drawer-icon" class="item-sprite" src="" alt="" width="34" height="34" onerror="this.parentElement.classList.add('icon-missing')">
+      </div>
+      <div class="drawer-header-main">
+        <div id="drawer-badges" class="rec-badges"></div>
+        <h2 id="drawer-title" class="drawer-title"></h2>
+        <p id="drawer-lock" class="lock-reason hidden"></p>
+      </div>
     </div>
     <button type="button" id="drawer-close" class="drawer-close-btn" title="Close guide (Esc)" aria-label="Close guide">&#10005;</button>
   </div>
@@ -227,6 +257,8 @@
 
     var profileKey = "{{ report.profile.profile_id }}";
     var drawer = document.getElementById("guide-drawer");
+    var drawerIconFrame = document.getElementById("drawer-icon-frame");
+    var drawerIcon = document.getElementById("drawer-icon");
     var drawerTitle = document.getElementById("drawer-title");
     var drawerBadges = document.getElementById("drawer-badges");
     var drawerLock = document.getElementById("drawer-lock");
@@ -292,6 +324,11 @@
       drawer.className = "guide-drawer open rarity-" + (item.rarity || "common");
       drawerTitle.className = "drawer-title rarity-" + (item.rarity || "common");
       drawerTitle.textContent = item.name;
+      if (drawerIconFrame && drawerIcon && item.icon) {
+        drawerIconFrame.className = "item-icon-frame item-icon-frame-lg rarity-" + (item.rarity || "common");
+        drawerIcon.src = "/static/icons/recipes/" + item.icon;
+        drawerIcon.className = "item-sprite" + ((item.id === "replenish_enchant" || item.id === "first_crop_tool") ? " craft-enchanted" : "");
+      }
 
       drawerBadges.innerHTML = "";
       if (item.is_essential) {

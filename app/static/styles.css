@@ -1272,3 +1272,112 @@ body {
 .recipe-costs li {
   margin-bottom: 3px;
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Framed Faithful 32x item icons on cards, track headers & tabs       */
+/* ------------------------------------------------------------------ */
+
+.tab-icon,
+.track-icon,
+.item-sprite {
+  image-rendering: pixelated;
+  display: block;
+  flex-shrink: 0;
+}
+
+.tab-icon {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+.track-title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.track-icon {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+.item-icon-frame {
+  border-radius: 9px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--accent, var(--gold)) 20%, #1b2232) 0%,
+    #101521 78%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent, var(--border)) 48%, var(--border));
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.item-icon-frame-lg {
+  width: 48px;
+  height: 48px;
+}
+
+.item-icon-frame-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+}
+
+.item-icon-frame.icon-missing {
+  display: none;
+}
+
+.item-sprite {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+  transition: transform 0.16s ease;
+}
+
+.interactive-card:hover .item-icon-frame {
+  border-color: var(--accent, var(--gold));
+}
+
+.interactive-card:hover .item-sprite {
+  transform: scale(1.08);
+}
+
+.rec-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.rec-top-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.rec-top-meta .rec-badges {
+  margin-bottom: 5px;
+}
+
+.rec-top-meta .rec-title {
+  margin: 0;
+}
+
+.node-title-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.drawer-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
