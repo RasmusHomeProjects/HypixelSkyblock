@@ -98,6 +98,7 @@ class HypixelAPIProvider:
         farming_level = farming_xp_to_level(farming_xp)
 
         pets = self._parse_pets(member)
+        anita_fortune_level = self._parse_anita_fortune(member)
 
         (
             garden_unlocked,
@@ -105,6 +106,7 @@ class HypixelAPIProvider:
             garden_level,
             unlocked_plots,
             composter_started,
+            garden_crop_upgrades,
         ) = self._fetch_garden(str(target.get("profile_id") or ""))
 
         profile = PlayerProfile(
@@ -121,6 +123,8 @@ class HypixelAPIProvider:
             garden_level=garden_level,
             unlocked_plots=unlocked_plots,
             composter_started=composter_started,
+            anita_fortune_level=anita_fortune_level,
+            garden_crop_upgrades=garden_crop_upgrades,
             inventory_api_enabled=inventory_api_enabled,
             items=items,
             pets=pets,
@@ -239,7 +243,25 @@ class HypixelAPIProvider:
                 continue
         return pets
 
-    def _fetch_garden(self, profile_id: str) -> tuple[bool, float, int, int, bool]:
+    @staticmethod
+    def _parse_anita_fortune(member: dict) -> int:
+        """Extract Anita's Fortune level from Jacobs Contest perks.
+
+        Reads ``member.jacobs_contest.perks.double_drops``; anything absent,
+        non-dict, or not convertible to int degrades to 0.
+        """
+        jacobs = member.get("jacobs_contest")
+        perks = jacobs.get("perks") if isinstance(jacobs, dict) else None
+        if not isinstance(perks, dict):
+            perks = {}
+        try:
+            return int(perks.get("double_drops") or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    def _fetch_garden(
+        self, profile_id: str
+    ) -> tuple[bool, float, int, int, bool, dict[str, int]]:
         """Fetch Garden state; unavailable gardens degrade to defaults."""
         try:
             response = self._client.get(
@@ -251,7 +273,7 @@ class HypixelAPIProvider:
             raise HypixelApiError(f"Hypixel garden request failed: {exc}") from exc
 
         if response.status_code == 404:
-            return False, 0.0, 0, 0, False
+            return False, 0.0, 0, 0, False, {}
         self._raise_for_hypixel_status(response, "garden")
         try:
             payload = response.json()
@@ -260,7 +282,7 @@ class HypixelAPIProvider:
 
         garden = payload.get("garden") if isinstance(payload, dict) else None
         if not isinstance(garden, dict):
-            return False, 0.0, 0, 0, False
+            return False, 0.0, 0, 0, False, {}
 
         garden_xp = float(garden.get("garden_experience", 0.0) or 0.0)
         garden_level = garden_xp_to_level(garden_xp)
@@ -273,7 +295,24 @@ class HypixelAPIProvider:
             float(composter.get(key, 0) or 0) > 0
             for key in ("organic_matter", "fuel_units", "compost_units")
         )
-        return True, garden_xp, garden_level, unlocked_plots, composter_started
+
+        crop_upgrades: dict[str, int] = {}
+        upgrades_raw = garden.get("crop_upgrade_levels")
+        if isinstance(upgrades_raw, dict):
+            for crop_key, tier in upgrades_raw.items():
+                try:
+                    crop_upgrades[str(crop_key).upper()] = int(tier)
+                except (TypeError, ValueError):
+                    continue
+
+        return (
+            True,
+            garden_xp,
+            garden_level,
+            unlocked_plots,
+            composter_started,
+            crop_upgrades,
+        )
 
     @staticmethod
     def _raise_for_hypixel_status(response: httpx.Response, endpoint: str) -> None:

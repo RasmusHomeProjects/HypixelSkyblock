@@ -278,3 +278,36 @@ def test_all_eligible_owned_emits_level_farming_fallback():
     assert "Level Farming to 25" in card.name
     assert "+4 Farming Fortune per level" in card.stats_summary
     assert "Tater Armor (4/4)" in card.stats_summary[1]
+
+
+def test_crop_fortunes_sum_global_and_crop_upgrades():
+    profile = DemoProfileProvider().get_profile("DemoFarmer")
+    catalog = load_farming_catalog()
+
+    report = evaluate_farming(profile, catalog)
+
+    # Sanity: base = Farming 88 (22*4) + Plots 9 (3*3) + Anita 4 (1*4)
+    #          + Gear 50 = 151.
+    assert report.estimated_gear_fortune == 50.0
+    assert len(report.crop_fortunes) == 10
+    crops = {crop.crop_key: crop for crop in report.crop_fortunes}
+    assert crops["WHEAT"].name == "Wheat"
+    assert crops["WHEAT"].upgrade_level == 2
+    assert crops["WHEAT"].total_fortune == 161  # 151 + 2*5
+    assert crops["CARROT_ITEM"].total_fortune == 156  # 151 + 1*5
+    assert crops["POTATO_ITEM"].total_fortune == 151  # no upgrade
+    assert crops["MELON"].total_fortune == 156
+    assert crops["WHEAT"].breakdown == (
+        "Farming +88 · Plots +9 · Anita +4 · Gear +50 · Upgrade T2 +10"
+    )
+
+    # Extra Greenhouse crop keys are appended (sorted by key), +5 FF per tier.
+    profile.garden_crop_upgrades = {**profile.garden_crop_upgrades, "MOONFLOWER": 3}
+    report2 = evaluate_farming(profile, catalog)
+
+    assert len(report2.crop_fortunes) == 11
+    moonflower = report2.crop_fortunes[-1]
+    assert moonflower.crop_key == "MOONFLOWER"
+    assert moonflower.name == "Moonflower"
+    assert moonflower.upgrade_level == 3
+    assert moonflower.total_fortune == 166  # 151 + 3*5

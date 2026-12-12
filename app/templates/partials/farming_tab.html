@@ -57,6 +57,18 @@
     <span class="summary-label">Est. Gear Fortune</span>
     <span class="summary-value mono fortune">&#9752; +{{ report.estimated_gear_fortune }}</span>
   </div>
+  {% if report.crop_fortunes %}
+  <div class="summary-item summary-crops">
+    <span class="summary-label">Est. Crop Fortune</span>
+    <div class="crop-fortune-grid">
+      {% for crop in report.crop_fortunes %}
+      <span class="crop-chip mono" title="{{ crop.name }}: {{ crop.total_fortune }} FF ({{ crop.breakdown }})">
+        <span class="crop-name">{{ crop.name }}:</span> <strong class="crop-val">{{ crop.total_fortune }}</strong>
+      </span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
 </section>
 
 {% if report.recommendations %}

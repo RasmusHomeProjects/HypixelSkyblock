@@ -7,6 +7,7 @@ fortune total, ranked next-step recommendations, and per-track views.
 
 from app.models import (
     CatalogItem,
+    CropFortune,
     EvaluatedNode,
     FarmingReport,
     PlayerProfile,
@@ -23,6 +24,19 @@ PET_TIER_ORDER = {
     "LEGENDARY": 5,
     "MYTHIC": 6,
 }
+
+GARDEN_CROPS: list[tuple[str, str]] = [
+    ("WHEAT", "Wheat"),
+    ("CARROT_ITEM", "Carrot"),
+    ("POTATO_ITEM", "Potato"),
+    ("PUMPKIN", "Pumpkin"),
+    ("MELON", "Melon"),
+    ("MUSHROOM_COLLECTION", "Mushroom"),
+    ("INK_SACK:3", "Cocoa"),
+    ("CACTUS", "Cactus"),
+    ("SUGAR_CANE", "Sugar Cane"),
+    ("NETHER_STALK", "Nether Wart"),
+]
 
 TRACK_VIEWS: list[tuple[str, str]] = [
     ("armor", "Armor"),
@@ -359,6 +373,62 @@ def _estimate_gear_fortune(
     return round(total, 1)
 
 
+def _build_crop_fortunes(
+    profile: PlayerProfile, gear_ff: float
+) -> list[CropFortune]:
+    """Sum global Fortune sources per Garden crop (no extra API data needed).
+
+    Global components: Farming level (+4/level), unlocked plots (+3 each),
+    Anita's Fortune (+4/level), and estimated gear fortune. Each crop adds
+    +5 FF per Garden crop-upgrade tier. Unknown crop keys with a positive
+    tier (e.g. newer Greenhouse crops) are appended sorted by key.
+    """
+    farming_level_ff = profile.farming_level * 4
+    plots_ff = profile.unlocked_plots * 3
+    anita_ff = profile.anita_fortune_level * 4
+    base_global_ff = farming_level_ff + plots_ff + anita_ff + gear_ff
+
+    def breakdown(tier: int, upgrade_ff: int) -> str:
+        return (
+            f"Farming +{farming_level_ff} · Plots +{plots_ff} · Anita +{anita_ff}"
+            f" · Gear +{gear_ff:g} · Upgrade T{tier} +{upgrade_ff}"
+        )
+
+    crops: list[CropFortune] = []
+    standard_keys = {crop_key for crop_key, _ in GARDEN_CROPS}
+    for crop_key, crop_name in GARDEN_CROPS:
+        tier = max(0, int(profile.garden_crop_upgrades.get(crop_key, 0)))
+        upgrade_ff = tier * 5
+        crops.append(
+            CropFortune(
+                crop_key=crop_key,
+                name=crop_name,
+                upgrade_level=tier,
+                total_fortune=round(base_global_ff + upgrade_ff),
+                breakdown=breakdown(tier, upgrade_ff),
+            )
+        )
+    for crop_key in sorted(profile.garden_crop_upgrades):
+        if crop_key in standard_keys:
+            continue
+        tier = max(0, int(profile.garden_crop_upgrades[crop_key]))
+        if tier <= 0:
+            continue
+        upgrade_ff = tier * 5
+        crops.append(
+            CropFortune(
+                crop_key=crop_key,
+                name=" ".join(
+                    word.capitalize() for word in crop_key.replace("_", " ").split()
+                ),
+                upgrade_level=tier,
+                total_fortune=round(base_global_ff + upgrade_ff),
+                breakdown=breakdown(tier, upgrade_ff),
+            )
+        )
+    return crops
+
+
 def _build_recommendations(
     profile: PlayerProfile, nodes: list[EvaluatedNode]
 ) -> list[Recommendation]:
@@ -491,6 +561,8 @@ def evaluate_farming(
         profile, catalog, owned_item_ids, owned_enchants, best_pet_tier
     )
 
+    crop_fortunes = _build_crop_fortunes(profile, estimated_gear_fortune)
+
     recommendations = _build_recommendations(profile, nodes)
 
     nodes_by_track: dict[str, list[EvaluatedNode]] = {
@@ -508,4 +580,5 @@ def evaluate_farming(
         estimated_gear_fortune=estimated_gear_fortune,
         recommendations=recommendations,
         tracks=tracks,
+        crop_fortunes=crop_fortunes,
     )

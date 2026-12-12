@@ -33,6 +33,8 @@ class DemoProfileProvider:
             garden_level=4,
             unlocked_plots=3,
             composter_started=True,
+            anita_fortune_level=1,
+            garden_crop_upgrades={"WHEAT": 2, "CARROT_ITEM": 1, "MELON": 1},
             inventory_api_enabled=True,
             items=[
                 OwnedItem(

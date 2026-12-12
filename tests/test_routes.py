@@ -74,6 +74,12 @@ def test_demo_route_renders_farming_recommendations_and_tracks():
         # Total-Fortune armor copy + locked-card reference FF/hr pill.
         "+100 Farming Fortune",
         "FF/hr",
+        # Per-crop summed fortune chips (Task 10).
+        "Est. Crop Fortune",
+        "Wheat:",
+        "161",
+        "Carrot:",
+        "156",
     ]:
         assert expected in response.text, expected
     for track_title in TRACK_TITLES_IN_HTML:

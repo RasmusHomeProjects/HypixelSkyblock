@@ -66,6 +66,7 @@ def _member() -> dict:
     return {
         "leveling": {"experience": 3542},  # -> skyblock level 35
         "player_data": {"experience": {"SKILL_FARMING": 1_222_425.0}},  # -> farming 22
+        "jacobs_contest": {"perks": {"double_drops": 1}},  # -> Anita Fortune 1
         "pets_data": {
             "pets": [
                 {"type": "elephant", "tier": "rare", "exp": 5.0},
@@ -122,6 +123,7 @@ def _garden_payload() -> dict:
         "garden": {
             "garden_experience": 1070.0,  # -> garden level 5
             "unlocked_plots_ids": ["plot_1", "plot_2", "plot_3"],
+            "crop_upgrade_levels": {"WHEAT": 2, "CARROT_ITEM": 1, "MELON": 1},
             "composter_data": {
                 "upgrades": {"compost_capacity": 1024},
                 "organic_matter": 250.0,
@@ -336,6 +338,8 @@ def test_full_profile_import_selects_ironman_and_decodes_everything():
     assert profile.garden_level == 5
     assert profile.unlocked_plots == 3
     assert profile.composter_started is True
+    assert profile.anita_fortune_level == 1
+    assert profile.garden_crop_upgrades == {"WHEAT": 2, "CARROT_ITEM": 1, "MELON": 1}
 
     assert profile.pets == [OwnedPet(pet_type="ELEPHANT", tier="RARE", exp=5.0)]
 
@@ -401,7 +405,66 @@ def test_garden_unavailable_degrades_to_defaults(garden_status, garden_body):
     assert profile.garden_level == 0
     assert profile.unlocked_plots == 0
     assert profile.composter_started is False
+    assert profile.garden_crop_upgrades == {}
     assert len(profile.items) == 2
+
+
+def test_anita_fortune_defaults_to_zero_when_absent_or_invalid():
+    # No jacobs_contest key at all -> 0.
+    transport, _ = _build_transport(
+        profiles_body={
+            "success": True,
+            "profiles": [
+                _profile(
+                    profile_id="p",
+                    cute_name="P",
+                    selected=True,
+                    member={"leveling": {"experience": 0}},
+                )
+            ],
+        }
+    )
+    profile = _make_provider(transport).get_profile("TestUser")
+    assert profile.anita_fortune_level == 0
+
+    # Invalid double_drops value -> 0.
+    transport2, _ = _build_transport(
+        profiles_body={
+            "success": True,
+            "profiles": [
+                _profile(
+                    profile_id="p",
+                    cute_name="P",
+                    selected=True,
+                    member={
+                        "leveling": {"experience": 0},
+                        "jacobs_contest": {"perks": {"double_drops": "abc"}},
+                    },
+                )
+            ],
+        }
+    )
+    profile2 = _make_provider(transport2).get_profile("TestUser")
+    assert profile2.anita_fortune_level == 0
+
+
+def test_garden_crop_upgrades_parse_valid_and_ignore_malformed():
+    garden_body = {
+        "success": True,
+        "garden": {
+            "garden_experience": 0.0,
+            "crop_upgrade_levels": {
+                "WHEAT": "2",  # valid numeric string -> 2
+                "CARROT_ITEM": "abc",  # malformed -> ignored
+                "POTATO_ITEM": None,  # malformed -> ignored
+                "melon": 1,  # lowercase key -> uppercased
+            },
+        },
+    }
+    transport, _ = _build_transport(garden_body=garden_body)
+    profile = _make_provider(transport).get_profile("TestUser")
+
+    assert profile.garden_crop_upgrades == {"WHEAT": 2, "MELON": 1}
 
 
 # ---------------------------------------------------------------------------

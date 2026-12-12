@@ -48,6 +48,8 @@ class PlayerProfile(BaseModel):
     garden_level: int = 0
     unlocked_plots: int = 0
     composter_started: bool = False
+    anita_fortune_level: int = 0
+    garden_crop_upgrades: dict[str, int] = Field(default_factory=dict)
     inventory_api_enabled: bool = True
     items: list[OwnedItem] = Field(default_factory=list)
     pets: list[OwnedPet] = Field(default_factory=list)
@@ -140,6 +142,16 @@ class TrackView(BaseModel):
     nodes: list[EvaluatedNode]
 
 
+class CropFortune(BaseModel):
+    """Summed estimated Farming Fortune for one Garden crop."""
+
+    crop_key: str
+    name: str
+    upgrade_level: int = 0
+    total_fortune: int
+    breakdown: str
+
+
 class FarmingReport(BaseModel):
     """The full report rendered for the farming tab."""
 
@@ -147,3 +159,4 @@ class FarmingReport(BaseModel):
     estimated_gear_fortune: float
     recommendations: list[Recommendation]
     tracks: list[TrackView]
+    crop_fortunes: list[CropFortune] = Field(default_factory=list)

@@ -621,3 +621,37 @@ body {
   color: #f5d467;
   font-weight: 600;
 }
+
+/* ------------------------------------------------------------------ */
+/* Per-crop summed fortune chips (farming summary strip)               */
+/* ------------------------------------------------------------------ */
+
+.summary-crops {
+  flex: 1 1 360px;
+  min-width: 260px;
+}
+
+.crop-fortune-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.crop-chip {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.crop-name {
+  color: var(--text-muted);
+}
+
+.crop-val {
+  color: var(--emerald);
+}
