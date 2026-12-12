@@ -112,3 +112,15 @@ def test_load_farming_catalog_rejects_duplicate_ids(tmp_path):
     )
     with pytest.raises(ValueError, match="[Dd]uplicate"):
         load_farming_catalog(catalog_path)
+
+
+def test_every_catalog_entry_has_complete_ironman_guide():
+    items = load_farming_catalog()
+    for item in items:
+        assert item.guide is not None, item.id
+        assert item.guide.where, item.id
+        assert len(item.guide.steps) >= 3, item.id
+        assert item.guide.fastest_method.strip(), item.id
+        assert item.guide.recipe is not None, item.id
+        if item.guide.recipe.grid:
+            assert len(item.guide.recipe.grid) == 9, item.id

@@ -25,7 +25,7 @@
 
 {% if report and report.profile.game_mode != "ironman" %}
 <div class="banner banner-info">
-  <p>Standard profile — Ironman recommendations are shown below as a reference.</p>
+  <p>Standard profile &#8212; Ironman recommendations are shown below as a reference.</p>
 </div>
 {% endif %}
 
@@ -80,10 +80,17 @@
 
 {% if report.recommendations %}
 <section class="section">
-  <h2 class="section-title">Top Next Steps</h2>
+  <div class="section-head">
+    <h2 class="section-title">Top Next Steps</h2>
+    <span class="section-hint">Click any card for step-by-step Ironman guide &amp; recipe</span>
+  </div>
   <div class="rec-grid">
     {% for rec in report.recommendations %}
-    <article class="card rec-card rarity-{{ rec.rarity }}">
+    <article class="card rec-card interactive-card rarity-{{ rec.rarity }}"
+             role="button"
+             tabindex="0"
+             data-guide-id="{{ rec.id }}"
+             aria-label="Open Ironman guide for {{ rec.name }}">
       <div class="rec-badges">
         {% if rec.is_essential %}
         <span class="badge badge-essential">&#9733; ESSENTIAL</span>
@@ -101,7 +108,10 @@
         <li>{{ line }}</li>
         {% endfor %}
       </ul>
-      <p class="how-to">{{ rec.ironman_how_to }}</p>
+      <div class="card-footer">
+        <span class="step-progress-pill mono hidden" data-step-badge="{{ rec.id }}"></span>
+        <span class="guide-cue">Guide <span class="guide-arrow">&#8594;</span></span>
+      </div>
     </article>
     {% endfor %}
   </div>
@@ -109,13 +119,44 @@
 {% endif %}
 
 <section class="section">
-  <h2 class="section-title">Progression Tracks</h2>
+  <div class="tracks-header">
+    <div class="tracks-title-group">
+      <h2 class="section-title">Progression Tracks</h2>
+      {% if overall_total %}
+      {% set overall_pct = ((overall_owned / overall_total) * 100) | round | int %}
+      <div class="overall-progress" title="{{ overall_owned }} of {{ overall_total }} Farming milestones completed">
+        <div class="progress-bar"><div class="progress-fill" style="width: {{ overall_pct }}%"></div></div>
+        <span class="progress-label mono">{{ overall_owned }}/{{ overall_total }}</span>
+      </div>
+      {% endif %}
+    </div>
+    <div class="filter-bar" role="group" aria-label="Filter progression tracks">
+      <button type="button" class="filter-pill active" data-filter="all">All</button>
+      <button type="button" class="filter-pill" data-filter="actionable">Actionable</button>
+      <button type="button" class="filter-pill" data-filter="owned">Owned</button>
+      <button type="button" class="filter-pill" data-filter="locked">Locked</button>
+    </div>
+  </div>
+
   {% for track in report.tracks %}
-  <div class="track">
-    <h3 class="track-title">{{ track.title }}</h3>
+  {% set track_pct = ((track.owned_count / track.total_count) * 100) | round | int if track.total_count else 0 %}
+  <div class="track" data-track-section="{{ track.track_id }}">
+    <div class="track-header">
+      <h3 class="track-title">{{ track.title }}</h3>
+      <div class="track-progress">
+        <div class="progress-bar progress-bar-sm"><div class="progress-fill" style="width: {{ track_pct }}%"></div></div>
+        <span class="progress-label mono">{{ track.owned_count }}/{{ track.total_count }}</span>
+      </div>
+    </div>
     <div class="node-grid">
       {% for node in track.nodes %}
-      <article class="card node-card rarity-{{ node.item.rarity }}">
+      {% set filter_bucket = 'owned' if node.status in ('OWNED', 'SUPERSEDED') else ('locked' if node.status == 'LOCKED' else 'actionable') %}
+      <article class="card node-card interactive-card rarity-{{ node.item.rarity }}{% if node.status == 'OWNED' or node.status == 'SUPERSEDED' %} node-complete{% elif node.status == 'LOCKED' %} node-locked{% endif %}"
+               role="button"
+               tabindex="0"
+               data-guide-id="{{ node.item.id }}"
+               data-filter-bucket="{{ filter_bucket }}"
+               aria-label="Open Ironman guide for {{ node.item.name }}">
         <div class="node-head">
           <h4 class="node-name rarity-{{ node.item.rarity }}">{{ node.item.name }}</h4>
           {% if node.status == 'OWNED' %}
@@ -138,20 +179,336 @@
           <li>{{ line }}</li>
           {% endfor %}
         </ul>
-        {% if node.status != 'OWNED' and node.status != 'SUPERSEDED' %}
-        <div class="node-pills">
-          <span class="pill mono">~{{ node.remaining_hours }}h</span>
-          {% if node.efficiency_ff_per_hr %}
-          <span class="pill mono">&#9752; {{ node.efficiency_ff_per_hr }} FF/hr</span>
-          {% endif %}
+        <div class="card-footer node-footer">
+          <div class="node-pills">
+            {% if node.status != 'OWNED' and node.status != 'SUPERSEDED' %}
+            <span class="pill mono">~{{ node.remaining_hours }}h</span>
+            {% if node.efficiency_ff_per_hr %}
+            <span class="pill mono">&#9752; {{ node.efficiency_ff_per_hr }} FF/hr</span>
+            {% endif %}
+            {% endif %}
+            <span class="step-progress-pill mono hidden" data-step-badge="{{ node.item.id }}"></span>
+          </div>
+          <span class="guide-cue guide-cue-subtle">Guide <span class="guide-arrow">&#8594;</span></span>
         </div>
-        {% endif %}
       </article>
       {% endfor %}
     </div>
   </div>
   {% endfor %}
+  <p id="track-filter-empty" class="empty-note hidden">No Farming items match this filter.</p>
 </section>
+
+<!-- Slide-over Ironman Guide Drawer -->
+<div id="guide-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+<aside id="guide-drawer" class="guide-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div id="drawer-accent" class="drawer-accent"></div>
+  <div class="drawer-header">
+    <div class="drawer-header-main">
+      <div id="drawer-badges" class="rec-badges"></div>
+      <h2 id="drawer-title" class="drawer-title"></h2>
+      <p id="drawer-lock" class="lock-reason hidden"></p>
+    </div>
+    <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Close guide">&#10005;</button>
+  </div>
+  <div id="drawer-body" class="drawer-body"></div>
+</aside>
+
+<script type="application/json" id="farming-guides-data">{{ guides_payload | tojson }}</script>
+<script>
+  (function () {
+    var dataEl = document.getElementById("farming-guides-data");
+    if (!dataEl) return;
+    var guides = {};
+    try {
+      guides = JSON.parse(dataEl.textContent || "{}");
+    } catch (e) {
+      return;
+    }
+
+    var profileKey = "{{ report.profile.profile_id }}";
+    var drawer = document.getElementById("guide-drawer");
+    var backdrop = document.getElementById("guide-backdrop");
+    var drawerTitle = document.getElementById("drawer-title");
+    var drawerBadges = document.getElementById("drawer-badges");
+    var drawerLock = document.getElementById("drawer-lock");
+    var drawerBody = document.getElementById("drawer-body");
+    var drawerClose = document.getElementById("drawer-close");
+    var activeItemId = null;
+
+    function storageKey(itemId) {
+      return "sb-guide:" + profileKey + ":" + itemId;
+    }
+
+    function loadChecked(itemId) {
+      try {
+        var raw = localStorage.getItem(storageKey(itemId));
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveChecked(itemId, indices) {
+      try {
+        localStorage.setItem(storageKey(itemId), JSON.stringify(indices));
+      } catch (e) {}
+    }
+
+    function updateStepBadges(itemId) {
+      var entry = guides[itemId];
+      var total = entry && entry.guide && entry.guide.steps ? entry.guide.steps.length : 0;
+      var done = loadChecked(itemId).filter(function (i) { return i >= 0 && i < total; }).length;
+      document.querySelectorAll('[data-step-badge="' + itemId + '"]').forEach(function (el) {
+        if (done > 0 && total > 0) {
+          el.textContent = done + "/" + total + " steps";
+          el.classList.remove("hidden");
+        } else {
+          el.textContent = "";
+          el.classList.add("hidden");
+        }
+      });
+    }
+
+    Object.keys(guides).forEach(updateStepBadges);
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    function renderDrawer(itemId) {
+      var item = guides[itemId];
+      if (!item) return;
+      activeItemId = itemId;
+
+      drawer.className = "guide-drawer open rarity-" + (item.rarity || "common");
+      drawerTitle.className = "drawer-title rarity-" + (item.rarity || "common");
+      drawerTitle.textContent = item.name;
+
+      drawerBadges.innerHTML = "";
+      if (item.is_essential) {
+        drawerBadges.appendChild(el("span", "badge badge-essential", "\u2605 ESSENTIAL"));
+      } else if (item.efficiency_ff_per_hr) {
+        drawerBadges.appendChild(el("span", "badge badge-fortune mono", "\u2618 " + item.efficiency_ff_per_hr + " FF/hr"));
+      }
+      if (item.remaining_hours > 0) {
+        drawerBadges.appendChild(el("span", "pill mono", "~" + item.remaining_hours + "h"));
+      }
+      if (item.status) {
+        var statusMap = {
+          OWNED: ["Owned", "status-owned"],
+          PARTIAL: ["In Progress", "status-partial"],
+          NEXT_UP: ["Next Up", "status-next"],
+          LOCKED: ["Locked", "status-locked"],
+          SUPERSEDED: ["Superseded", "status-superseded"]
+        };
+        var st = statusMap[item.status] || [item.status, "status-locked"];
+        drawerBadges.appendChild(el("span", "status-badge " + st[1], st[0]));
+      }
+
+      if (item.lock_reason) {
+        drawerLock.textContent = item.lock_reason;
+        drawerLock.classList.remove("hidden");
+      } else {
+        drawerLock.textContent = "";
+        drawerLock.classList.add("hidden");
+      }
+
+      drawerBody.innerHTML = "";
+      var guide = item.guide;
+
+      // Where & collection pills
+      if (guide && guide.where && guide.where.length) {
+        var whereWrap = el("div", "drawer-section");
+        whereWrap.appendChild(el("div", "drawer-label", "Where & Unlocks"));
+        var chips = el("div", "where-chips");
+        guide.where.forEach(function (w) {
+          chips.appendChild(el("span", "where-chip", w));
+        });
+        whereWrap.appendChild(chips);
+        drawerBody.appendChild(whereWrap);
+      }
+
+      // Stats gained
+      if (item.stats_summary && item.stats_summary.length) {
+        var statsSec = el("div", "drawer-section");
+        statsSec.appendChild(el("div", "drawer-label", "Stats Gained"));
+        var ul = el("ul", "drawer-stat-list");
+        item.stats_summary.forEach(function (s) {
+          ul.appendChild(el("li", "", s));
+        });
+        statsSec.appendChild(ul);
+        drawerBody.appendChild(statsSec);
+      }
+
+      // Interactive step-by-step checklist
+      if (guide && guide.steps && guide.steps.length) {
+        var stepsSec = el("div", "drawer-section");
+        var stepsHead = el("div", "drawer-section-head");
+        var checkedSet = new Set(loadChecked(itemId));
+        var progressTxt = el("span", "mono drawer-step-count", checkedSet.size + "/" + guide.steps.length + " done");
+        stepsHead.appendChild(el("div", "drawer-label", "Step-by-Step Ironman Guide"));
+        var rightHead = el("div", "drawer-step-actions");
+        rightHead.appendChild(progressTxt);
+        var resetBtn = el("button", "drawer-reset-btn", "Reset");
+        resetBtn.type = "button";
+        rightHead.appendChild(resetBtn);
+        stepsHead.appendChild(rightHead);
+        stepsSec.appendChild(stepsHead);
+
+        var stepList = el("ol", "guide-step-list");
+        guide.steps.forEach(function (stepText, idx) {
+          var li = el("li", "guide-step-item" + (checkedSet.has(idx) ? " checked" : ""));
+          var label = el("label", "guide-step-label");
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "guide-step-cb";
+          cb.checked = checkedSet.has(idx);
+          var num = el("span", "guide-step-num mono", (idx + 1) + ".");
+          var txt = el("span", "guide-step-text", stepText);
+          cb.addEventListener("change", function () {
+            if (cb.checked) checkedSet.add(idx);
+            else checkedSet.delete(idx);
+            li.classList.toggle("checked", cb.checked);
+            saveChecked(itemId, Array.from(checkedSet));
+            progressTxt.textContent = checkedSet.size + "/" + guide.steps.length + " done";
+            updateStepBadges(itemId);
+          });
+          label.appendChild(cb);
+          label.appendChild(num);
+          label.appendChild(txt);
+          li.appendChild(label);
+          stepList.appendChild(li);
+        });
+
+        resetBtn.addEventListener("click", function () {
+          checkedSet.clear();
+          saveChecked(itemId, []);
+          stepList.querySelectorAll(".guide-step-cb").forEach(function (c) { c.checked = false; });
+          stepList.querySelectorAll(".guide-step-item").forEach(function (li) { li.classList.remove("checked"); });
+          progressTxt.textContent = "0/" + guide.steps.length + " done";
+          updateStepBadges(itemId);
+        });
+
+        stepsSec.appendChild(stepList);
+        drawerBody.appendChild(stepsSec);
+      } else if (item.ironman_how_to) {
+        var fallbackSec = el("div", "drawer-section");
+        fallbackSec.appendChild(el("div", "drawer-label", "How to Get (Ironman)"));
+        fallbackSec.appendChild(el("p", "drawer-prose", item.ironman_how_to));
+        drawerBody.appendChild(fallbackSec);
+      }
+
+      // Fastest Ironman method callout
+      if (guide && guide.fastest_method) {
+        var fastBox = el("div", "fastest-box");
+        fastBox.appendChild(el("div", "fastest-label", "\u26A1 Fastest Ironman Method"));
+        fastBox.appendChild(el("p", "fastest-text", guide.fastest_method));
+        drawerBody.appendChild(fastBox);
+      }
+
+      // Crafting Grid / Shop / Cost Box
+      if (guide && guide.recipe) {
+        var rec = guide.recipe;
+        var recSec = el("div", "drawer-section");
+        recSec.appendChild(el("div", "drawer-label", rec.title || "Recipe & Cost"));
+        var box = el("div", "recipe-box");
+
+        if (rec.grid && rec.grid.length === 9) {
+          var craftRow = el("div", "craft-layout");
+          var gridEl = el("div", "craft-grid");
+          rec.grid.forEach(function (slotText) {
+            var cell = el("div", "craft-slot" + (slotText ? " filled" : ""), slotText || "");
+            if (slotText) cell.title = slotText;
+            gridEl.appendChild(cell);
+          });
+          craftRow.appendChild(gridEl);
+          craftRow.appendChild(el("span", "craft-arrow", "\u2192"));
+          var outSlot = el("div", "craft-output rarity-" + (item.rarity || "common"), rec.output || item.name);
+          craftRow.appendChild(outSlot);
+          box.appendChild(craftRow);
+        } else if (rec.output) {
+          box.appendChild(el("div", "recipe-output-line rarity-" + (item.rarity || "common"), rec.output));
+        }
+
+        if (rec.costs && rec.costs.length) {
+          var costList = el("ul", "recipe-costs");
+          rec.costs.forEach(function (c) {
+            costList.appendChild(el("li", "mono", c));
+          });
+          box.appendChild(costList);
+        }
+
+        recSec.appendChild(box);
+        drawerBody.appendChild(recSec);
+      }
+
+      backdrop.classList.remove("hidden");
+      backdrop.setAttribute("aria-hidden", "false");
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("drawer-open");
+      drawerClose.focus();
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      backdrop.classList.add("hidden");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("drawer-open");
+      activeItemId = null;
+    }
+
+    document.querySelectorAll("[data-guide-id]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        renderDrawer(card.dataset.guideId);
+      });
+      card.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          renderDrawer(card.dataset.guideId);
+        }
+      });
+    });
+
+    drawerClose.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && activeItemId !== null) {
+        closeDrawer();
+      }
+    });
+
+    // Track filter pills
+    var filterPills = document.querySelectorAll(".filter-pill");
+    var trackSections = document.querySelectorAll("[data-track-section]");
+    var emptyNotice = document.getElementById("track-filter-empty");
+    filterPills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        var mode = pill.dataset.filter;
+        filterPills.forEach(function (p) { p.classList.toggle("active", p === pill); });
+        var visibleTracks = 0;
+        trackSections.forEach(function (sec) {
+          var visibleNodes = 0;
+          sec.querySelectorAll("[data-filter-bucket]").forEach(function (card) {
+            var show = mode === "all" || card.dataset.filterBucket === mode;
+            card.classList.toggle("hidden", !show);
+            if (show) visibleNodes++;
+          });
+          sec.classList.toggle("hidden", visibleNodes === 0);
+          if (visibleNodes > 0) visibleTracks++;
+        });
+        if (emptyNotice) {
+          emptyNotice.classList.toggle("hidden", visibleTracks > 0);
+        }
+      });
+    });
+  })();
+</script>
 
 {% else %}
 <section class="card welcome-card">

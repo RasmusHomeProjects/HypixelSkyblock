@@ -690,3 +690,559 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(62px, auto));
   }
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Interactive cards, track progress meters & filter pills             */
+/* ------------------------------------------------------------------ */
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.section-head .section-title {
+  margin-bottom: 0;
+}
+
+.section-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.interactive-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.16s ease,
+              box-shadow 0.16s ease,
+              background-color 0.16s ease;
+}
+
+.interactive-card:hover,
+.interactive-card:focus-visible {
+  transform: translateY(-2px);
+  background: #182030;
+  border-color: var(--accent, var(--gold));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+  outline: none;
+}
+
+.interactive-card.node-complete {
+  opacity: 0.84;
+}
+
+.interactive-card.node-complete:hover {
+  opacity: 1;
+}
+
+.interactive-card.node-locked {
+  opacity: 0.9;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid rgba(39, 49, 71, 0.6);
+}
+
+.node-footer {
+  padding-top: 8px;
+}
+
+.guide-cue {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0.02em;
+}
+
+.guide-cue-subtle {
+  color: var(--text-muted);
+  opacity: 0.75;
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.interactive-card:hover .guide-cue-subtle {
+  color: var(--gold);
+  opacity: 1;
+}
+
+.guide-arrow {
+  display: inline-block;
+  transition: transform 0.16s ease;
+}
+
+.interactive-card:hover .guide-arrow {
+  transform: translateX(3px);
+}
+
+.step-progress-pill {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(82, 196, 26, 0.12);
+  border: 1px solid rgba(82, 196, 26, 0.45);
+  color: var(--emerald);
+}
+
+/* Tracks header, progress meters & filters */
+
+.tracks-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tracks-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.tracks-title-group .section-title {
+  margin: 0;
+}
+
+.overall-progress,
+.track-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-bar {
+  width: 110px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-bar-sm {
+  width: 74px;
+  height: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3da318, var(--emerald));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.progress-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.track-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.track-header .track-title {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.filter-pill:hover {
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+.filter-pill.active {
+  background: rgba(245, 176, 65, 0.14);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ------------------------------------------------------------------ */
+/* Slide-over Ironman Guide Drawer                                     */
+/* ------------------------------------------------------------------ */
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.66);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+}
+
+.guide-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(490px, 94vw);
+  background: #101521;
+  border-left: 1px solid var(--border);
+  box-shadow: -16px 0 44px rgba(0, 0, 0, 0.55);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(102%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.guide-drawer.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.drawer-accent {
+  height: 4px;
+  width: 100%;
+  background: var(--accent, var(--gold));
+  flex-shrink: 0;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--elevated);
+}
+
+.drawer-header-main {
+  min-width: 0;
+}
+
+.drawer-title {
+  margin: 6px 0 0;
+  font-size: 1.2rem;
+  color: var(--accent, var(--text));
+  line-height: 1.3;
+}
+
+.drawer-close-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.drawer-close-btn:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+.drawer-body {
+  padding: 18px 20px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.where-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.where-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.drawer-stat-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.drawer-stat-list li {
+  margin-bottom: 4px;
+}
+
+.drawer-prose {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Interactive checklist inside drawer */
+
+.drawer-step-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer-step-count {
+  font-size: 0.74rem;
+  color: var(--emerald);
+}
+
+.drawer-reset-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.drawer-reset-btn:hover {
+  color: var(--gold);
+}
+
+.guide-step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-step-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.14s ease, opacity 0.14s ease;
+}
+
+.guide-step-item:hover {
+  border-color: #3a4866;
+}
+
+.guide-step-item.checked {
+  opacity: 0.62;
+  border-color: rgba(82, 196, 26, 0.35);
+}
+
+.guide-step-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.guide-step-cb {
+  margin-top: 3px;
+  accent-color: var(--emerald);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.guide-step-num {
+  color: var(--gold);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.guide-step-item.checked .guide-step-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Fastest Ironman Method callout */
+
+.fastest-box {
+  background: rgba(245, 176, 65, 0.08);
+  border: 1px solid rgba(245, 176, 65, 0.42);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.fastest-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+.fastest-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* Recipe & Minecraft 3x3 Crafting Grid */
+
+.recipe-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.craft-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(72px, 84px));
+  gap: 4px;
+  background: #0b0f17;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.craft-slot {
+  min-height: 48px;
+  padding: 4px;
+  border-radius: 5px;
+  background: #141925;
+  border: 1px solid #20283a;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.craft-slot.filled {
+  background: #1c2436;
+  border-color: #364361;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.craft-arrow {
+  font-size: 1.2rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.craft-output {
+  min-width: 96px;
+  max-width: 125px;
+  min-height: 58px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #1b2232;
+  border: 2px solid var(--accent, var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent, var(--text));
+  line-height: 1.25;
+}
+
+.recipe-output-line {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--accent, var(--gold));
+}
+
+.recipe-costs {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.recipe-costs li {
+  margin-bottom: 3px;
+}

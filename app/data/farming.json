@@ -8,18 +8,77 @@
     "rarity": "common",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["FARM_SUIT_HELMET", "FARMHAND_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["FARM_SUIT_CHESTPLATE", "FARMHAND_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["FARM_SUIT_LEGGINGS", "FARMHAND_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["FARM_SUIT_BOOTS", "FARMHAND_BOOTS"]}
+      {
+        "slot": "helmet",
+        "item_ids": [
+          "FARM_SUIT_HELMET",
+          "FARMHAND_HELMET"
+        ]
+      },
+      {
+        "slot": "chestplate",
+        "item_ids": [
+          "FARM_SUIT_CHESTPLATE",
+          "FARMHAND_CHESTPLATE"
+        ]
+      },
+      {
+        "slot": "leggings",
+        "item_ids": [
+          "FARM_SUIT_LEGGINGS",
+          "FARMHAND_LEGGINGS"
+        ]
+      },
+      {
+        "slot": "boots",
+        "item_ids": [
+          "FARM_SUIT_BOOTS",
+          "FARMHAND_BOOTS"
+        ]
+      }
     ],
     "allow_ranchers_boots": false,
     "stats_fortune": 20,
-    "stats_summary": ["+20 Farming Fortune"],
+    "stats_summary": [
+      "+20 Farming Fortune"
+    ],
     "est_effort_hours": 0.25,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 0},
-    "ironman_how_to": "Craft from Wheat farmed in the Hub wheat fields (early Wheat collection starter set)."
+    "prerequisites": {
+      "min_farming_level": 0
+    },
+    "ironman_how_to": "Craft from Wheat farmed in the Hub wheat fields (early Wheat collection starter set).",
+    "guide": {
+      "where": [
+        "Hub Wheat Fields",
+        "Wheat Collection III"
+      ],
+      "steps": [
+        "Head behind the Auction House in the Hub to the public wheat fields.",
+        "Harvest wheat until you unlock Wheat Collection III (Farmhand Armor recipe).",
+        "Craft all 4 pieces in standard armor shapes using Hay Bales / Wheat."
+      ],
+      "fastest_method": "Use a Rookie Hoe (10 coins from the Farm Merchant) with Harvesting V from an Enchantment Table — takes under 15 minutes in the Hub wheat fields.",
+      "recipe": {
+        "kind": "crafting_grid",
+        "title": "Farmhand Chestplate (example piece)",
+        "grid": [
+          "Hay Bale",
+          "",
+          "Hay Bale",
+          "Hay Bale",
+          "Hay Bale",
+          "Hay Bale",
+          "Hay Bale",
+          "Hay Bale",
+          "Hay Bale"
+        ],
+        "output": "Farmhand Armor (4/4)",
+        "costs": [
+          "24x Hay Bales total across all 4 pieces"
+        ]
+      }
+    }
   },
   {
     "id": "haymaker_armor",
@@ -30,18 +89,78 @@
     "rarity": "common",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["FARM_ARMOR_HELMET", "HAYMAKER_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["FARM_ARMOR_CHESTPLATE", "HAYMAKER_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["FARM_ARMOR_LEGGINGS", "HAYMAKER_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["FARM_ARMOR_BOOTS", "HAYMAKER_BOOTS"]}
+      {
+        "slot": "helmet",
+        "item_ids": [
+          "FARM_ARMOR_HELMET",
+          "HAYMAKER_HELMET"
+        ]
+      },
+      {
+        "slot": "chestplate",
+        "item_ids": [
+          "FARM_ARMOR_CHESTPLATE",
+          "HAYMAKER_CHESTPLATE"
+        ]
+      },
+      {
+        "slot": "leggings",
+        "item_ids": [
+          "FARM_ARMOR_LEGGINGS",
+          "HAYMAKER_LEGGINGS"
+        ]
+      },
+      {
+        "slot": "boots",
+        "item_ids": [
+          "FARM_ARMOR_BOOTS",
+          "HAYMAKER_BOOTS"
+        ]
+      }
     ],
     "allow_ranchers_boots": false,
     "stats_fortune": 40,
-    "stats_summary": ["+40 Farming Fortune"],
+    "stats_summary": [
+      "+40 Farming Fortune"
+    ],
     "est_effort_hours": 0.5,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 10},
-    "ironman_how_to": "Unlock Wheat Collection VI and upgrade Farmhand Armor using Enchanted Hay Bales."
+    "prerequisites": {
+      "min_farming_level": 10
+    },
+    "ironman_how_to": "Unlock Wheat Collection VI and upgrade Farmhand Armor using Enchanted Hay Bales.",
+    "guide": {
+      "where": [
+        "Hub / Garden Wheat Plot",
+        "Wheat Collection VI"
+      ],
+      "steps": [
+        "Farm wheat in the Hub or your Garden Wheat plot to reach Wheat Collection VI.",
+        "Keep your 4 Farmhand Armor pieces — Haymaker upgrades directly from them in Update 0.26.1.",
+        "Craft Enchanted Wheat / Enchanted Hay Bales and surround each Farmhand piece to upgrade to Haymaker Armor."
+      ],
+      "fastest_method": "Clear a Garden plot and paste the default Wheat preset; with a Rookie or Basic Gardening Hoe you'll hit Wheat VI and all materials in ~20–30 minutes.",
+      "recipe": {
+        "kind": "upgrade",
+        "title": "Haymaker Armor Upgrade (0.26.1+)",
+        "grid": [
+          "Ench. Wheat",
+          "Ench. Wheat",
+          "Ench. Wheat",
+          "Ench. Wheat",
+          "Farmhand Pc",
+          "Ench. Wheat",
+          "Ench. Wheat",
+          "Ench. Wheat",
+          "Ench. Wheat"
+        ],
+        "output": "Haymaker Armor piece",
+        "costs": [
+          "4x Farmhand Armor pieces",
+          "Enchanted Wheat / Hay Bales (Wheat VI)"
+        ]
+      }
+    }
   },
   {
     "id": "sprout_armor",
@@ -52,18 +171,79 @@
     "rarity": "uncommon",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["PUMPKIN_HELMET", "SPROUT_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["PUMPKIN_CHESTPLATE", "SPROUT_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["PUMPKIN_LEGGINGS", "SPROUT_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["PUMPKIN_BOOTS", "SPROUT_BOOTS"]}
+      {
+        "slot": "helmet",
+        "item_ids": [
+          "PUMPKIN_HELMET",
+          "SPROUT_HELMET"
+        ]
+      },
+      {
+        "slot": "chestplate",
+        "item_ids": [
+          "PUMPKIN_CHESTPLATE",
+          "SPROUT_CHESTPLATE"
+        ]
+      },
+      {
+        "slot": "leggings",
+        "item_ids": [
+          "PUMPKIN_LEGGINGS",
+          "SPROUT_LEGGINGS"
+        ]
+      },
+      {
+        "slot": "boots",
+        "item_ids": [
+          "PUMPKIN_BOOTS",
+          "SPROUT_BOOTS"
+        ]
+      }
     ],
     "allow_ranchers_boots": false,
     "stats_fortune": 60,
-    "stats_summary": ["+60 Farming Fortune"],
+    "stats_summary": [
+      "+60 Farming Fortune"
+    ],
     "est_effort_hours": 1.0,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 15},
-    "ironman_how_to": "Unlock Carrot Collection VIII and upgrade Haymaker Armor into Sprout Armor."
+    "prerequisites": {
+      "min_farming_level": 15
+    },
+    "ironman_how_to": "Unlock Carrot Collection VIII and upgrade Haymaker Armor into Sprout Armor.",
+    "guide": {
+      "where": [
+        "The Garden (Carrot Plot)",
+        "Carrot Collection VIII"
+      ],
+      "steps": [
+        "Unlock a Garden plot and paste the Carrot preset (buy starter carrots from the Hub Farm Merchant if needed).",
+        "Farm carrots until you reach Carrot Collection VIII (25,000 Carrots).",
+        "Collect 256x Enchanted Carrots total (64 per piece) and keep your 4 Haymaker Armor pieces.",
+        "Surround each Haymaker piece with 8x stacks of 8 Enchanted Carrots to upgrade into Sprout Armor."
+      ],
+      "fastest_method": "Apply Replenish I (or paste/re-paste plots while farming) and farm a full Carrot preset plot with a Rabbit Pet — you'll hit Carrot VIII and all 256 Enchanted Carrots in ~1 hour.",
+      "recipe": {
+        "kind": "crafting_grid",
+        "title": "Sprout Armor Piece (64x Ench. Carrots + Haymaker)",
+        "grid": [
+          "8x Ench. Carrot",
+          "8x Ench. Carrot",
+          "8x Ench. Carrot",
+          "8x Ench. Carrot",
+          "Haymaker Pc",
+          "8x Ench. Carrot",
+          "8x Ench. Carrot",
+          "8x Ench. Carrot",
+          "8x Ench. Carrot"
+        ],
+        "output": "Sprout Armor piece",
+        "costs": [
+          "4x Haymaker Armor pieces",
+          "256x Enchanted Carrots total (64 per piece)"
+        ]
+      }
+    }
   },
   {
     "id": "tater_armor",
@@ -74,10 +254,34 @@
     "rarity": "uncommon",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["MELON_HELMET", "TATER_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["MELON_CHESTPLATE", "TATER_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["MELON_LEGGINGS", "TATER_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["MELON_BOOTS", "TATER_BOOTS"]}
+      {
+        "slot": "helmet",
+        "item_ids": [
+          "MELON_HELMET",
+          "TATER_HELMET"
+        ]
+      },
+      {
+        "slot": "chestplate",
+        "item_ids": [
+          "MELON_CHESTPLATE",
+          "TATER_CHESTPLATE"
+        ]
+      },
+      {
+        "slot": "leggings",
+        "item_ids": [
+          "MELON_LEGGINGS",
+          "TATER_LEGGINGS"
+        ]
+      },
+      {
+        "slot": "boots",
+        "item_ids": [
+          "MELON_BOOTS",
+          "TATER_BOOTS"
+        ]
+      }
     ],
     "allow_ranchers_boots": true,
     "stats_fortune": 100,
@@ -87,8 +291,45 @@
     ],
     "est_effort_hours": 2.5,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 25, "garden_unlocked": true},
-    "ironman_how_to": "Unlock Potato Collection IX in the Garden and upgrade Sprout Armor into Tater Armor."
+    "prerequisites": {
+      "min_farming_level": 25,
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Unlock Potato Collection IX in the Garden and upgrade Sprout Armor into Tater Armor.",
+    "guide": {
+      "where": [
+        "The Garden (Potato Plot)",
+        "Potato Collection IX",
+        "Farming 25"
+      ],
+      "steps": [
+        "Reach Farming 25 (farm Mushrooms with a Rabbit Pet if you're short on levels).",
+        "Paste a Potato preset plot in the Garden and farm until Potato Collection IX.",
+        "Keep your Sprout Armor pieces (skip Boots if you already use Rancher's Boots).",
+        "Upgrade each Sprout piece with Enchanted Baked Potatoes / Enchanted Potatoes into Tater Armor."
+      ],
+      "fastest_method": "Use a Replenish tool on a full Garden Potato plot; if you own Rancher's Boots, craft only 3/4 Tater (Helmet, Chestplate, Leggings) to save 25% of the grind.",
+      "recipe": {
+        "kind": "upgrade",
+        "title": "Tater Armor Upgrade (0.26.1+)",
+        "grid": [
+          "Ench. Potato",
+          "Ench. Potato",
+          "Ench. Potato",
+          "Ench. Potato",
+          "Sprout Pc",
+          "Ench. Potato",
+          "Ench. Potato",
+          "Ench. Potato",
+          "Ench. Potato"
+        ],
+        "output": "Tater Armor piece",
+        "costs": [
+          "3–4x Sprout Armor pieces",
+          "Potato Collection IX materials (Farming 25)"
+        ]
+      }
+    }
   },
   {
     "id": "cropie_armor",
@@ -99,10 +340,30 @@
     "rarity": "rare",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["CROPIE_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["CROPIE_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["CROPIE_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["CROPIE_BOOTS"]}
+      {
+        "slot": "helmet",
+        "item_ids": [
+          "CROPIE_HELMET"
+        ]
+      },
+      {
+        "slot": "chestplate",
+        "item_ids": [
+          "CROPIE_CHESTPLATE"
+        ]
+      },
+      {
+        "slot": "leggings",
+        "item_ids": [
+          "CROPIE_LEGGINGS"
+        ]
+      },
+      {
+        "slot": "boots",
+        "item_ids": [
+          "CROPIE_BOOTS"
+        ]
+      }
     ],
     "allow_ranchers_boots": true,
     "stats_fortune": 140,
@@ -112,8 +373,45 @@
     ],
     "est_effort_hours": 6.0,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 30, "garden_unlocked": true},
-    "ironman_how_to": "Farm Wheat, Potatoes, or Carrots while wearing Tater Armor to drop Cropies and upgrade each piece."
+    "prerequisites": {
+      "min_farming_level": 30,
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Farm Wheat, Potatoes, or Carrots while wearing Tater Armor to drop Cropies and upgrade each piece.",
+    "guide": {
+      "where": [
+        "The Garden (Wheat / Potato / Carrot)",
+        "Farming 30"
+      ],
+      "steps": [
+        "Reach Farming 30 while wearing at least 3/4 Tater Armor.",
+        "Farm Wheat, Potatoes, or Carrots while wearing Tater Armor to trigger rare Cropie drops.",
+        "Collect the required Cropies + Enchanted Golden Carrots / Baked Potatoes / Hay Bales.",
+        "Upgrade each Tater Armor piece in-place into Cropie Armor (3/4 + Rancher's Boots is meta)."
+      ],
+      "fastest_method": "Keep 3/4 Tater + Rancher's Boots equipped during Wheat/Potato/Carrot Jacob Contests — you double-dip Cropie drops, Crop Milestones, and Jacob's Medals at the same time.",
+      "recipe": {
+        "kind": "upgrade",
+        "title": "Cropie Armor Upgrade (per piece)",
+        "grid": [
+          "Cropie",
+          "Ench. Crop",
+          "Cropie",
+          "Ench. Crop",
+          "Tater Pc",
+          "Ench. Crop",
+          "Cropie",
+          "Ench. Crop",
+          "Cropie"
+        ],
+        "output": "Cropie Armor piece",
+        "costs": [
+          "Tater Armor pieces (consumed)",
+          "Cropie drops from Wheat/Potato/Carrot",
+          "Farming 30"
+        ]
+      }
+    }
   },
   {
     "id": "squash_armor",
@@ -124,10 +422,30 @@
     "rarity": "epic",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["SQUASH_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["SQUASH_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["SQUASH_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["SQUASH_BOOTS"]}
+      {
+        "slot": "helmet",
+        "item_ids": [
+          "SQUASH_HELMET"
+        ]
+      },
+      {
+        "slot": "chestplate",
+        "item_ids": [
+          "SQUASH_CHESTPLATE"
+        ]
+      },
+      {
+        "slot": "leggings",
+        "item_ids": [
+          "SQUASH_LEGGINGS"
+        ]
+      },
+      {
+        "slot": "boots",
+        "item_ids": [
+          "SQUASH_BOOTS"
+        ]
+      }
     ],
     "allow_ranchers_boots": true,
     "stats_fortune": 185,
@@ -137,8 +455,45 @@
     ],
     "est_effort_hours": 10.0,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 35, "garden_unlocked": true},
-    "ironman_how_to": "Farm Melons, Pumpkins, or Cocoa Beans in Cropie Armor to collect Squash and upgrade each piece."
+    "prerequisites": {
+      "min_farming_level": 35,
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Farm Melons, Pumpkins, or Cocoa Beans in Cropie Armor to collect Squash and upgrade each piece.",
+    "guide": {
+      "where": [
+        "The Garden (Melon / Pumpkin / Cocoa)",
+        "Farming 35"
+      ],
+      "steps": [
+        "Reach Farming 35 while wearing Cropie Armor.",
+        "Farm Melons, Pumpkins, or Cocoa Beans in Cropie Armor to drop Squash.",
+        "Gather Polished Pumpkins / Enchanted Melon Blocks / Enchanted Cookies alongside Squash.",
+        "Upgrade each Cropie Armor piece in-place into Squash Armor."
+      ],
+      "fastest_method": "Melon farming with a Melon Dicer in 3/4 Cropie + Rancher's Boots gives both strong NPC coin income for Ironman and steady Squash drops.",
+      "recipe": {
+        "kind": "upgrade",
+        "title": "Squash Armor Upgrade (per piece)",
+        "grid": [
+          "Squash",
+          "Ench. Crop",
+          "Squash",
+          "Ench. Crop",
+          "Cropie Pc",
+          "Ench. Crop",
+          "Squash",
+          "Ench. Crop",
+          "Squash"
+        ],
+        "output": "Squash Armor piece",
+        "costs": [
+          "Cropie Armor pieces (consumed)",
+          "Squash drops from Melon/Pumpkin/Cocoa",
+          "Farming 35"
+        ]
+      }
+    }
   },
   {
     "id": "fermento_armor",
@@ -149,10 +504,30 @@
     "rarity": "legendary",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["FERMENTO_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["FERMENTO_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["FERMENTO_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["FERMENTO_BOOTS"]}
+      {
+        "slot": "helmet",
+        "item_ids": [
+          "FERMENTO_HELMET"
+        ]
+      },
+      {
+        "slot": "chestplate",
+        "item_ids": [
+          "FERMENTO_CHESTPLATE"
+        ]
+      },
+      {
+        "slot": "leggings",
+        "item_ids": [
+          "FERMENTO_LEGGINGS"
+        ]
+      },
+      {
+        "slot": "boots",
+        "item_ids": [
+          "FERMENTO_BOOTS"
+        ]
+      }
     ],
     "allow_ranchers_boots": true,
     "stats_fortune": 205,
@@ -162,8 +537,45 @@
     ],
     "est_effort_hours": 18.0,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 40, "garden_unlocked": true},
-    "ironman_how_to": "Farm Sugar Cane, Mushrooms, Cactus, or Nether Wart in Squash Armor to collect Condensed Fermento and upgrade each piece."
+    "prerequisites": {
+      "min_farming_level": 40,
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Farm Sugar Cane, Mushrooms, Cactus, or Nether Wart in Squash Armor to collect Condensed Fermento and upgrade each piece.",
+    "guide": {
+      "where": [
+        "The Garden (Cane / Mushroom / Cactus / Wart)",
+        "Farming 40"
+      ],
+      "steps": [
+        "Reach Farming 40 while wearing Squash Armor.",
+        "Farm Sugar Cane, Mushrooms, Cactus, or Nether Wart in Squash Armor to drop Fermento.",
+        "Compact 9x Fermento into Condensed Fermento (40 total for 4/4, or 30 for 3/4 + Rancher's Boots).",
+        "Upgrade each Squash Armor piece into Fermento Armor."
+      ],
+      "fastest_method": "Farm Mushrooms with a Fungi Cutter (fast XP + decent Fermento rate) or Nether Wart / Sugar Cane in a multi-crop megafarm while wearing 3/4 Squash + Rancher's Boots.",
+      "recipe": {
+        "kind": "upgrade",
+        "title": "Fermento Armor Upgrade (per piece)",
+        "grid": [
+          "Cond. Fermento",
+          "Ench. Crop",
+          "Cond. Fermento",
+          "Ench. Crop",
+          "Squash Pc",
+          "Ench. Crop",
+          "Cond. Fermento",
+          "Ench. Crop",
+          "Cond. Fermento"
+        ],
+        "output": "Fermento Armor piece",
+        "costs": [
+          "Squash Armor pieces (consumed)",
+          "Condensed Fermento drops",
+          "Farming 40"
+        ]
+      }
+    }
   },
   {
     "id": "helianthus_armor",
@@ -174,10 +586,30 @@
     "rarity": "legendary",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "helmet", "item_ids": ["HELIANTHUS_HELMET"]},
-      {"slot": "chestplate", "item_ids": ["HELIANTHUS_CHESTPLATE"]},
-      {"slot": "leggings", "item_ids": ["HELIANTHUS_LEGGINGS"]},
-      {"slot": "boots", "item_ids": ["HELIANTHUS_BOOTS"]}
+      {
+        "slot": "helmet",
+        "item_ids": [
+          "HELIANTHUS_HELMET"
+        ]
+      },
+      {
+        "slot": "chestplate",
+        "item_ids": [
+          "HELIANTHUS_CHESTPLATE"
+        ]
+      },
+      {
+        "slot": "leggings",
+        "item_ids": [
+          "HELIANTHUS_LEGGINGS"
+        ]
+      },
+      {
+        "slot": "boots",
+        "item_ids": [
+          "HELIANTHUS_BOOTS"
+        ]
+      }
     ],
     "allow_ranchers_boots": true,
     "stats_fortune": 225,
@@ -187,8 +619,44 @@
     ],
     "est_effort_hours": 30.0,
     "is_essential": false,
-    "prerequisites": {"min_farming_level": 50, "garden_unlocked": true},
-    "ironman_how_to": "Farm mature Garden and Greenhouse crops in Fermento Armor to collect Condensed Helianthus and upgrade each piece."
+    "prerequisites": {
+      "min_farming_level": 50,
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Farm mature Garden and Greenhouse crops in Fermento Armor to collect Condensed Helianthus and upgrade each piece.",
+    "guide": {
+      "where": [
+        "The Garden & Greenhouse",
+        "Farming 50"
+      ],
+      "steps": [
+        "Reach Farming 50 and unlock Greenhouse crop mutations.",
+        "Farm mature Moonflowers, Sunflowers, and Wild Roses while wearing Fermento Armor to drop Helianthus.",
+        "Combine Condensed Helianthus with each Fermento Armor piece to craft Helianthus Armor."
+      ],
+      "fastest_method": "Keep Greenhouse plots rotating passively for Moonflower/Sunflower/Wild Rose yields while grinding Garden milestones in Fermento Armor.",
+      "recipe": {
+        "kind": "upgrade",
+        "title": "Helianthus Armor Upgrade (endgame)",
+        "grid": [
+          "Cond. Helianthus",
+          "Ench. Flower",
+          "Cond. Helianthus",
+          "Ench. Flower",
+          "Fermento Pc",
+          "Ench. Flower",
+          "Cond. Helianthus",
+          "Ench. Flower",
+          "Cond. Helianthus"
+        ],
+        "output": "Helianthus Armor piece",
+        "costs": [
+          "Fermento Armor pieces (consumed)",
+          "Condensed Helianthus drops",
+          "Farming 50"
+        ]
+      }
+    }
   },
   {
     "id": "lotus_equipment",
@@ -199,10 +667,33 @@
     "rarity": "uncommon",
     "kind": "piece_set",
     "pieces": [
-      {"slot": "necklace", "item_ids": ["LOTUS_NECKLACE"]},
-      {"slot": "cloak", "item_ids": ["LOTUS_CLOAK"], "substitute_item_ids": ["PEST_VEST"]},
-      {"slot": "belt", "item_ids": ["LOTUS_BELT"]},
-      {"slot": "bracelet", "item_ids": ["LOTUS_BRACELET"]}
+      {
+        "slot": "necklace",
+        "item_ids": [
+          "LOTUS_NECKLACE"
+        ]
+      },
+      {
+        "slot": "cloak",
+        "item_ids": [
+          "LOTUS_CLOAK"
+        ],
+        "substitute_item_ids": [
+          "PEST_VEST"
+        ]
+      },
+      {
+        "slot": "belt",
+        "item_ids": [
+          "LOTUS_BELT"
+        ]
+      },
+      {
+        "slot": "bracelet",
+        "item_ids": [
+          "LOTUS_BRACELET"
+        ]
+      }
     ],
     "stats_fortune": 20,
     "stats_summary": [
@@ -211,8 +702,33 @@
     ],
     "est_effort_hours": 1.5,
     "is_essential": false,
-    "prerequisites": {"garden_unlocked": true},
-    "ironman_how_to": "Serve Garden Visitors for Copper and buy all four Lotus pieces from SkyMart at the Garden desk."
+    "prerequisites": {
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Serve Garden Visitors for Copper and buy all four Lotus pieces from SkyMart at the Garden desk.",
+    "guide": {
+      "where": [
+        "The Garden (Barn Desk → SkyMart)"
+      ],
+      "steps": [
+        "Walk to the Garden Barn desk and check incoming Garden Visitors.",
+        "Accept cheap Visitor offers (crops you already have in plots) to accumulate Copper quickly.",
+        "Open SkyMart at the Garden Desk and buy Lotus Bracelet, Belt, Necklace, and Cloak (200 Copper each).",
+        "Reforge all 4 pieces to Blooming (using Flowering Bouquets dropped in the Garden) for extra Fortune."
+      ],
+      "fastest_method": "Decline expensive Visitor requests and farm actively between waves to speed up Visitor spawns — 800 Copper takes ~1.5 hours of early Garden play and scales passively forever.",
+      "recipe": {
+        "kind": "shop",
+        "title": "SkyMart (Garden Desk)",
+        "costs": [
+          "200 Copper — Lotus Bracelet",
+          "200 Copper — Lotus Belt",
+          "200 Copper — Lotus Necklace",
+          "200 Copper — Lotus Cloak"
+        ],
+        "output": "Lotus Equipment (4/4) — 800 Copper total"
+      }
+    }
   },
   {
     "id": "pest_vest",
@@ -222,7 +738,9 @@
     "tier_order": 2,
     "rarity": "epic",
     "kind": "single_item",
-    "item_ids": ["PEST_VEST"],
+    "item_ids": [
+      "PEST_VEST"
+    ],
     "replaces_item_id": "LOTUS_CLOAK",
     "replaces_fortune": 5.0,
     "stats_fortune": 25,
@@ -232,8 +750,32 @@
     ],
     "est_effort_hours": 4.0,
     "is_essential": false,
-    "prerequisites": {"min_garden_level": 5, "garden_unlocked": true},
-    "ironman_how_to": "Hunt Garden Pests to earn Pesthunter drops and purchase or craft the Pest Vest cloak upgrade."
+    "prerequisites": {
+      "min_garden_level": 5,
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Hunt Garden Pests to earn Pesthunter drops and purchase or craft the Pest Vest cloak upgrade.",
+    "guide": {
+      "where": [
+        "The Garden (Talbot & Pesthunter Phillip)",
+        "Garden 5+"
+      ],
+      "steps": [
+        "Reach Garden Level 5 to unlock Pests and Pesthunter Phillip.",
+        "Buy a Vacuum from SkyMart and vacuum Pests as they spawn on your plots.",
+        "Turn in vacuumed Pests / bounties with Pesthunter Phillip to earn Pelts.",
+        "Purchase the Pest Vest cloak from Talbot in the Garden for 250 Pelts."
+      ],
+      "fastest_method": "Wait for Mayor Finnegan's Peltpocalypse perk if he's in rotation — Pelt gains jump dramatically and you can knock out 250 Pelts in a fraction of the time.",
+      "recipe": {
+        "kind": "shop",
+        "title": "Talbot's Shop (The Garden)",
+        "costs": [
+          "250 Pelts (earned from Pesthunter Phillip / Pest hunting)"
+        ],
+        "output": "Pest Vest (Epic Cloak)"
+      }
+    }
   },
   {
     "id": "advanced_gardening_tool",
@@ -241,13 +783,42 @@
     "track": "tools",
     "rarity": "uncommon",
     "kind": "single_item",
-    "item_ids": ["ADVANCED_GARDENING_HOE", "ADVANCED_GARDENING_AXE"],
+    "item_ids": [
+      "ADVANCED_GARDENING_HOE",
+      "ADVANCED_GARDENING_AXE"
+    ],
     "stats_fortune": 10,
-    "stats_summary": ["+10 Farming Fortune", "Fast early-game Garden harvesting"],
+    "stats_summary": [
+      "+10 Farming Fortune",
+      "Fast early-game Garden harvesting"
+    ],
     "est_effort_hours": 0.5,
     "is_essential": false,
-    "prerequisites": {"garden_unlocked": true},
-    "ironman_how_to": "Complete your first few Garden Visitor offers for Copper and buy an Advanced Gardening Hoe or Axe from SkyMart."
+    "prerequisites": {
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Complete your first few Garden Visitor offers for Copper and buy an Advanced Gardening Hoe or Axe from SkyMart.",
+    "guide": {
+      "where": [
+        "The Garden (Barn Desk → SkyMart)"
+      ],
+      "steps": [
+        "Complete 2–3 easy early Garden Visitor offers to collect 25 Copper.",
+        "Open SkyMart at the Garden Desk.",
+        "Purchase the Advanced Gardening Hoe (for Wheat/Carrot/Potato/Nether Wart) and/or Advanced Gardening Axe (for Pumpkin/Melon/Cocoa).",
+        "Enchant it with Harvesting V (or Efficiency V on the Axe) at your Enchantment Table."
+      ],
+      "fastest_method": "Accept your very first 3 Visitors with Hub crops — 25 Copper takes ~10–15 minutes and immediately gives +10 FF and faster crop breaks.",
+      "recipe": {
+        "kind": "shop",
+        "title": "SkyMart (Garden Desk)",
+        "costs": [
+          "25 Copper — Advanced Gardening Hoe",
+          "25 Copper — Advanced Gardening Axe"
+        ],
+        "output": "Advanced Gardening Tool"
+      }
+    }
   },
   {
     "id": "replenish_enchant",
@@ -258,11 +829,50 @@
     "enchant_name": "replenish",
     "min_enchant_level": 1,
     "stats_fortune": 0,
-    "stats_summary": ["Automatically replants crops on harvest"],
+    "stats_summary": [
+      "Automatically replants crops on harvest"
+    ],
     "est_effort_hours": 1.0,
     "is_essential": true,
-    "prerequisites": {"garden_unlocked": true},
-    "ironman_how_to": "Reach Cocoa Beans VII collection in the Garden and craft a Replenish I book with 16 Enchanted Cookies and Paper."
+    "prerequisites": {
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Reach Cocoa Beans VII collection in the Garden and craft a Replenish I book with 16 Enchanted Cookies and Paper.",
+    "guide": {
+      "where": [
+        "The Garden (Cocoa Plot)",
+        "Mushroom Desert",
+        "Cocoa Beans VIII"
+      ],
+      "steps": [
+        "Grab starter Cocoa Beans from the Mushroom Desert (Jungle wood near the Oasis) and paste a Cocoa Bean preset plot in the Garden.",
+        "Place 1–2 Cocoa Minions on your private island to passively push collection.",
+        "Farm Cocoa Beans in the Garden until Cocoa Beans VIII (50,000 Cocoa Beans) and craft 16x Enchanted Cookies (needs Enchanted Cocoa Beans + Wheat).",
+        "Craft the Replenish I Enchanted Book with 16x Enchanted Cookies + 24x Paper, then apply it to your main hoe/axe on an Anvil."
+      ],
+      "fastest_method": "Run a Garden Cocoa Bean preset plot with an Axe (Efficiency V) while 2 Cocoa Minions run overnight — once Replenish I is on your tool, you never have to re-paste or replant a plot again.",
+      "recipe": {
+        "kind": "crafting_grid",
+        "title": "Enchanted Book (Replenish I)",
+        "grid": [
+          "",
+          "",
+          "",
+          "",
+          "8x Paper",
+          "8x Paper",
+          "",
+          "8x Paper",
+          "16x Ench. Cookie"
+        ],
+        "output": "Replenish I Book",
+        "costs": [
+          "16x Enchanted Cookies",
+          "24x Paper",
+          "Cocoa Beans VIII unlocked"
+        ]
+      }
+    }
   },
   {
     "id": "ranchers_boots",
@@ -270,7 +880,9 @@
     "track": "tools",
     "rarity": "epic",
     "kind": "single_item",
-    "item_ids": ["RANCHERS_BOOTS"],
+    "item_ids": [
+      "RANCHERS_BOOTS"
+    ],
     "stats_fortune": 0,
     "stats_summary": [
       "Custom Speed Cap for optimal farm row speeds",
@@ -278,8 +890,45 @@
     ],
     "est_effort_hours": 1.5,
     "is_essential": true,
-    "prerequisites": {"min_farming_level": 20},
-    "ironman_how_to": "Reach Pumpkin XI collection and upgrade Farmer Boots with 16 Polished Pumpkins."
+    "prerequisites": {
+      "min_farming_level": 20
+    },
+    "ironman_how_to": "Reach Pumpkin XI collection and upgrade Farmer Boots with 16 Polished Pumpkins.",
+    "guide": {
+      "where": [
+        "The Garden (Pumpkin Plot)",
+        "Pumpkin XI",
+        "Farming 20"
+      ],
+      "steps": [
+        "Paste a Pumpkin preset plot in the Garden and farm with an Efficiency V Gardening Axe.",
+        "Unlock Farmer Boots at Pumpkin IX (4x Enchanted Pumpkins) and keep farming to Pumpkin XI.",
+        "Compact 16x Polished Pumpkins (16 × 160 Enchanted Pumpkins = 2,560 Enchanted Pumpkins).",
+        "Surround your Farmer Boots with 16x Polished Pumpkins to craft Rancher's Boots, then use `/setmaxspeed` (or left-click boots) to lock your ideal farm speed."
+      ],
+      "fastest_method": "Farm a Pumpkin preset with an Advanced Gardening Axe (or Pumpkin Dicer once you win a medal) — Pumpkins also give huge early Farming XP toward Farming 25.",
+      "recipe": {
+        "kind": "crafting_grid",
+        "title": "Rancher's Boots",
+        "grid": [
+          "2x Pol. Pumpkin",
+          "2x Pol. Pumpkin",
+          "2x Pol. Pumpkin",
+          "2x Pol. Pumpkin",
+          "Farmer Boots",
+          "2x Pol. Pumpkin",
+          "2x Pol. Pumpkin",
+          "2x Pol. Pumpkin",
+          "2x Pol. Pumpkin"
+        ],
+        "output": "Rancher's Boots (Epic)",
+        "costs": [
+          "1x Farmer Boots",
+          "16x Polished Pumpkins",
+          "Pumpkin XI & Farming 20"
+        ]
+      }
+    }
   },
   {
     "id": "first_crop_tool",
@@ -320,8 +969,33 @@
     ],
     "est_effort_hours": 2.0,
     "is_essential": false,
-    "prerequisites": {"min_garden_level": 3, "garden_unlocked": true},
-    "ironman_how_to": "Enter Jacob's Farming Contests to earn a Gold/Silver/Bronze medal and Jacob's Tickets, then buy a crop-specific tool (such as Fungi Cutter, Melon/Pumpkin Dicer, or a Mathematical Hoe Blueprint) from Anita."
+    "prerequisites": {
+      "min_garden_level": 3,
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Enter Jacob's Farming Contests to earn a Gold/Silver/Bronze medal and Jacob's Tickets, then buy a crop-specific tool (such as Fungi Cutter, Melon/Pumpkin Dicer, or a Mathematical Hoe Blueprint) from Anita.",
+    "guide": {
+      "where": [
+        "Hub Farmhouse (Anita, upstairs)",
+        "Jacob's Farming Contests"
+      ],
+      "steps": [
+        "Enter Jacob's Farming Contests (every SkyBlock hour) on crops you already have Garden plots for (Mushroom, Wheat, or Pumpkin are easiest for early Bronze/Silver).",
+        "Earn 1 Gold Medal (or trade 2 Silver / 4 Bronze Medals at Anita) plus 32 Jacob's Tickets.",
+        "Walk upstairs in the Hub Farmhouse and talk to Anita.",
+        "Buy a Fungi Cutter (best for Farming XP), Melon/Pumpkin Dicer (best for coins/Rancher's Boots), or a Mathematical Hoe Blueprint."
+      ],
+      "fastest_method": "Do Mushroom or Wheat contests right when Finnegan is Mayor (easier medal brackets) — Fungi Cutter is the #1 first pick on Ironman because Mushroom farming rockets you to Farming 25/30/35/40.",
+      "recipe": {
+        "kind": "shop",
+        "title": "Anita's Shop (Hub Farmhouse Upstairs)",
+        "costs": [
+          "1x Gold Medal (or 2 Silver / 4 Bronze) + 32 Jacob's Tickets",
+          "Pick: Fungi Cutter (XP) / Melon Dicer (Coins) / Math Hoe Blueprint"
+        ],
+        "output": "Dedicated Crop Tool"
+      }
+    }
   },
   {
     "id": "rabbit_pet",
@@ -338,8 +1012,43 @@
     ],
     "est_effort_hours": 0.75,
     "is_essential": true,
-    "prerequisites": {"min_farming_level": 5},
-    "ironman_how_to": "Unlock Raw Rabbit II collection in the Mushroom Desert and craft a Rabbit Pet using an Enchanted Egg (upgrade rarity at Kat if needed)."
+    "prerequisites": {
+      "min_farming_level": 5
+    },
+    "ironman_how_to": "Unlock Raw Rabbit II collection in the Mushroom Desert and craft a Rabbit Pet using an Enchanted Egg (upgrade rarity at Kat if needed).",
+    "guide": {
+      "where": [
+        "Mushroom Desert (Oasis)",
+        "Raw Rabbit II",
+        "Kat (Hub Pet Care)"
+      ],
+      "steps": [
+        "Travel to the Farming Islands → Mushroom Desert and hunt rabbits around the Oasis pond.",
+        "Hit Raw Rabbit II (100 Raw Rabbit) to unlock the Rabbit Pet & Rabbit Minion recipes.",
+        "Craft a Chicken Minion with an Enchanted Egg (or farm eggs with a Chicken Hat) to get 1x Enchanted Egg.",
+        "Craft the Rabbit Pet with 1x Enchanted Egg surrounded by 8 stacks of 8 Raw Rabbit (or 8x Enchanted Raw Rabbit for Epic/Legendary), and upgrade to Uncommon+ at Kat if needed."
+      ],
+      "fastest_method": "Craft 1–2 Rabbit Minions as soon as you get 80 Raw Rabbit from the Oasis and let them run overnight — zero manual grinding and gives plenty of Raw Rabbit for an Epic/Legendary craft.",
+      "recipe": {
+        "kind": "crafting_grid",
+        "title": "Rabbit Pet (Common–Rare / Epic–Leg)",
+        "grid": [
+          "8x Raw Rabbit",
+          "8x Raw Rabbit",
+          "8x Raw Rabbit",
+          "8x Raw Rabbit",
+          "1x Ench. Egg",
+          "8x Raw Rabbit",
+          "8x Raw Rabbit",
+          "8x Raw Rabbit",
+          "8x Raw Rabbit"
+        ],
+        "output": "Rabbit Pet (+20–30% Farming XP)",
+        "costs": [
+          "64x Raw Rabbit + 1x Enchanted Egg (use Super Enchanted Egg for Epic/Leg)"
+        ]
+      }
+    }
   },
   {
     "id": "elephant_pet",
@@ -352,11 +1061,36 @@
     "pet_type": "ELEPHANT",
     "min_pet_tier": "LEGENDARY",
     "stats_fortune": 150,
-    "stats_summary": ["+150 Farming Fortune at max level"],
+    "stats_summary": [
+      "+150 Farming Fortune at max level"
+    ],
     "est_effort_hours": 10.0,
     "is_essential": false,
-    "prerequisites": {"garden_unlocked": true},
-    "ironman_how_to": "Buy an Elephant Pet from Oringo during the Traveling Zoo event with coins and Enchanted Dark Oak, then upgrade to Legendary at Kat if needed."
+    "prerequisites": {
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Buy an Elephant Pet from Oringo during the Traveling Zoo event with coins and Enchanted Dark Oak, then upgrade to Legendary at Kat if needed.",
+    "guide": {
+      "where": [
+        "Hub (Oringo — Traveling Zoo)",
+        "Dark Thicket (Dark Oak)"
+      ],
+      "steps": [
+        "Check your SkyBlock Calendar for the Traveling Zoo event (occurs twice per SkyBlock year).",
+        "Before Oringo arrives, save coins (~15M for Legendary, or buy Common/Uncommon cheap and upgrade at Kat) and farm Enchanted Dark Oak Wood in the Park.",
+        "Buy the Elephant Pet from Oringo in the Hub.",
+        "Level it passively by keeping it equipped while farming (or use Farming Exp Boost pet item from Zog)."
+      ],
+      "fastest_method": "Buy an Uncommon or Rare Elephant from Oringo for far fewer coins, then upgrade it to Legendary at Kat over a few days while you level Farming in the Garden.",
+      "recipe": {
+        "kind": "shop",
+        "title": "Oringo (Traveling Zoo Event)",
+        "costs": [
+          "Coins + Enchanted Dark Oak (scales by rarity; Legendary ~15M or Kat upgrade)"
+        ],
+        "output": "Elephant Pet (Legendary — up to +150 FF)"
+      }
+    }
   },
   {
     "id": "mooshroom_cow_pet",
@@ -375,8 +1109,44 @@
     ],
     "est_effort_hours": 8.0,
     "is_essential": false,
-    "prerequisites": {"garden_unlocked": true},
-    "ironman_how_to": "Unlock Mycelium collection on the Crimson Isle and craft a Mooshroom Cow Pet with Enchanted Mycelium and an Enchanted Egg."
+    "prerequisites": {
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Unlock Mycelium collection on the Crimson Isle and craft a Mooshroom Cow Pet with Enchanted Mycelium and an Enchanted Egg.",
+    "guide": {
+      "where": [
+        "Crimson Isle (Mage Faction / Mycelium)",
+        "Mycelium Collection VIII"
+      ],
+      "steps": [
+        "Reach Combat 22 to enter the Crimson Isle and join the Mage faction (or gather Mycelium in the Mystic Marsh).",
+        "Place Mycelium Minions on your private island to unlock Mycelium Collection VIII passively.",
+        "Farm Mushrooms in the Garden for Red/Brown Mushroom blocks and craft 128x Enchanted Mycelium + 1x Super Enchanted Egg.",
+        "Craft the Mooshroom Cow Pet (upgrade to Legendary at Kat if you roll Epic)."
+      ],
+      "fastest_method": "Set up 3–5 Mycelium Minions as soon as you unlock the Crimson Isle — they reach Mycelium VIII effortlessly while you focus on Garden armor and tools.",
+      "recipe": {
+        "kind": "crafting_grid",
+        "title": "Mooshroom Cow Pet",
+        "grid": [
+          "16x Ench. Mycel.",
+          "16x Ench. Mycel.",
+          "16x Ench. Mycel.",
+          "16x Ench. Mycel.",
+          "Super Ench. Egg",
+          "16x Ench. Mycel.",
+          "16x Ench. Mycel.",
+          "16x Ench. Mycel.",
+          "16x Ench. Mycel."
+        ],
+        "output": "Mooshroom Cow Pet (Epic/Legendary)",
+        "costs": [
+          "128x Enchanted Mycelium",
+          "1x Super Enchanted Egg",
+          "Mycelium VIII"
+        ]
+      }
+    }
   },
   {
     "id": "unlock_garden",
@@ -386,11 +1156,36 @@
     "kind": "milestone",
     "require_garden_unlocked": true,
     "stats_fortune": 0,
-    "stats_summary": ["Unlocks private Garden island, Visitors, Copper, and custom crop plots"],
+    "stats_summary": [
+      "Unlocks private Garden island, Visitors, Copper, and custom crop plots"
+    ],
     "est_effort_hours": 0.25,
     "is_essential": true,
-    "prerequisites": {"min_skyblock_level": 5},
-    "ironman_how_to": "Reach SkyBlock Level 5 and speak to Sam on your Private Island to unlock the Garden."
+    "prerequisites": {
+      "min_skyblock_level": 5
+    },
+    "ironman_how_to": "Reach SkyBlock Level 5 and speak to Sam on your Private Island to unlock the Garden.",
+    "guide": {
+      "where": [
+        "Private Island (Sam NPC)",
+        "SkyBlock Level 5"
+      ],
+      "steps": [
+        "Reach SkyBlock Level 5 (level early Hub collections, skills, and Fairy Souls).",
+        "Return to your Private Island and talk to Sam standing near your portal.",
+        "Accept Sam's quest and warp to the Garden (`/warp garden`)."
+      ],
+      "fastest_method": "Craft unique Hub Minions (Wheat, Coal, Cobble, Oak, Carrot, Potato) and level each to Tier 3 — hits SkyBlock Level 5 in ~15 minutes.",
+      "recipe": {
+        "kind": "milestone",
+        "title": "Garden Unlock Quest",
+        "costs": [
+          "SkyBlock Level 5",
+          "Talk to Sam on your Private Island"
+        ],
+        "output": "The Garden unlocked (/warp garden)"
+      }
+    }
   },
   {
     "id": "garden_plots_composter",
@@ -401,11 +1196,36 @@
     "min_unlocked_plots": 3,
     "require_composter_started": true,
     "stats_fortune": 0,
-    "stats_summary": ["Unlocks room for multi-crop farms and passive Compost production"],
+    "stats_summary": [
+      "Unlocks room for multi-crop farms and passive Compost production"
+    ],
     "est_effort_hours": 1.0,
     "is_essential": true,
-    "prerequisites": {"min_garden_level": 1, "garden_unlocked": true},
-    "ironman_how_to": "Serve early Garden Visitors to buy Compost/unlock 3 plots and load crops + fuel into the Composter behind the Barn."
+    "prerequisites": {
+      "min_garden_level": 1,
+      "garden_unlocked": true
+    },
+    "ironman_how_to": "Serve early Garden Visitors to buy Compost/unlock 3 plots and load crops + fuel into the Composter behind the Barn.",
+    "guide": {
+      "where": [
+        "The Garden (Barn Desk & Composter)",
+        "Garden Level 1+"
+      ],
+      "steps": [
+        "Clean your first starter plot and accept early Visitor offers at the Barn Desk for Copper and Garden XP.",
+        "Walk behind the Barn to find the Composter — feed it excess crops (Organic Matter) and Coal/Biofuel (Fuel) to start passive Compost generation.",
+        "Use your Compost at the Garden Desk plot map to unlock at least 3 total plots (Wheat/Carrot/Potato or Mushroom/Pumpkin/Cocoa)."
+      ],
+      "fastest_method": "Buy Oil Barrels or Biofuel from SkyMart (cheap Copper) to keep the Composter running 24/7 while you farm — passive Compost unlocks all your early plots automatically.",
+      "recipe": {
+        "kind": "milestone",
+        "title": "Early Garden Infrastructure",
+        "costs": [
+          "3+ Garden Plots unlocked",
+          "Composter loaded with Organic Matter + Fuel"
+        ],
+        "output": "Multi-crop Garden + passive Compost"
+      }
+    }
   }
 ]
-

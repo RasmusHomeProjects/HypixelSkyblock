@@ -330,3 +330,21 @@ def test_build_guides_payload_covers_catalog_and_is_json_safe():
     assert "guide" in entry
     assert "ironman_how_to" in entry
     json.dumps(payload)  # Must not raise.
+
+
+def test_demo_renders_interactive_guide_drawer_and_track_controls():
+    client = _client_without_api_key()
+
+    response = client.get("/demo")
+
+    assert response.status_code == 200
+    for expected in [
+        'id="guide-drawer"',
+        'id="farming-guides-data"',
+        'data-guide-id="rabbit_pet"',
+        'data-filter="actionable"',
+        "Fastest Ironman Method",
+        "8x Raw Rabbit",
+        "1x Ench. Egg",
+    ]:
+        assert expected in response.text, expected
