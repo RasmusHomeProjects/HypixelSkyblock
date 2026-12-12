@@ -765,9 +765,17 @@ body {
 
 .section-rule {
   flex: 1;
-  min-width: 48px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(245, 176, 65, 0.45) 0%, rgba(39, 49, 71, 0.45) 60%, transparent 100%);
+  min-width: 60px;
+  height: 20px;
+  background-image: url("/static/icons/recipes/sep_crops.png");
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: auto 18px;
+  image-rendering: pixelated;
+  opacity: 0.58;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 22px), transparent 100%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
 }
 
 .section-head .section-title {
@@ -781,63 +789,6 @@ body {
   border: 1px solid rgba(39, 49, 71, 0.75);
   border-radius: 999px;
   padding: 3px 11px;
-}
-
-/* Ornamental SkyBlock divider between Top Next Steps and Progression Tracks */
-
-.section-divider {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 26px 0 24px;
-}
-
-.section-divider-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(39, 49, 71, 0.7) 25%,
-    rgba(245, 176, 65, 0.48) 100%
-  );
-}
-
-.section-divider-line-right {
-  background: linear-gradient(
-    90deg,
-    rgba(82, 196, 26, 0.48) 0%,
-    rgba(39, 49, 71, 0.7) 75%,
-    transparent 100%
-  );
-}
-
-.section-divider-crest {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #192133 0%, #121723 100%);
-  border: 1px solid rgba(245, 176, 65, 0.32);
-  box-shadow: 0 0 18px rgba(82, 196, 26, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.divider-diamond {
-  width: 6px;
-  height: 6px;
-  background: var(--gold);
-  transform: rotate(45deg);
-  border-radius: 1px;
-  opacity: 0.85;
-  box-shadow: 0 0 8px rgba(245, 176, 65, 0.65);
-}
-
-.divider-glyph {
-  font-size: 0.9rem;
-  line-height: 1;
-  color: var(--emerald);
-  text-shadow: 0 0 10px rgba(82, 196, 26, 0.6);
 }
 
 .interactive-card {
@@ -994,31 +945,101 @@ body {
   color: var(--text-muted);
 }
 
-/* Signature accent palette per Farming category */
+/* Signature accent palette & fading corner-frame separators per category */
+
+.section-featured {
+  --bracket-accent: var(--gold);
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+}
 
 .track {
   --track-accent: var(--gold);
-  margin-bottom: 30px;
+  --bracket-accent: var(--track-accent);
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+}
+
+.section-featured::after,
+.track::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  bottom: 0;
+  width: min(380px, 50%);
+  height: 120px;
+  border-left: 2px solid color-mix(in srgb, var(--bracket-accent) 70%, var(--border));
+  border-bottom: 2px solid color-mix(in srgb, var(--bracket-accent) 70%, var(--border));
+  border-bottom-left-radius: 14px;
+  pointer-events: none;
+  opacity: 0.72;
+  -webkit-mask-image: radial-gradient(
+    ellipse 100% 100% at 0% 100%,
+    #000 0%,
+    rgba(0, 0, 0, 0.88) 34%,
+    rgba(0, 0, 0, 0.28) 70%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 100% 100% at 0% 100%,
+    #000 0%,
+    rgba(0, 0, 0, 0.88) 34%,
+    rgba(0, 0, 0, 0.28) 70%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--bracket-accent) 35%, transparent));
+  transition: opacity 0.2s ease;
+}
+
+.section-featured:hover::after,
+.track:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .section-featured::after,
+  .track::after {
+    left: -8px;
+    width: min(260px, 65%);
+    height: 92px;
+  }
 }
 
 .track[data-track-section="armor"] {
   --track-accent: #52c41a;
+  --track-strip: url("/static/icons/recipes/sep_armor.png");
 }
 
 .track[data-track-section="equipment"] {
   --track-accent: #d966ff;
+  --track-strip: url("/static/icons/recipes/sep_equipment.png");
 }
 
 .track[data-track-section="tools"] {
   --track-accent: #f5b041;
+  --track-strip: url("/static/icons/recipes/sep_tools.png?v=3");
 }
 
 .track[data-track-section="pets"] {
   --track-accent: #ff944d;
+  --track-strip: url("/static/icons/recipes/sep_pets.png?v=2");
+}
+
+.track[data-track-section="pets"] .track-divider-line {
+  opacity: 0.72;
+  filter: brightness(0.84) saturate(0.92) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.68));
+}
+
+.track[data-track-section="pets"]:hover .track-divider-line {
+  opacity: 0.94;
+  filter: brightness(0.94) saturate(0.96) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.68));
 }
 
 .track[data-track-section="milestones"] {
   --track-accent: #38bdf8;
+  --track-strip: url("/static/icons/recipes/sep_milestones.png");
 }
 
 .track-header {
@@ -1082,29 +1103,29 @@ body {
   min-width: 24px;
   display: flex;
   align-items: center;
-  gap: 8px;
 }
 
 .track-divider-node {
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  transform: rotate(45deg);
-  border-radius: 1px;
-  background: var(--track-accent);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--track-accent) 75%, transparent);
+  display: none;
 }
 
 .track-divider-line {
   flex: 1;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--track-accent) 62%, transparent) 0%,
-    color-mix(in srgb, var(--track-accent) 22%, var(--border)) 48%,
-    rgba(39, 49, 71, 0.25) 100%
-  );
+  height: 22px;
+  background-image: var(--track-strip, url("/static/icons/recipes/sep_crops.png"));
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: auto 20px;
+  image-rendering: pixelated;
+  opacity: 0.76;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 22px), transparent 100%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+  transition: opacity 0.2s ease;
+}
+
+.track:hover .track-divider-line {
+  opacity: 1;
 }
 
 .track .track-progress {
