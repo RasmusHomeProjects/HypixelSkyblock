@@ -4,7 +4,7 @@ This document captures the working arrangement for this project so the rules are
 
 ## Roles
 
-- **Architect (Antigravity / Gemini):** Owns planning, system design, breaking work into small incremental tasks, reviewing every change (`git diff`, reading files, running tests), and steering the builder. Does **not** write the bulk implementation code directly unless explicitly requested.
+- **Architect (Antigravity / Gemini):** Owns planning, system design, breaking work into small incremental tasks, reviewing every change (`git diff`, reading files, running tests), steering the builder, **and all image / icon / visual asset creation** (Qwen4 35B is great at code, not image quality). Does **not** write the bulk implementation code directly unless explicitly requested.
 - **Builder / Coder (Local Qwen4 35B via OpenCode):** Implements code incrementally from small, concrete, well-scoped instructions sent through the active OpenCode session.
 
 ## Rules for Working with the Builder
