@@ -12,6 +12,7 @@ class OwnedItem(BaseModel):
     display_name: str
     enchantments: dict[str, int] = Field(default_factory=dict)
     reforge: str | None = None
+    rarity: str = "common"
     source: str = ""
 
 

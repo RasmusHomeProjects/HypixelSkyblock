@@ -27,6 +27,37 @@ def strip_mc_formatting(text: str) -> str:
     return _MC_FORMATTING.sub("", text).strip()
 
 
+# Ordered from most to least specific so a longer rarity word wins:
+# e.g. "UNCOMMON" must match before "COMMON" inside the same line.
+_RARITY_TOKENS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("mythic", re.compile(r"\b(?:MYTHIC|DIVINE|SPECIAL|VERY SPECIAL)\b")),
+    ("legendary", re.compile(r"\bLEGENDARY\b")),
+    ("epic", re.compile(r"\bEPIC\b")),
+    ("rare", re.compile(r"\bRARE\b")),
+    ("uncommon", re.compile(r"\bUNCOMMON\b")),
+    ("common", re.compile(r"\bCOMMON\b")),
+)
+
+
+def _extract_rarity_from_lore(display: nbtlib.Compound) -> str:
+    """Extract a rarity token from an item's display Lore.
+
+    Returns "common" when Lore is missing, not a list, or carries no rarity
+    token. Scans Lore lines from the END backwards (Hypixel puts the rarity
+    line near the bottom) and matches whole words after stripping § codes
+    and upper-casing.
+    """
+    lore = display.get("Lore")
+    if not isinstance(lore, list):
+        return "common"
+    lines = [strip_mc_formatting(str(line)).upper() for line in lore]
+    for line in reversed(lines):
+        for rarity, pattern in _RARITY_TOKENS:
+            if pattern.search(line):
+                return rarity
+    return "common"
+
+
 def parse_nbt_inventory(b64_data: str, source: str = "") -> list[OwnedItem]:
     """Decode a Base64+Gzip+NBT inventory blob into OwnedItem instances.
 
@@ -73,11 +104,13 @@ def _parse_slot(slot: object, source: str) -> OwnedItem | None:
     item_id = str(raw_id)
 
     display_name = item_id
+    rarity = "common"
     display = tag.get("display")
     if isinstance(display, nbtlib.Compound):
         raw_name = display.get("Name")
         if raw_name is not None:
             display_name = strip_mc_formatting(str(raw_name))
+        rarity = _extract_rarity_from_lore(display)
 
     enchantments: dict[str, int] = {}
     raw_enchantments = extra.get("enchantments")
@@ -95,6 +128,7 @@ def _parse_slot(slot: object, source: str) -> OwnedItem | None:
         display_name=display_name,
         enchantments=enchantments,
         reforge=str(raw_modifier) if raw_modifier is not None else None,
+        rarity=rarity,
         source=source,
     )
 

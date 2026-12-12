@@ -6,7 +6,15 @@ from fastapi.testclient import TestClient
 
 from app.engine.catalog import load_farming_catalog
 from app.engine.farming import evaluate_farming
-from app.main import SKILLS, _build_guides_payload, create_app
+from app.main import (
+    CONTAINER_ICONS,
+    SKILLS,
+    _build_guides_payload,
+    _owned_item_icon_for,
+    _pet_icon_for,
+    create_app,
+)
+from app.models import OwnedItem
 from app.models import OwnedItem, OwnedPet, ProfileSummary
 from app.providers.base import HypixelApiError, PlayerNotFoundError
 from app.providers.demo import DemoProfileProvider
@@ -330,6 +338,265 @@ def test_build_guides_payload_covers_catalog_and_is_json_safe():
     assert "guide" in entry
     assert "ironman_how_to" in entry
     json.dumps(payload)  # Must not raise.
+
+
+def test_container_icons_cover_all_eight_containers():
+    assert CONTAINER_ICONS == {
+        "inv_armor": "sprout_armor.png",
+        "equipment_contents": "lotus_equipment.png",
+        "inv_contents": "barrel.png",
+        "wardrobe_contents": "armor_stand.png",
+        "ender_chest_contents": "ender_chest.png",
+        "personal_vault_contents": "iron_block.png",
+        "backpack": "bundle.png",
+        "other": "nether_star.png",
+    }
+
+
+def test_pet_icon_for_known_and_unknown_pets():
+    cases = {
+        "RABBIT": "rabbit_pet.png",
+        "rabbit": "rabbit_pet.png",
+        "ELEPHANT": "elephant_pet.png",
+        "MOOSHROOM_COW": "mooshroom_pet.png",
+        "BEE": "honeycomb.png",
+        "CHICKEN": "feather.png",
+        "WOLF": "bone.png",
+        "HOUND": "bone.png",
+        "ENDERMAN": "ender_pearl.png",
+        "ENDERMITE": "ender_pearl.png",
+        "ENDER_DRAGON": "ender_pearl.png",
+        "BLAZE": "blaze_rod.png",
+        "SILVERFISH": "cobblestone.png",
+        "ROCK": "cobblestone.png",
+        "MITHRIL_GOLEM": "cobblestone.png",
+        "ARMADILLO": "cobblestone.png",
+        "SQUID": "cod.png",
+        "DOLPHIN": "cod.png",
+        "BLUE_WHALE": "cod.png",
+        "FLYING_FISH": "cod.png",
+        "MEGALODON": "cod.png",
+        "AMMONITE": "cod.png",
+        "GUARDIAN": "prismarine_shard.png",
+        "SPIDER": "spider_eye.png",
+        "TARANTULA": "spider_eye.png",
+        "GHOUL": "rotten_flesh.png",
+        "ZOMBIE": "rotten_flesh.png",
+        "MAGMA_CUBE": "magma_cream.png",
+        "HORSE": "saddle.png",
+        "SKELETON_HORSE": "saddle.png",
+        "PIG": "saddle.png",
+        "MONKEY": "leather.png",
+        "OCELOT": "leather.png",
+        "TIGER": "leather.png",
+        "LION": "leather.png",
+        "PARROT": "leather.png",
+        "GRIFFIN": "leather.png",
+        "BLACK_CAT": "leather.png",
+        "BAT": "leather.png",
+        "SLIME": "slime_ball.png",
+        "SLUG": "slime_ball.png",
+        "SHEEP": "wheat.png",
+        "COW": "wheat.png",
+        "MYSTERY_PET": "egg.png",  # unknown -> egg fallback
+    }
+    for pet_type, icon in cases.items():
+        assert _pet_icon_for(pet_type) == icon, pet_type
+
+
+def test_owned_item_icon_for_farming_gear():
+    cases = {
+        "FARM_SUIT_HELMET": "farmhand_armor.png",
+        "FARM_ARMOR_CHESTPLATE": "haymaker_armor.png",
+        "PUMPKIN_HELMET": "sprout_armor.png",
+        "TATER_LEGGINGS": "tater_armor.png",
+        "MELON_CHESTPLATE": "tater_armor.png",
+        "CROPIE_HELMET": "cropie_armor.png",
+        "SQUASH_BOOTS": "squash_armor.png",
+        "FERMENTO_HELMET": "fermento_armor.png",
+        "HELIANTHUS_CHESTPLATE": "helianthus_armor.png",
+        "RANCHERS_BOOTS": "ranchers_boots.png",
+        "FARMER_BOOTS": "farmer_boots.png",
+        "LOTUS_PANTS": "lotus_equipment.png",
+        "PEST_VEST": "pest_vest.png",
+        "GARDENING_HOE": "gardening_hoe.png",
+        "GARDENING_AXE": "gardening_hoe.png",
+        "THEORETICAL_HOE": "crop_tool.png",
+        "DICER": "crop_tool.png",
+        "FUNGI_CUTTER": "crop_tool.png",
+        "CACTUS_KNIFE": "crop_tool.png",
+        "COCO_CHOPPER": "crop_tool.png",
+    }
+    for item_id, icon in cases.items():
+        item = OwnedItem(
+            item_id=item_id, display_name=item_id.replace("_", " ").title()
+        )
+        assert _owned_item_icon_for(item) == icon, item_id
+
+
+def test_owned_item_icon_for_tools_weapons_and_utilities():
+    cases = {
+        "IRON_PICKAXE": "iron_pickaxe.png",
+        "NETHERITE_PICKAXE": "netherite_pickaxe.png",
+        "DIAMOND_SWORD": "diamond_sword.png",
+        "GOLDEN_SWORD": "golden_sword.png",
+        "WOODEN_SWORD": "wooden_sword.png",
+        "IRON_BOOTS": "iron_boots.png",
+        "CHAINMAIL_CHESTPLATE": "chainmail_chestplate.png",
+        "FISHING_ROD": "fishing_rod.png",
+        "SKYBLOCK_MENU": "nether_star.png",
+        "BOOSTER_COOKIE": "cookie.png",
+        "GOD_POTION": "potion.png",
+        "GRAPPLING_HOOK": "fishing_rod.png",
+        "ASPECT_OF_THE_VOID": "diamond_shovel.png",
+        "ASPECT_OF_THE_END": "diamond_sword.png",
+        "ENCHANTED_BOOK": "enchanted_book.png",
+        "POWER_ORB": "ender_eye.png",
+        "COMPOSTER": "composter.png",
+        "ABIPHONE": "clock.png",
+        "ANIMATED_NECKLACE": "leather.png",
+        "ARTIFACT_OF_THE_BLOOD": "totem_of_undying.png",
+    }
+    for item_id, icon in cases.items():
+        item = OwnedItem(
+            item_id=item_id, display_name=item_id.replace("_", " ").title()
+        )
+        assert _owned_item_icon_for(item) == icon, item_id
+
+
+def test_owned_item_icon_for_crops_ores_blocks_and_fallback():
+    cases = {
+        "WHEAT": "wheat.png",
+        "CARROT_ITEM": "carrot.png",
+        "POTATO_ITEM": "potato.png",
+        "MELON": "melon_slice.png",
+        "PUMPKIN": "pumpkin_block.png",
+        "SUGAR_CANE": "sugar_cane.png",
+        "INK_SACK:3": "cocoa_beans.png",
+        "DIAMOND": "diamond.png",
+        "EMERALD": "emerald.png",
+        "GOLD_INGOT": "gold_ingot.png",
+        "IRON_INGOT": "iron_ingot.png",
+        "CRYING_OBSIDIAN": "crying_obsidian.png",
+        "ENCHANTED_OBSIDIAN": "obsidian.png",
+        "OAK_LOG": "oak_log.png",
+        "WATER_BUCKET": "water_bucket.png",
+        "WRITABLE_BOOK": "writable_book.png",
+        "SLIME_BALL": "slime_ball.png",
+        "GHAST_TEAR": "ghast_tear.png",
+        "STRING": "string.png",  # must not trip the RING accessory rule
+    }
+    for item_id, icon in cases.items():
+        item = OwnedItem(
+            item_id=item_id, display_name=item_id.replace("_", " ").title()
+        )
+        assert _owned_item_icon_for(item) == icon, item_id
+
+    unknown = OwnedItem(item_id="MYSTERY_GADGET", display_name="Mystery Gadget")
+    assert _owned_item_icon_for(unknown) == "nether_star.png"
+
+
+def test_owned_item_icon_for_real_skyblock_items():
+    # Real Hypixel IDs must resolve through prefix/token/keyword rules,
+    # not fall through to the nether_star fallback.
+    cases = {
+        "ADVANCED_GARDENING_HOE": "gardening_hoe.png",
+        "LOTUS_BELT": "lotus_equipment.png",
+        "LOTUS_CLOAK": "lotus_equipment.png",
+        "LOTUS_NECKLACE": "lotus_equipment.png",
+        "THEORETICAL_HOE_WHEAT_1": "crop_tool.png",
+        "PUMPKIN_DICER": "crop_tool.png",
+        "RADIANT_POWER_ORB": "ender_eye.png",
+        "JUNGLE_AXE": "golden_axe.png",
+        "ROGUE_SWORD": "iron_sword.png",
+        "GLACITE_HELMET": "iron_helmet.png",
+        "ENDER_CHESTPLATE": "iron_chestplate.png",
+        "SMALL_BACKPACK": "bundle.png",
+        "ENCHANTED_WHEAT": "wheat.png",
+        "ENCHANTED_HAY_BALE": "hay_bale.png",
+        "ENCHANTED_CARROT": "carrot.png",
+        "ENCHANTED_GOLDEN_CARROT": "golden_carrot.png",
+        "ENCHANTED_POTATO": "potato.png",
+        "ENCHANTED_BAKED_POTATO": "baked_potato.png",
+        "ENCHANTED_PUMPKIN": "pumpkin_block.png",
+        "ENCHANTED_MELON": "melon_slice.png",
+        "ENCHANTED_SUGAR_CANE": "sugar_cane.png",
+        "ENCHANTED_NETHER_STALK": "nether_wart.png",
+        "NETHER_WART": "nether_wart.png",
+        "SUPER_COMPACTOR_3000": "composter.png",
+        "WHEAT_GENERATOR_5": "armor_stand.png",
+        "WAND_OF_HEALING": "blaze_rod.png",
+        "ABIPHONE_XIII_PRO": "clock.png",
+        "DIAMOND_HOE": "crop_tool.png",
+        "IRON_HOE": "gardening_hoe.png",
+        "ROOKIE_HOE": "crop_tool.png",
+        "BASKET_OF_SEEDS": "bundle.png",
+        "DRAGON_SHORTBOW": "bow.png",
+        "PUMPKIN_BLOCK": "pumpkin_block.png",
+        "STRING": "string.png",  # token RING rule must not catch ST-STRING
+        "RING_OF_LOVE": "ender_eye.png",
+        "MITHRIL_PICKAXE": "diamond_pickaxe.png",
+        "GOLDEN_HOE": "golden_hoe.png",
+        "NETHERITE_HOE": "netherite_hoe.png",
+        "STONE_HOE": "stone_hoe.png",
+        "WOODEN_HOE": "wooden_hoe.png",
+        "TREECAPITATOR": "golden_axe.png",
+        "IRON_AXE": "iron_axe.png",
+        "DIAMOND_AXE": "diamond_axe.png",
+        "NETHERITE_AXE": "netherite_axe.png",
+        "WOODEN_AXE": "wooden_axe.png",
+        "STONE_AXE": "stone_axe.png",
+        "DIAMOND_SHOVEL": "diamond_shovel.png",
+        "IRON_SHOVEL": "iron_shovel.png",
+        "SHEARS": "shears.png",
+        "ARROW": "arrow.png",
+        "BOW": "bow.png",
+        "GOLDEN_CARROT": "golden_carrot.png",
+        "BAKED_POTATO": "baked_potato.png",
+        "HAY_BALE": "hay_bale.png",
+        "SUNFLOWER": "sunflower.png",
+        "MYCELIUM": "mycelium.png",
+        "CROPIE": "cropie.png",
+        "SQUASH": "squash.png",
+        "FERMENTO": "fermento.png",
+        "COPPER_INGOT": "copper_ingot.png",
+        "LAPIS_LAZULI": "lapis_lazuli.png",
+        "REDSTONE": "redstone.png",
+        "COAL": "coal.png",
+        "QUARTZ": "quartz.png",
+        "AMETHYST_SHARD": "amethyst_shard.png",
+        "COBBLESTONE": "cobblestone.png",
+        "OAK_LOG": "oak_log.png",
+        "LAVA_BUCKET": "lava_bucket.png",
+        "BUCKET": "bucket.png",
+        "ENDER_PEARL": "ender_pearl.png",
+        "ENDER_EYE": "ender_eye.png",
+        "BONE": "bone.png",
+        "FEATHER": "feather.png",
+        "LEATHER": "leather.png",
+        "PAPER": "paper.png",
+        "BOOK": "book.png",
+        "GHAST_TEAR": "ghast_tear.png",
+        "MAGMA_CREAM": "magma_cream.png",
+        "SPIDER_EYE": "spider_eye.png",
+        "ROTTEN_FLESH": "rotten_flesh.png",
+        "RAW_RABBIT": "rabbit.png",
+        "EGG": "egg.png",
+        "APPLE": "apple.png",
+        "TORCH": "torch.png",
+        "LANTERN": "lantern.png",
+        "EXPERIENCE_BOTTLE": "experience_bottle.png",
+        "CRAFTING_TABLE": "crafting_table.png",
+        "TALISMAN": "totem_of_undying.png",
+    }
+    for item_id, icon in cases.items():
+        item = OwnedItem(
+            item_id=item_id, display_name=item_id.replace("_", " ").title()
+        )
+        assert _owned_item_icon_for(item) == icon, item_id
+
+    unknown = OwnedItem(item_id="TOTALLY_UNKNOWN_THING", display_name="Totally Unknown")
+    assert _owned_item_icon_for(unknown) == "nether_star.png"
 
 
 def test_demo_renders_interactive_guide_drawer_and_track_controls():

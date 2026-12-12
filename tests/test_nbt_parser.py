@@ -29,6 +29,7 @@ def _item_compound(
     display_name: str | None = None,
     modifier: str | None = None,
     enchantments: dict[str, int] | None = None,
+    lore: list[str] | None = None,
 ) -> nbtlib.Compound:
     """Build one inventory slot compound with Hypixel-style ExtraAttributes."""
     extra_attributes: dict[str, object] = {"id": nbtlib.String(item_id)}
@@ -39,8 +40,13 @@ def _item_compound(
             {name: nbtlib.Int(level) for name, level in enchantments.items()}
         )
     tag: dict[str, object] = {"ExtraAttributes": nbtlib.Compound(extra_attributes)}
+    display: dict[str, object] = {}
     if display_name is not None:
-        tag["display"] = nbtlib.Compound({"Name": nbtlib.String(display_name)})
+        display["Name"] = nbtlib.String(display_name)
+    if lore is not None:
+        display["Lore"] = nbtlib.List[nbtlib.String](lore)
+    if display:
+        tag["display"] = nbtlib.Compound(display)
     return nbtlib.Compound({"tag": nbtlib.Compound(tag)})
 
 
@@ -176,3 +182,66 @@ def test_parse_nbt_inventory_accepts_line_wrapped_base64():
 
     assert wrapped_items == parse_nbt_inventory(blob, source="inv_contents")
     assert [item.item_id for item in wrapped_items] == ["FARM_ARMOR_HELMET", "LOTUS_BELT"]
+
+
+def test_rarity_defaults_to_common_when_lore_missing():
+    blob = _encode_nbt_items([_item_compound("DIAMOND_SWORD", display_name="D-Sword")])
+    (item,) = parse_nbt_inventory(blob)
+    assert item.rarity == "common"
+
+
+@pytest.mark.parametrize(
+    ("lore_line", "expected"),
+    [
+        ("§6§lLEGENDARY SWORD", "legendary"),
+        ("§a§lUNCOMMON HELMET", "uncommon"),
+        ("§d§lMYTHIC HOE", "mythic"),
+        ("§5§lDIVINE BLOCK", "mythic"),
+        ("§c§lSPECIAL STAFF", "mythic"),
+        ("§9§lEPIC CAT", "epic"),
+        ("§1§lRARE FISH", "rare"),
+    ],
+)
+def test_rarity_extracted_from_lore_lines(lore_line, expected):
+    blob = _encode_nbt_items([_item_compound("AN_ITEM", lore=[lore_line])])
+    (item,) = parse_nbt_inventory(blob)
+    assert item.rarity == expected
+
+
+def test_rarity_scans_lore_from_the_end_and_uncommon_beats_common():
+    # End-first: the last matching line wins.
+    blob = _encode_nbt_items(
+        [_item_compound("AN_ITEM", lore=["§a§lUNCOMMON HELMET", "§6§lLEGENDARY SWORD"])]
+    )
+    (item,) = parse_nbt_inventory(blob)
+    assert item.rarity == "legendary"
+
+    # Whole-word matching: UNCOMMON inside a longer word must not match.
+    blob2 = _encode_nbt_items([_item_compound("AN_ITEM", lore=["§7§lUNCOMMONER STUFF"])])
+    (item2,) = parse_nbt_inventory(blob2)
+    assert item2.rarity == "common"
+
+    # Empty lines are skipped, non-list lore degrades to common.
+    blob3 = _encode_nbt_items(
+        [_item_compound("AN_ITEM", lore=["", "§a§lUNCOMMON GLOVES"])]
+    )
+    (item3,) = parse_nbt_inventory(blob3)
+    assert item3.rarity == "uncommon"
+
+
+def test_rarity_degrades_to_common_when_lore_is_not_a_list():
+    # A String-valued Lore must not raise and must not match rarity tokens.
+    compound = nbtlib.Compound(
+        {
+            "tag": nbtlib.Compound(
+                {
+                    "ExtraAttributes": nbtlib.Compound({"id": nbtlib.String("AN_ITEM")}),
+                    "display": nbtlib.Compound(
+                        {"Lore": nbtlib.String("§a§lUNCOMMON HELMET")}
+                    ),
+                }
+            )
+        }
+    )
+    (item,) = parse_nbt_inventory(_encode_nbt_items([compound]))
+    assert item.rarity == "common"
