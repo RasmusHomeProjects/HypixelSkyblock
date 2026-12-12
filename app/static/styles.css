@@ -1165,13 +1165,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .craft-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(72px, 84px));
+  grid-template-columns: repeat(3, 52px);
   gap: 4px;
   background: #0b0f17;
   padding: 6px;
@@ -1180,51 +1180,80 @@ body {
 }
 
 .craft-slot {
-  min-height: 48px;
+  position: relative;
+  width: 52px;
+  height: 52px;
   padding: 4px;
   border-radius: 5px;
   background: #141925;
   border: 1px solid #20283a;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 0.68rem;
-  line-height: 1.2;
+  font-size: 0.64rem;
+  line-height: 1.15;
   color: var(--text-muted);
-  word-break: break-word;
 }
 
 .craft-slot.filled {
   background: #1c2436;
   border-color: #364361;
   color: var(--text);
-  font-weight: 600;
+  cursor: help;
+}
+
+.craft-slot.filled:hover {
+  border-color: var(--gold);
+  background: #232d42;
+}
+
+.craft-icon {
+  image-rendering: pixelated;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+.craft-enchanted {
+  filter: drop-shadow(0 0 4px rgba(192, 96, 255, 0.65)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+.craft-count {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000, -1px 0 0 #000, 0 1px 0 #000;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .craft-arrow {
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   color: var(--gold);
   font-weight: 700;
 }
 
 .craft-output {
-  min-width: 96px;
-  max-width: 125px;
-  min-height: 58px;
-  padding: 8px;
+  position: relative;
+  width: 64px;
+  height: 64px;
+  padding: 6px;
   border-radius: 8px;
   background: #1b2232;
   border: 2px solid var(--accent, var(--gold));
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--accent, var(--text));
-  line-height: 1.25;
+  cursor: help;
 }
 
 .recipe-output-line {

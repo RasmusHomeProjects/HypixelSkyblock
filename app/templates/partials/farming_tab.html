@@ -416,6 +416,86 @@
       }
 
       // Crafting Grid / Shop / Cost Box
+      var RECIPE_ICONS = [
+        ["farmhand", "farmhand_armor.png"],
+        ["haymaker", "haymaker_armor.png"],
+        ["sprout", "sprout_armor.png"],
+        ["tater", "tater_armor.png"],
+        ["cropie pc", "cropie_armor.png"],
+        ["cropie armor", "cropie_armor.png"],
+        ["squash pc", "squash_armor.png"],
+        ["squash armor", "squash_armor.png"],
+        ["fermento pc", "fermento_armor.png"],
+        ["fermento armor", "fermento_armor.png"],
+        ["helianthus armor", "helianthus_armor.png"],
+        ["farmer boots", "farmer_boots.png"],
+        ["rancher", "ranchers_boots.png"],
+        ["replenish", "enchanted_book.png"],
+        ["rabbit pet", "rabbit_pet.png"],
+        ["mooshroom", "mooshroom_pet.png"],
+        ["hay bale", "hay_bale.png"],
+        ["wheat", "wheat.png"],
+        ["carrot", "carrot.png"],
+        ["potato", "potato.png"],
+        ["pumpkin", "pumpkin_block.png"],
+        ["cookie", "cookie.png"],
+        ["paper", "paper.png"],
+        ["raw rabbit", "rabbit.png"],
+        ["egg", "egg.png"],
+        ["mycel", "mycelium.png"],
+        ["cropie", "cropie.png"],
+        ["squash", "squash.png"],
+        ["fermento", "fermento.png"],
+        ["helianthus", "sunflower.png"],
+        ["flower", "sunflower.png"],
+        ["crop", "golden_carrot.png"]
+      ];
+
+      function parseSlotVisual(label) {
+        if (!label) return null;
+        var count = "";
+        var name = label;
+        var m = label.match(/^(\d+)x\s+(.+)$/i);
+        if (m) {
+          count = m[1] === "1" ? "" : m[1];
+          name = m[2];
+        }
+        var lower = name.toLowerCase();
+        var icon = null;
+        for (var i = 0; i < RECIPE_ICONS.length; i++) {
+          if (lower.indexOf(RECIPE_ICONS[i][0]) !== -1) {
+            icon = RECIPE_ICONS[i][1];
+            break;
+          }
+        }
+        var enchanted = /ench\.|pol\.|cond\.|replenish|super ench/i.test(label);
+        return { count: count, name: name, label: label, icon: icon, enchanted: enchanted };
+      }
+
+      function renderRecipeSlot(slotText, isOutput, rarity) {
+        var vis = parseSlotVisual(slotText);
+        var cls = isOutput ? ("craft-output rarity-" + (rarity || "common")) : ("craft-slot" + (vis ? " filled" : ""));
+        var cell = el("div", cls);
+        if (!vis) return cell;
+        cell.title = vis.label;
+        cell.setAttribute("aria-label", vis.label);
+        if (vis.icon) {
+          var img = document.createElement("img");
+          img.className = "craft-icon" + (vis.enchanted ? " craft-enchanted" : "");
+          img.src = "/static/icons/recipes/" + vis.icon;
+          img.alt = vis.name;
+          img.width = isOutput ? 40 : 34;
+          img.height = isOutput ? 40 : 34;
+          cell.appendChild(img);
+          if (vis.count) {
+            cell.appendChild(el("span", "craft-count mono", vis.count));
+          }
+        } else {
+          cell.textContent = vis.label;
+        }
+        return cell;
+      }
+
       if (guide && guide.recipe) {
         var rec = guide.recipe;
         var recSec = el("div", "drawer-section");
@@ -426,14 +506,11 @@
           var craftRow = el("div", "craft-layout");
           var gridEl = el("div", "craft-grid");
           rec.grid.forEach(function (slotText) {
-            var cell = el("div", "craft-slot" + (slotText ? " filled" : ""), slotText || "");
-            if (slotText) cell.title = slotText;
-            gridEl.appendChild(cell);
+            gridEl.appendChild(renderRecipeSlot(slotText, false, item.rarity));
           });
           craftRow.appendChild(gridEl);
           craftRow.appendChild(el("span", "craft-arrow", "\u2192"));
-          var outSlot = el("div", "craft-output rarity-" + (item.rarity || "common"), rec.output || item.name);
-          craftRow.appendChild(outSlot);
+          craftRow.appendChild(renderRecipeSlot(rec.output || item.name, true, item.rarity));
           box.appendChild(craftRow);
         } else if (rec.output) {
           box.appendChild(el("div", "recipe-output-line rarity-" + (item.rarity || "common"), rec.output));

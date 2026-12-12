@@ -348,3 +348,27 @@ def test_demo_renders_interactive_guide_drawer_and_track_controls():
         "1x Ench. Egg",
     ]:
         assert expected in response.text, expected
+
+
+def test_recipe_icon_pngs_are_served():
+    from pathlib import Path
+    import pytest
+
+    if not Path("app/static/icons/recipes/wheat.png").exists():
+        pytest.skip("Local Faithful 32x recipe icons not extracted")
+    client = _client_without_api_key()
+    for name in [
+        "wheat.png",
+        "carrot.png",
+        "rabbit.png",
+        "egg.png",
+        "rabbit_pet.png",
+        "ranchers_boots.png",
+        "enchanted_book.png",
+        "hay_bale.png",
+        "pumpkin_block.png",
+        "sprout_armor.png",
+    ]:
+        response = client.get(f"/static/icons/recipes/{name}")
+        assert response.status_code == 200, name
+        assert response.content[:8] == b"\x89PNG\r\n\x1a\n", name
