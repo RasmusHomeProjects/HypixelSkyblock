@@ -623,35 +623,56 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Per-crop summed fortune chips (farming summary strip)               */
+/* Boxless pixel-art crop fortune strip (farming summary strip)        */
 /* ------------------------------------------------------------------ */
 
 .summary-crops {
-  flex: 1 1 360px;
-  min-width: 260px;
+  flex: 1 1 340px;
+  min-width: 240px;
 }
 
 .crop-fortune-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 2px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(60px, auto));
+  gap: 6px 14px;
+  margin-top: 4px;
+  align-items: center;
+  justify-content: start;
 }
 
-.crop-chip {
-  background: var(--elevated);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 7px;
-  font-size: 0.76rem;
+.crop-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 0.85rem;
   white-space: nowrap;
   cursor: help;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  opacity: 0.92;
 }
 
-.crop-name {
-  color: var(--text-muted);
+.crop-item:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.crop-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
 }
 
 .crop-val {
   color: var(--emerald);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 600px) {
+  .crop-fortune-grid {
+    grid-template-columns: repeat(auto-fill, minmax(62px, auto));
+  }
 }

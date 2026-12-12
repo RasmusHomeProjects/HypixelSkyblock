@@ -38,6 +38,20 @@ GARDEN_CROPS: list[tuple[str, str]] = [
     ("NETHER_STALK", "Nether Wart"),
 ]
 
+# Pixel-art icon slugs under /static/icons/crops/ for each standard crop.
+CROP_ICON_SLUGS: dict[str, str] = {
+    "WHEAT": "wheat",
+    "CARROT_ITEM": "carrot",
+    "POTATO_ITEM": "potato",
+    "PUMPKIN": "pumpkin",
+    "MELON": "melon",
+    "MUSHROOM_COLLECTION": "mushroom",
+    "INK_SACK:3": "cocoa",
+    "CACTUS": "cactus",
+    "SUGAR_CANE": "sugar_cane",
+    "NETHER_STALK": "nether_wart",
+}
+
 TRACK_VIEWS: list[tuple[str, str]] = [
     ("armor", "Armor"),
     ("equipment", "Equipment"),
@@ -406,6 +420,7 @@ def _build_crop_fortunes(
                 upgrade_level=tier,
                 total_fortune=round(base_global_ff + upgrade_ff),
                 breakdown=breakdown(tier, upgrade_ff),
+                icon=CROP_ICON_SLUGS.get(crop_key, "default"),
             )
         )
     for crop_key in sorted(profile.garden_crop_upgrades):
@@ -424,6 +439,7 @@ def _build_crop_fortunes(
                 upgrade_level=tier,
                 total_fortune=round(base_global_ff + upgrade_ff),
                 breakdown=breakdown(tier, upgrade_ff),
+                icon="default",
             )
         )
     return crops

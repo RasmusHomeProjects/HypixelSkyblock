@@ -74,14 +74,17 @@ def test_demo_route_renders_farming_recommendations_and_tracks():
         # Total-Fortune armor copy + locked-card reference FF/hr pill.
         "+100 Farming Fortune",
         "FF/hr",
-        # Per-crop summed fortune chips (Task 10).
+        # Per-crop summed fortune chips (Task 10) -> pixel-art icons (Task 11).
         "Est. Crop Fortune",
-        "Wheat:",
+        "/static/icons/crops/wheat.svg",
+        'alt="Wheat"',
         "161",
-        "Carrot:",
+        "/static/icons/crops/carrot.svg",
         "156",
     ]:
         assert expected in response.text, expected
+    # Task 11: sleek boxless strip — the old boxed chip class must be gone.
+    assert "crop-chip" not in response.text
     for track_title in TRACK_TITLES_IN_HTML:
         assert track_title in response.text, track_title
 
@@ -199,6 +202,30 @@ def test_static_stylesheet_is_served():
 
     assert response.status_code == 200
     assert "#0b0f17" in response.text
+
+
+CROP_ICON_SLUGS = [
+    "wheat",
+    "carrot",
+    "potato",
+    "pumpkin",
+    "melon",
+    "mushroom",
+    "cocoa",
+    "cactus",
+    "sugar_cane",
+    "nether_wart",
+    "default",
+]
+
+
+def test_crop_icon_svgs_are_served():
+    client = _client_without_api_key()
+
+    for slug in CROP_ICON_SLUGS:
+        response = client.get(f"/static/icons/crops/{slug}.svg")
+        assert response.status_code == 200, slug
+        assert response.text.lstrip().startswith("<svg"), slug
 
 
 def test_root_demo_query_param_matches_demo_route():

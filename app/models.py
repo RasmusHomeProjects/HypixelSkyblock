@@ -150,6 +150,7 @@ class CropFortune(BaseModel):
     upgrade_level: int = 0
     total_fortune: int
     breakdown: str
+    icon: str = "default"
 
 
 class FarmingReport(BaseModel):

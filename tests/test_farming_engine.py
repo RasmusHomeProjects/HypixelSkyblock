@@ -297,6 +297,9 @@ def test_crop_fortunes_sum_global_and_crop_upgrades():
     assert crops["CARROT_ITEM"].total_fortune == 156  # 151 + 1*5
     assert crops["POTATO_ITEM"].total_fortune == 151  # no upgrade
     assert crops["MELON"].total_fortune == 156
+    assert crops["WHEAT"].icon == "wheat"
+    assert crops["INK_SACK:3"].icon == "cocoa"
+    assert crops["NETHER_STALK"].icon == "nether_wart"
     assert crops["WHEAT"].breakdown == (
         "Farming +88 · Plots +9 · Anita +4 · Gear +50 · Upgrade T2 +10"
     )
@@ -311,3 +314,4 @@ def test_crop_fortunes_sum_global_and_crop_upgrades():
     assert moonflower.name == "Moonflower"
     assert moonflower.upgrade_level == 3
     assert moonflower.total_fortune == 166  # 151 + 3*5
+    assert moonflower.icon == "default"

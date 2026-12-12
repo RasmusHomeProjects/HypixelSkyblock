@@ -62,8 +62,15 @@
     <span class="summary-label">Est. Crop Fortune</span>
     <div class="crop-fortune-grid">
       {% for crop in report.crop_fortunes %}
-      <span class="crop-chip mono" title="{{ crop.name }}: {{ crop.total_fortune }} FF ({{ crop.breakdown }})">
-        <span class="crop-name">{{ crop.name }}:</span> <strong class="crop-val">{{ crop.total_fortune }}</strong>
+      <span class="crop-item mono"
+            title="{{ crop.name }}: {{ crop.total_fortune }} FF ({{ crop.breakdown }})"
+            aria-label="{{ crop.name }}: {{ crop.total_fortune }}">
+        <img class="crop-icon"
+             src="/static/icons/crops/{{ crop.icon }}.svg"
+             alt="{{ crop.name }}"
+             width="20"
+             height="20">
+        <strong class="crop-val">{{ crop.total_fortune }}</strong>
       </span>
       {% endfor %}
     </div>
