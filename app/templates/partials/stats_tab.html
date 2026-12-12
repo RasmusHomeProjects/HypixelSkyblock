@@ -9,63 +9,123 @@
 {% endif %}
 
 {% if report %}
-<section class="stats-overview-grid">
-  <div class="card stat-card">
-    <span class="summary-label">Player</span>
-    <span class="summary-value">{{ report.profile.username }}</span>
-    <span class="item-id mono">{{ report.profile.uuid }}</span>
+<section class="section section-featured stats-overview-section">
+  <div class="section-head">
+    <div class="section-title-wrap">
+      <span class="section-emblem" aria-hidden="true">&#10022;</span>
+      <h2 class="section-title">Profile Overview</h2>
+    </div>
+    <span class="section-rule" aria-hidden="true"></span>
+    <span class="section-hint mono">{{ report.profile.items | length }} items &middot; {{ report.profile.pets | length }} pets</span>
   </div>
-  <div class="card stat-card">
-    <span class="summary-label">Profile</span>
-    <span class="summary-value">{{ report.profile.cute_name }}
-      {% if report.profile.game_mode == 'ironman' %}
-      <span class="pill pill-ironman">Ironman</span>
+  <div class="stats-overview-grid">
+    <div class="card stat-card">
+      <div class="stat-card-head">
+        <div class="item-icon-frame item-icon-frame-sm rarity-legendary">
+          <img class="item-sprite" src="/static/icons/recipes/totem_of_undying.png" alt="" width="24" height="24" onerror="this.parentElement.classList.add('icon-missing')">
+        </div>
+        <span class="summary-label">Player</span>
+      </div>
+      <span class="summary-value">{{ report.profile.username }}</span>
+      <span class="item-id mono">{{ report.profile.uuid }}</span>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-card-head">
+        <div class="item-icon-frame item-icon-frame-sm rarity-uncommon">
+          <img class="item-sprite" src="/static/icons/recipes/emerald.png" alt="" width="24" height="24" onerror="this.parentElement.classList.add('icon-missing')">
+        </div>
+        <span class="summary-label">Profile</span>
+      </div>
+      <span class="summary-value">{{ report.profile.cute_name }}
+        {% if report.profile.game_mode == 'ironman' %}
+        <span class="pill pill-ironman">Ironman</span>
+        {% else %}
+        <span class="pill">Standard</span>
+        {% endif %}
+      </span>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-card-head">
+        <div class="item-icon-frame item-icon-frame-sm rarity-rare">
+          <img class="item-sprite" src="/static/icons/recipes/experience_bottle.png" alt="" width="24" height="24" onerror="this.parentElement.classList.add('icon-missing')">
+        </div>
+        <span class="summary-label">SkyBlock Level</span>
+      </div>
+      <span class="summary-value mono">Level {{ report.profile.skyblock_level }}</span>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-card-head">
+        <div class="item-icon-frame item-icon-frame-sm rarity-uncommon">
+          <img class="item-sprite" src="/static/icons/recipes/golden_hoe.png" alt="" width="24" height="24" onerror="this.parentElement.classList.add('icon-missing')">
+        </div>
+        <span class="summary-label">Farming</span>
+      </div>
+      <span class="summary-value mono">Farming {{ report.profile.farming_level }}</span>
+      <span class="item-id mono">{{ "{:,.0f}".format(report.profile.farming_xp) }} XP</span>
+      <span class="item-id mono">Anita Fortune: T{{ report.profile.anita_fortune_level }} (+{{ report.profile.anita_fortune_level * 4 }} FF)</span>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-card-head">
+        <div class="item-icon-frame item-icon-frame-sm rarity-uncommon">
+          <img class="item-sprite" src="/static/icons/recipes/garden_icon.png" alt="" width="24" height="24" onerror="this.parentElement.classList.add('icon-missing')">
+        </div>
+        <span class="summary-label">Garden</span>
+      </div>
+      {% if report.profile.garden_unlocked %}
+      <span class="summary-value mono">Garden {{ report.profile.garden_level }}</span>
+      <span class="item-id mono">{{ "{:,.0f}".format(report.profile.garden_xp) }} XP</span>
+      <span class="item-id mono">{{ report.profile.unlocked_plots }} plots &middot; Composter: {% if report.profile.composter_started %}Started{% else %}Not Started{% endif %}</span>
       {% else %}
-      <span class="pill">Standard</span>
+      <span class="summary-value mono">Not Unlocked</span>
       {% endif %}
-    </span>
-  </div>
-  <div class="card stat-card">
-    <span class="summary-label">SkyBlock Level</span>
-    <span class="summary-value mono">Level {{ report.profile.skyblock_level }}</span>
-  </div>
-  <div class="card stat-card">
-    <span class="summary-label">Farming</span>
-    <span class="summary-value mono">Farming {{ report.profile.farming_level }}</span>
-    <span class="item-id mono">{{ "{:,.0f}".format(report.profile.farming_xp) }} XP</span>
-    <span class="item-id mono">Anita Fortune: T{{ report.profile.anita_fortune_level }} (+{{ report.profile.anita_fortune_level * 4 }} FF)</span>
-  </div>
-  <div class="card stat-card">
-    <span class="summary-label">Garden</span>
-    {% if report.profile.garden_unlocked %}
-    <span class="summary-value mono">Garden {{ report.profile.garden_level }}</span>
-    <span class="item-id mono">{{ "{:,.0f}".format(report.profile.garden_xp) }} XP</span>
-    <span class="item-id mono">{{ report.profile.unlocked_plots }} plots &middot; Composter: {% if report.profile.composter_started %}Started{% else %}Not Started{% endif %}</span>
-    {% else %}
-    <span class="summary-value mono">Not Unlocked</span>
-    {% endif %}
-  </div>
-  <div class="card stat-card">
-    <span class="summary-label">Inventory API</span>
-    {% if report.profile.inventory_api_enabled %}
-    <span class="pill pill-ok">Enabled</span>
-    {% else %}
-    <span class="pill pill-warn">Disabled</span>
-    {% endif %}
-    <span class="item-id mono">{{ report.profile.items | length }} items</span>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-card-head">
+        <div class="item-icon-frame item-icon-frame-sm rarity-epic">
+          <img class="item-sprite" src="/static/icons/recipes/barrel.png" alt="" width="24" height="24" onerror="this.parentElement.classList.add('icon-missing')">
+        </div>
+        <span class="summary-label">Inventory API</span>
+      </div>
+      {% if report.profile.inventory_api_enabled %}
+      <span class="pill pill-ok">Enabled</span>
+      {% else %}
+      <span class="pill pill-warn">Disabled</span>
+      {% endif %}
+      <span class="item-id mono">{{ report.profile.items | length }} items</span>
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <h2 class="section-title">Pets ({{ report.profile.pets | length }})</h2>
+<section class="track stats-section" data-track-section="pets">
+  <div class="track-header">
+    <div class="track-title-chip">
+      <span class="track-icon-badge">
+        <img class="track-icon" src="/static/icons/recipes/rabbit_pet.png" alt="" width="20" height="20" onerror="this.parentElement.style.display='none'">
+      </span>
+      <h2 class="track-title">Pets</h2>
+    </div>
+    <div class="track-divider" aria-hidden="true">
+      <span class="track-divider-line"></span>
+    </div>
+    <div class="track-progress">
+      <span class="progress-label mono">{{ report.profile.pets | length }} owned</span>
+    </div>
+  </div>
   {% if report.profile.pets %}
   <div class="pet-grid">
     {% for pet in report.profile.pets %}
-    <div class="card pet-card rarity-{{ pet.tier | lower }}">
-      <span class="summary-value">{{ format_pet_name(pet.pet_type) }}</span>
-      <span class="pill">{{ pet.tier | title }}</span>
+    <article class="card pet-card rarity-{{ pet.tier | lower }}">
+      <div class="pet-card-top">
+        <div class="item-icon-frame item-icon-frame-lg rarity-{{ pet.tier | lower }}">
+          <img class="item-sprite" src="/static/icons/recipes/{{ pet_icon_for(pet.pet_type) }}" alt="" width="32" height="32" onerror="this.parentElement.classList.add('icon-missing')">
+        </div>
+        <div class="pet-card-meta">
+          <span class="pet-name rarity-{{ pet.tier | lower }}">{{ format_pet_name(pet.pet_type) }}</span>
+          <span class="pill pet-tier-pill rarity-{{ pet.tier | lower }}">{{ pet.tier | title }}</span>
+        </div>
+      </div>
       <span class="item-id mono">{{ "{:,.0f}".format(pet.exp) }} XP</span>
-    </div>
+    </article>
     {% endfor %}
   </div>
   {% else %}
@@ -74,29 +134,60 @@
 </section>
 
 <section class="section">
-  <div class="item-toolbar">
-    <h2 class="section-title">Scanned Items ({{ report.profile.items | length }})</h2>
+  <div class="tracks-header">
+    <div class="tracks-title-group">
+      <span class="section-emblem section-emblem-emerald" aria-hidden="true">&#9752;</span>
+      <h2 class="section-title">Scanned Items</h2>
+      <span class="pill mono">{{ report.profile.items | length }} total</span>
+    </div>
     <input type="search" id="item-filter" class="username-input" placeholder="Filter by item name, ID, or enchant...">
   </div>
   {% for container in item_containers %}
-  <div class="container-section">
-    <h3 class="track-title">{{ container.title }} <span class="container-count">({{ container["items"] | length }})</span></h3>
+  <div class="track stats-container" data-container-section="{{ container.id }}">
+    <div class="track-header">
+      <div class="track-title-chip">
+        <span class="track-icon-badge">
+          <img class="track-icon" src="/static/icons/recipes/{{ container_icons.get(container.id, 'nether_star.png') }}" alt="" width="20" height="20" onerror="this.parentElement.style.display='none'">
+        </span>
+        <h3 class="track-title">{{ container.title }}</h3>
+      </div>
+      <div class="track-divider" aria-hidden="true">
+        <span class="track-divider-line"></span>
+      </div>
+      <div class="track-progress">
+        <span class="progress-label mono">{{ container["items"] | length }} {{ "item" if (container["items"] | length) == 1 else "items" }}</span>
+      </div>
+    </div>
     {% if container["items"] %}
     <div class="item-grid">
       {% for item in container["items"] %}
-      <div class="item-card" data-search="{{ (item.display_name ~ ' ' ~ item.item_id ~ ' ' ~ (item.reforge or '') ~ ' ' ~ (item.enchantments.keys() | join(' '))) | lower }}">
-        <strong>{{ item.display_name }}</strong>
-        <span class="item-id mono">{{ item.item_id }}</span>
-        {% if item.reforge %}
-        <span class="pill">{{ item.reforge }}</span>
-        {% endif %}
-        {% if item.source.startswith('backpack_') %}
-        <span class="pill">{{ item.source }}</span>
+      <article class="card item-card rarity-{{ item.rarity }}" data-search="{{ (item.display_name ~ ' ' ~ item.item_id ~ ' ' ~ (item.reforge or '') ~ ' ' ~ (item.enchantments.keys() | join(' '))) | lower }}">
+        <div class="item-card-top">
+          <div class="item-icon-frame item-icon-frame-sm rarity-{{ item.rarity }}">
+            <img class="item-sprite{% if item.enchantments %} craft-enchanted{% endif %}" src="/static/icons/recipes/{{ owned_item_icon_for(item) }}" alt="" width="24" height="24" onerror="this.parentElement.classList.add('icon-missing')">
+          </div>
+          <div class="item-card-titles">
+            <strong class="item-name rarity-{{ item.rarity }}">{{ item.display_name }}</strong>
+            <span class="item-id mono">{{ item.item_id }}</span>
+          </div>
+        </div>
+        {% if item.reforge or item.source.startswith('backpack_') or item.rarity != 'common' %}
+        <div class="item-card-pills">
+          {% if item.rarity != 'common' %}
+          <span class="pill item-rarity-pill rarity-{{ item.rarity }}">{{ item.rarity | title }}</span>
+          {% endif %}
+          {% if item.reforge %}
+          <span class="pill">{{ item.reforge }}</span>
+          {% endif %}
+          {% if item.source.startswith('backpack_') %}
+          <span class="pill">{{ item.source }}</span>
+          {% endif %}
+        </div>
         {% endif %}
         {% if item.enchantments %}
         <span class="item-enchants mono">{% for name, level in item.enchantments.items() %}{{ name }} {{ level }}{% if not loop.last %}, {% endif %}{% endfor %}</span>
         {% endif %}
-      </div>
+      </article>
       {% endfor %}
     </div>
     {% elif report.profile.inventory_api_enabled %}
@@ -106,6 +197,7 @@
     {% endif %}
   </div>
   {% endfor %}
+  <p id="stats-filter-empty" class="empty-note hidden">No items match this filter.</p>
 </section>
 
 <script>
@@ -114,16 +206,30 @@
     if (!filter) {
       return;
     }
+    var containers = document.querySelectorAll("[data-container-section]");
+    var emptyNotice = document.getElementById("stats-filter-empty");
     filter.addEventListener("input", function () {
       var query = filter.value.trim().toLowerCase();
-      document.querySelectorAll(".item-card").forEach(function (card) {
-        var haystack = card.dataset.search || "";
-        card.classList.toggle("hidden", query !== "" && haystack.indexOf(query) === -1);
+      var visibleTotal = 0;
+      containers.forEach(function (container) {
+        var matching = 0;
+        container.querySelectorAll(".item-card").forEach(function (card) {
+          var haystack = card.dataset.search || "";
+          var show = query === "" || haystack.indexOf(query) !== -1;
+          card.classList.toggle("hidden", !show);
+          if (show) {
+            matching++;
+          }
+        });
+        container.classList.toggle("hidden", query !== "" && matching === 0);
+        visibleTotal += matching;
       });
+      if (emptyNotice) {
+        emptyNotice.classList.toggle("hidden", query === "" || visibleTotal > 0);
+      }
     });
   })();
 </script>
-
 {% else %}
 <section class="card welcome-card">
   <h2>My Stats</h2>

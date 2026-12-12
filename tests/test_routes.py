@@ -321,6 +321,121 @@ def test_stats_tab_endpoint():
     assert "Equipped Armor" in response.text
 
 
+def test_my_stats_tab_matches_farming_tab_visual_language():
+    """Slice B: My Stats uses the Farming tab's themed track visual language."""
+    profile = DemoProfileProvider().get_profile("RealPlayer")
+    profile.username = "RealPlayer"
+    profile.pets = [
+        OwnedPet(pet_type="RABBIT", tier="UNCOMMON", exp=1.0),
+        OwnedPet(pet_type="ELEPHANT", tier="LEGENDARY", exp=2.5),
+    ]
+    profile.items = [
+        *profile.items,
+        OwnedItem(
+            item_id="MELON_HELMET",
+            display_name="Melon Helmet",
+            rarity="uncommon",
+            source="wardrobe_contents",
+        ),
+        OwnedItem(
+            item_id="LOTUS_BELT",
+            display_name="Lotus Belt",
+            rarity="epic",
+            source="backpack_0",
+        ),
+    ]
+    client = TestClient(
+        create_app(provider=_FakeProvider(profile=profile), api_key_configured=True)
+    )
+
+    response = client.get("/lookup?username=RealPlayer")
+
+    assert response.status_code == 200
+    stats_panel = response.text[
+        response.text.index('id="panel-stats"') : response.text.index(
+            'id="panel-placeholder"'
+        )
+    ]
+
+    # A. Profile Overview: featured section head + framed icon medallions.
+    assert "Profile Overview" in stats_panel
+    assert "section-featured" in stats_panel
+    assert "stats-overview-section" in stats_panel
+    assert "section-emblem" in stats_panel
+    assert "section-hint" in stats_panel
+    assert "stat-card-head" in stats_panel
+    for icon in [
+        "totem_of_undying.png",
+        "emerald.png",
+        "experience_bottle.png",
+        "golden_hoe.png",
+        "garden_icon.png",
+        "barrel.png",
+    ]:
+        assert f"/static/icons/recipes/{icon}" in stats_panel, icon
+
+    # B. Pets: themed track section with icon badges, rarity classes & pet icons.
+    assert 'data-track-section="pets"' in stats_panel
+    assert "track-title-chip" in stats_panel
+    assert "track-icon-badge" in stats_panel
+    assert "track-divider-line" in stats_panel
+    assert "track-progress" in stats_panel
+    assert "pet-card-top" in stats_panel
+    assert "/static/icons/recipes/rabbit_pet.png" in stats_panel
+    assert "/static/icons/recipes/elephant_pet.png" in stats_panel
+    assert "rarity-uncommon" in stats_panel
+    assert "rarity-legendary" in stats_panel
+    assert "Mooshroom" not in stats_panel
+
+    # C. Scanned Items: per-container themed tracks with framed item icons.
+    assert "Scanned Items" in stats_panel
+    assert 'id="item-filter"' in stats_panel
+    assert 'id="stats-filter-empty"' in stats_panel
+    for container_id in [
+        "inv_armor",
+        "equipment_contents",
+        "inv_contents",
+        "wardrobe_contents",
+        "ender_chest_contents",
+        "personal_vault_contents",
+        "backpack",
+    ]:
+        assert f'data-container-section="{container_id}"' in stats_panel, container_id
+    assert "/static/icons/recipes/haymaker_armor.png" in stats_panel
+    assert "/static/icons/recipes/gardening_hoe.png" in stats_panel
+    assert "/static/icons/recipes/lotus_equipment.png" in stats_panel
+    assert "item-card-top" in stats_panel
+    assert "item-card-pills" in stats_panel
+    assert "item-rarity-pill" in stats_panel
+    assert "rarity-epic" in stats_panel
+    # Enchanted scanned items get the craft-enchanted glow.
+    assert "craft-enchanted" in stats_panel
+    assert "harvesting" in stats_panel
+
+    # Data strings from the pre-redesign tab must survive.
+    for expected in [
+        "Equipped Armor",
+        "FARM_ARMOR_HELMET",
+        "ADVANCED_GARDENING_HOE",
+        "1,222,425 XP",
+        "Inventory API",
+        "Wardrobe",
+        "Backpacks",
+        "MELON_HELMET",
+        "LOTUS_BELT",
+    ]:
+        assert expected in stats_panel, expected
+
+
+def test_stats_tab_demo_renders_empty_pets_note():
+    client = _client_without_api_key()
+
+    response = client.get("/tabs/stats?demo=1")
+
+    assert response.status_code == 200
+    assert "No pets detected on this profile." in response.text
+
+
 def test_build_guides_payload_covers_catalog_and_is_json_safe():
     profile = DemoProfileProvider().get_profile("DemoFarmer")
     catalog = load_farming_catalog()

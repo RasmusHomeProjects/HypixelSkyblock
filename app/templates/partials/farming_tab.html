@@ -617,9 +617,11 @@
       }
     });
 
-    // Track filter pills
+    // Track filter pills (scoped to the farming panel: the My Stats panel
+    // pre-renders in the same DOM and has its own [data-track-section] pets
+    // section that must not be toggled by the farming filters).
     var filterPills = document.querySelectorAll(".filter-pill");
-    var trackSections = document.querySelectorAll("[data-track-section]");
+    var trackSections = document.querySelectorAll("#panel-farming [data-track-section]");
     var emptyNotice = document.getElementById("track-filter-empty");
     filterPills.forEach(function (pill) {
       pill.addEventListener("click", function () {
