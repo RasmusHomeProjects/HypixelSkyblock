@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class OwnedItem(BaseModel):
@@ -73,6 +73,32 @@ class Prerequisites(BaseModel):
     garden_unlocked: bool = False
 
 
+class RecipeSpec(BaseModel):
+    """How an item is obtained on Ironman: crafting, shop, upgrade, or milestone."""
+
+    kind: Literal["crafting_grid", "shop", "upgrade", "milestone"]
+    title: str
+    grid: list[str] = Field(default_factory=list)
+    output: str | None = None
+    costs: list[str] = Field(default_factory=list)
+
+    @field_validator("grid")
+    @classmethod
+    def _grid_must_be_empty_or_nine(cls, value: list[str]) -> list[str]:
+        if value and len(value) != 9:
+            raise ValueError("grid must be empty or exactly 9 slots for a 3x3 layout")
+        return value
+
+
+class GuideData(BaseModel):
+    """Curated step-by-step guide content attached to a catalog item or card."""
+
+    where: list[str] = Field(default_factory=list)
+    steps: list[str] = Field(default_factory=list)
+    fastest_method: str = ""
+    recipe: RecipeSpec | None = None
+
+
 class CatalogItem(BaseModel):
     """One recommended item/step in the progression catalog."""
 
@@ -101,6 +127,7 @@ class CatalogItem(BaseModel):
     is_essential: bool = False
     prerequisites: Prerequisites = Field(default_factory=Prerequisites)
     ironman_how_to: str
+    guide: GuideData | None = None
 
 
 ItemStatus = Literal["OWNED", "PARTIAL", "NEXT_UP", "LOCKED", "SUPERSEDED"]
@@ -132,6 +159,7 @@ class Recommendation(BaseModel):
     stats_summary: list[str]
     ironman_how_to: str
     progress_label: str | None = None
+    guide: GuideData | None = None
 
 
 class TrackView(BaseModel):
@@ -140,6 +168,8 @@ class TrackView(BaseModel):
     track_id: str
     title: str
     nodes: list[EvaluatedNode]
+    owned_count: int = 0
+    total_count: int = 0
 
 
 class CropFortune(BaseModel):

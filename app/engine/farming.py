@@ -10,8 +10,10 @@ from app.models import (
     CropFortune,
     EvaluatedNode,
     FarmingReport,
+    GuideData,
     PlayerProfile,
     Prerequisites,
+    RecipeSpec,
     Recommendation,
     TrackView,
 )
@@ -484,6 +486,7 @@ def _build_recommendations(
                 if node.status == "PARTIAL"
                 else None
             ),
+            guide=node.item.guide,
         )
         for node in (essentials + fortune_picks)[:4]
     ]
@@ -522,6 +525,25 @@ def _build_recommendations(
                     ironman_how_to=(
                         "Farm Mushrooms or Pumpkins in the Garden with a Rabbit "
                         "Pet equipped to reach the next Farming level gate quickly."
+                    ),
+                    guide=GuideData(
+                        where=["The Garden"],
+                        steps=[
+                            "Equip a Rabbit Pet (Uncommon or higher) for bonus Farming XP.",
+                            "Farm Mushrooms (with a Fungi Cutter) or Pumpkins in dedicated Garden plots.",
+                            "Complete Garden Visitor offers as they arrive for quick bursts of Farming and Garden XP.",
+                        ],
+                        fastest_method=(
+                            "Mushroom farming with a Fungi Cutter and Rabbit Pet gives "
+                            "the fastest Farming XP per hour on Ironman."
+                        ),
+                        recipe=RecipeSpec(
+                            kind="milestone",
+                            title=f"Target: Farming Level {next_gate}",
+                            costs=[
+                                f"Reach Farming {next_gate} (currently {profile.farming_level})"
+                            ],
+                        ),
                     ),
                 )
             )
@@ -587,7 +609,17 @@ def evaluate_farming(
     for node in nodes:
         nodes_by_track[node.item.track].append(node)
     tracks = [
-        TrackView(track_id=track_id, title=title, nodes=nodes_by_track[track_id])
+        TrackView(
+            track_id=track_id,
+            title=title,
+            nodes=nodes_by_track[track_id],
+            total_count=len(nodes_by_track[track_id]),
+            owned_count=sum(
+                1
+                for n in nodes_by_track[track_id]
+                if n.status in ("OWNED", "SUPERSEDED")
+            ),
+        )
         for track_id, title in TRACK_VIEWS
     ]
 

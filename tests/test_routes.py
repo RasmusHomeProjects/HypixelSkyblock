@@ -1,8 +1,12 @@
 """Tests for Task 6: FastAPI routes, templates, and static assets."""
 
+import json
+
 from fastapi.testclient import TestClient
 
-from app.main import SKILLS, create_app
+from app.engine.catalog import load_farming_catalog
+from app.engine.farming import evaluate_farming
+from app.main import SKILLS, _build_guides_payload, create_app
 from app.models import OwnedItem, OwnedPet, ProfileSummary
 from app.providers.base import HypixelApiError, PlayerNotFoundError
 from app.providers.demo import DemoProfileProvider
@@ -307,3 +311,22 @@ def test_stats_tab_endpoint():
     assert response.status_code == 200
     assert "FARM_ARMOR_HELMET" in response.text
     assert "Equipped Armor" in response.text
+
+
+def test_build_guides_payload_covers_catalog_and_is_json_safe():
+    profile = DemoProfileProvider().get_profile("DemoFarmer")
+    catalog = load_farming_catalog()
+    report = evaluate_farming(profile, catalog)
+
+    payload = _build_guides_payload(report)
+
+    catalog_ids = {item.id for item in catalog}
+    assert len(catalog_ids) == 19
+    assert catalog_ids <= set(payload)
+    assert {"rabbit_pet", "sprout_armor", "tater_armor"} <= set(payload)
+    entry = payload["tater_armor"]
+    assert entry["id"] == "tater_armor"
+    assert entry["status"] in ("OWNED", "PARTIAL", "NEXT_UP", "LOCKED", "SUPERSEDED")
+    assert "guide" in entry
+    assert "ironman_how_to" in entry
+    json.dumps(payload)  # Must not raise.

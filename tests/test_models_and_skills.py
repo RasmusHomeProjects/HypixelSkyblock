@@ -1,10 +1,11 @@
 """Tests for Task 1: settings defaults, model defaults, and skill XP tables."""
 
 import pytest
+from pydantic import ValidationError
 
 from app.config import Settings
 from app.engine.skills import farming_xp_to_level, garden_xp_to_level
-from app.models import PlayerProfile
+from app.models import GuideData, PlayerProfile, RecipeSpec
 
 
 class TestSettings:
@@ -79,3 +80,26 @@ class TestPlayerProfileDefaults:
         assert profile.game_mode == "normal"
         assert profile.inventory_api_enabled is True
         assert profile.items == []
+
+
+class TestGuideSchema:
+    def test_recipe_spec_accepts_valid_grid(self):
+        spec = RecipeSpec(
+            kind="crafting_grid",
+            title="Haymaker Helmet",
+            grid=["A", "", "B", "", "", "", "", "", ""],
+        )
+        assert len(spec.grid) == 9
+        assert spec.output is None
+        assert spec.costs == []
+
+    def test_recipe_spec_rejects_invalid_grid_length(self):
+        with pytest.raises(ValidationError):
+            RecipeSpec(kind="crafting_grid", title="Bad", grid=["a", "b", "c", "d"])
+
+    def test_guide_data_defaults_cleanly(self):
+        guide = GuideData()
+        assert guide.where == []
+        assert guide.steps == []
+        assert guide.fastest_method == ""
+        assert guide.recipe is None

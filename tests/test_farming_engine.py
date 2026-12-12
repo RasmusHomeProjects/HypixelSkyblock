@@ -1,8 +1,8 @@
 """Tests for the farming efficiency & progression engine (0.26.1+ armor chain)."""
 
 from app.engine.catalog import load_farming_catalog
-from app.engine.farming import evaluate_farming
-from app.models import PlayerProfile
+from app.engine.farming import _build_recommendations, evaluate_farming
+from app.models import EvaluatedNode, PlayerProfile
 from app.providers.demo import DemoProfileProvider
 
 UUID = "00000000-0000-0000-0000-000000000001"
@@ -315,3 +315,42 @@ def test_crop_fortunes_sum_global_and_crop_upgrades():
     assert moonflower.upgrade_level == 3
     assert moonflower.total_fortune == 166  # 151 + 3*5
     assert moonflower.icon == "default"
+
+
+def test_track_progress_counts_for_demo():
+    profile = DemoProfileProvider().get_profile("DemoFarmer")
+    catalog = load_farming_catalog()
+
+    report = evaluate_farming(profile, catalog)
+
+    by_track_id = {track.track_id: track for track in report.tracks}
+    armor = by_track_id["armor"]
+    assert armor.total_count == 8
+    assert armor.owned_count == 2
+    milestones = by_track_id["milestones"]
+    assert milestones.total_count == 2
+    assert milestones.owned_count == 2
+    for track in report.tracks:
+        assert track.total_count == len(track.nodes)
+        assert track.owned_count == sum(
+            1 for n in track.nodes if n.status in ("OWNED", "SUPERSEDED")
+        )
+
+
+def test_level_gate_fallback_recommendation_carries_guide():
+    catalog = load_farming_catalog()
+    tater = next(item for item in catalog if item.id == "tater_armor")
+    node = EvaluatedNode(item=tater, status="LOCKED")
+    profile = _profile(farming_level=22, garden_unlocked=True)
+
+    recommendations = _build_recommendations(profile, [node])
+
+    assert len(recommendations) == 1
+    card = recommendations[0]
+    assert card.id == "level_farming_25"
+    assert card.guide is not None
+    assert card.guide.where == ["The Garden"]
+    assert card.guide.steps
+    assert card.guide.fastest_method
+    assert card.guide.recipe is not None
+    assert card.guide.recipe.kind == "milestone"

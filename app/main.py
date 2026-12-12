@@ -78,6 +78,50 @@ def _format_pet_name(pet_type: str) -> str:
     return " ".join(word.capitalize() for word in pet_type.replace("_", " ").split())
 
 
+def _build_guides_payload(report: FarmingReport) -> dict[str, dict]:
+    """JSON-serializable guide lookup keyed by item/recommendation id.
+
+    Covers every evaluated catalog node plus any recommendation whose id is
+    not already present (e.g. the synthetic level-gate fallback card), so the
+    interactive guide drawer can resolve every id a page may surface.
+    """
+    payload: dict[str, dict] = {}
+    for track in report.tracks:
+        for node in track.nodes:
+            payload[node.item.id] = {
+                "id": node.item.id,
+                "name": node.item.name,
+                "rarity": node.item.rarity,
+                "status": node.status,
+                "is_essential": node.item.is_essential,
+                "delta_fortune": node.delta_fortune,
+                "remaining_hours": node.remaining_hours,
+                "efficiency_ff_per_hr": node.efficiency_ff_per_hr,
+                "lock_reason": node.lock_reason,
+                "stats_summary": node.item.stats_summary,
+                "ironman_how_to": node.item.ironman_how_to,
+                "guide": node.item.guide.model_dump() if node.item.guide else None,
+            }
+    for rec in report.recommendations:
+        if rec.id in payload:
+            continue
+        payload[rec.id] = {
+            "id": rec.id,
+            "name": rec.name,
+            "rarity": rec.rarity,
+            "status": "NEXT_UP",
+            "is_essential": rec.is_essential,
+            "delta_fortune": rec.delta_fortune,
+            "remaining_hours": rec.remaining_hours,
+            "efficiency_ff_per_hr": rec.efficiency_ff_per_hr,
+            "lock_reason": None,
+            "stats_summary": rec.stats_summary,
+            "ironman_how_to": rec.ironman_how_to,
+            "guide": rec.guide.model_dump() if rec.guide else None,
+        }
+    return payload
+
+
 def create_app(
     provider: ProfileProvider | None = None,
     api_key_configured: bool | None = None,
@@ -139,6 +183,9 @@ def create_app(
                 _group_items_by_container(report.profile.items) if report else []
             ),
             "format_pet_name": _format_pet_name,
+            "guides_payload": _build_guides_payload(report) if report else {},
+            "overall_owned": sum(t.owned_count for t in report.tracks) if report else 0,
+            "overall_total": sum(t.total_count for t in report.tracks) if report else 0,
         }
 
     @application.get("/", response_class=HTMLResponse)
